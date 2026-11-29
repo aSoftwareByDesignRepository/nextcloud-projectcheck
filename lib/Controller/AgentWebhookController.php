@@ -17,6 +17,7 @@ use OCA\ProjectCheck\AppInfo\Application;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\PublicPage;
+use OCP\AppFramework\Http\Attribute\UserRateLimit;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\IRequest;
 use OCP\IUserSession;
@@ -69,6 +70,7 @@ class AgentWebhookController extends Controller
 
 	#[PublicPage]
 	#[NoAdminRequired]
+	#[UserRateLimit(limit: 10, period: 60)]
 	public function create(): JSONResponse
 	{
 		$uid = $this->requireUid();
@@ -136,6 +138,7 @@ class AgentWebhookController extends Controller
 
 	#[PublicPage]
 	#[NoAdminRequired]
+	#[UserRateLimit(limit: 10, period: 60)]
 	public function test(int $id): JSONResponse
 	{
 		$uid = $this->requireUid();

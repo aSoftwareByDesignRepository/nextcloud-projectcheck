@@ -2077,5 +2077,6 @@ OC.L10N.register(
 	"Stop notifications to" : "Parar as notificações para",
 	"Test" : "Testar",
 	"Test notification queued — check your endpoint." : "Notificação de teste na fila — verifique seu endpoint."
-	}
+	},
+	"nplurals=2; plural=(n > 1);"
 );

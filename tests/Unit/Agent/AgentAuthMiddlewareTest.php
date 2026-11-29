@@ -26,6 +26,17 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
+// Unit-harness seam: Response::getHeaders() resolves IRequest through
+// \OC::$server (Server::get). Outside a booted Nextcloud that class does
+// not exist — stub the static server so header assertions work under a
+// plain OCP-stub run (sibling pattern: snackcheck AtlasApiEndpoint tests).
+// OC_UNIT_STUB marks our eval'd stub: when the real \OC is booted
+// (base.php reachable — container/host runs) its typed \OC\Server
+// $server must never be reassigned or nulled.
+if (!class_exists(\OC::class, false)) {
+	eval('class OC { public const OC_UNIT_STUB = true; /** @var object|null */ public static $server; }');
+}
+
 /**
  * The §9.3 pipeline — every stage pinned: header absence, ckst-in-Basic
  * rejection (NN-09), admin-surface denial, undeclared-path denial, token
@@ -59,6 +70,28 @@ class AgentAuthMiddlewareTest extends TestCase
 	protected function setUp(): void
 	{
 		$this->request = $this->createMock(IRequest::class);
+		$requestId = $this->createStub(IRequest::class);
+		$requestId->method('getId')->willReturn('phpunit-request-id');
+		if (defined('OC::OC_UNIT_STUB')) {
+			\OC::$server = new class ($requestId) {
+				public function __construct(private IRequest $request)
+				{
+				}
+
+				public function get(string $id): mixed
+				{
+					if ($id === IRequest::class) {
+						return $this->request;
+					}
+					return new class {
+						public function __call(string $name, array $args): mixed
+						{
+							return null;
+						}
+					};
+				}
+			};
+		}
 		$this->context = new AgentContext();
 		$this->manifestFile = (string)tempnam(sys_get_temp_dir(), 'agent-mw-');
 		$this->seatGate = $this->createMock(AgentSeatGate::class);
@@ -69,6 +102,11 @@ class AgentAuthMiddlewareTest extends TestCase
 	protected function tearDown(): void
 	{
 		@unlink($this->manifestFile);
+		// The eval'd \OC seam is process-global — release the stub so
+		// later suites gating on isset(\OC::$server) keep their skip path.
+		if (defined('OC::OC_UNIT_STUB')) {
+			\OC::$server = null;
+		}
 	}
 
 	private function middlewareWithManifest(array $tools, ?AgentWebhookDispatcher $dispatcher = null): void

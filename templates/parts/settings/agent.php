@@ -49,7 +49,7 @@ $pc_tokens = is_array($pc_state['tokens']) ? $pc_state['tokens'] : [];
 	</div>
 	<?php else: ?>
 	<div class="pc-table-wrap pc-agent-tablewrap" tabindex="0" role="region" aria-labelledby="pc-agent-h">
-		<table class="pc-table pc-table--cards pc-agent-table" id="pc-agent-table">
+		<table class="pc-agent-table" id="pc-agent-table">
 			<thead>
 				<tr>
 					<th scope="col"><?php p($l->t('Label')); ?></th>
@@ -106,7 +106,7 @@ $pc_tokens = is_array($pc_state['tokens']) ? $pc_state['tokens'] : [];
 		<h3 class="pc-agent-sub-h" id="pc-agent-webhooks-h"><?php p($l->t('Webhook endpoints')); ?></h3>
 		<p class="pc-form-row__hint"><?php p($l->t('Your AI assistant can register endpoints that receive a signed notification whenever it changes something here. They belong to you — test or revoke them any time.')); ?></p>
 		<div class="pc-table-wrap pc-agent-tablewrap" tabindex="0" role="region" aria-labelledby="pc-agent-webhooks-h">
-			<table class="pc-table pc-table--cards pc-agent-table" id="pc-agent-webhook-table">
+			<table class="pc-agent-table" id="pc-agent-webhook-table">
 				<thead>
 					<tr>
 						<th scope="col"><?php p($l->t('Endpoint')); ?></th>

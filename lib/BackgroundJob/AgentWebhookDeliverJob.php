@@ -129,8 +129,6 @@ final class AgentWebhookDeliverJob extends QueuedJob
 			$requestOptions = [
 				'timeout' => self::TIMEOUT_SECONDS,
 				'connect_timeout' => self::TIMEOUT_SECONDS,
-				'timeout' => self::TIMEOUT_SECONDS,
-				'connect_timeout' => self::TIMEOUT_SECONDS,
 				'headers' => [
 					'Content-Type' => 'application/json',
 					'User-Agent' => 'check-suite-webhook/1.0',

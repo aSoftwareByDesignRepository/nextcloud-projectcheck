@@ -501,6 +501,24 @@ dialog.pc-agent-revoke-dialog:not([open]) {
 	margin-bottom: var(--pc-space-3, 12px);
 }
 
+/* Danger button variant — the pack emits pc-btn--danger on revoke
+   actions (token-row button + confirm dialog). Self-containment: an app
+   may ship no --danger recipe at all (budgetcheck had none pre-pack —
+   emitted_class_coverage). Scoped to pack surfaces so an app's own
+   --danger recipe is never redefined outside them; !important mirrors
+   the family recipe — NC core button chrome is high-specificity. */
+.pc-agent .pc-btn--danger,
+.pc-dialog .pc-btn--danger {
+	background: var(--pc-danger-fill, var(--color-element-error, #ba1b1b)) !important;
+	border-color: var(--pc-danger-fill, var(--color-element-error, #ba1b1b)) !important;
+	color: var(--pc-danger-on-fill, var(--color-primary-element-text, #fff)) !important;
+}
+.pc-agent .pc-btn--danger:hover,
+.pc-dialog .pc-btn--danger:hover {
+	background: color-mix(in srgb, var(--pc-danger-fill, var(--color-element-error, #ba1b1b)) 85%, var(--color-main-text)) !important;
+	border-color: color-mix(in srgb, var(--pc-danger-fill, var(--color-element-error, #ba1b1b)) 85%, var(--color-main-text)) !important;
+}
+
 /* Inline field error (mint dialog) — family field-errors recipe: danger
    ink, small type; next-step copy lives in the text the server fields-map
    or client validation writes here. */

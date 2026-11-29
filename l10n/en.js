@@ -2076,6 +2076,7 @@ OC.L10N.register(
 	"Pending events are dropped — your AI can register a new endpoint any time." : "Pending events are dropped — your AI can register a new endpoint any time.",
 	"Stop notifications to" : "Stop notifications to",
 	"Test" : "Test",
-	"Test notification queued — check your endpoint." : "Test notification queued — check your endpoint."
+	"Test notification queued — check your endpoint." : "Test notification queued — check your endpoint.",
+	"Token revoked." : "Token revoked."
 	}
 );
