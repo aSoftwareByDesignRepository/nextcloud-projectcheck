@@ -2114,6 +2114,23 @@
 		"Pending events are dropped — your AI can register a new endpoint any time.": "Gli eventi in sospeso vengono eliminati — la tua IA può registrare un nuovo endpoint in qualsiasi momento.",
 		"Stop notifications to": "Interrompere le notifiche a",
 		"Test": "Testa",
-		"Test notification queued — check your endpoint.": "Notifica di test in coda — controlla il tuo endpoint."
+		"Test notification queued — check your endpoint.": "Notifica di test in coda — controlla il tuo endpoint.",
+		"AI clients using it stop working within a minute.": "I client AI che lo usano smettono di funzionare entro un minuto.",
+		"Action failed.": "Azione non riuscita.",
+		"Check the label.": "Controlla l’etichetta.",
+		"Config copied.": "Configurazione copiata.",
+		"Copy failed — select the text and copy it manually.": "Copia non riuscita — seleziona il testo e copialo manualmente.",
+		"Could not create the token.": "Impossibile creare il token.",
+		"Could not save.": "Impossibile salvare.",
+		"Enter a label.": "Inserisci un’etichetta.",
+		"Only administrators can connect AI assistants.": "Solo gli amministratori possono collegare assistenti AI.",
+		"Pick at least one permission.": "Seleziona almeno un’autorizzazione.",
+		"The old token stops working within a minute — you will get a new one.": "Il vecchio token smette di funzionare entro un minuto — ne riceverai uno nuovo.",
+		"This app exposes no individual permissions.": "Questa app non espone autorizzazioni individuali.",
+		"Token copied.": "Token copiato.",
+		"Token created.": "Token creato.",
+		"Token rotated.": "Token ruotato.",
+		"Users can now create their own AI tokens.": "Gli utenti ora possono creare i propri token AI.",
+		"Token revoked.": "Token revocato."
 	}
 }

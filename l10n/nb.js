@@ -2076,6 +2076,23 @@ OC.L10N.register(
 	"Pending events are dropped — your AI can register a new endpoint any time." : "Ventende hendelser forkastes — AI-en din kan registrere et nytt endepunkt når som helst.",
 	"Stop notifications to" : "Stopp varsler til",
 	"Test" : "Test",
-	"Test notification queued — check your endpoint." : "Testvarsel i kø — sjekk endepunktet ditt."
+	"Test notification queued — check your endpoint." : "Testvarsel i kø — sjekk endepunktet ditt.",
+	"AI clients using it stop working within a minute." : "AI-klienter som bruker det, slutter å virke i løpet av et minutt.",
+	"Action failed." : "Handlingen mislyktes.",
+	"Check the label." : "Sjekk etiketten.",
+	"Config copied." : "Konfigurasjon kopiert.",
+	"Copy failed — select the text and copy it manually." : "Kopiering mislyktes — merk teksten og kopier den manuelt.",
+	"Could not create the token." : "Tokenet kunne ikke opprettes.",
+	"Could not save." : "Kunne ikke lagres.",
+	"Enter a label." : "Skriv inn en etikett.",
+	"Only administrators can connect AI assistants." : "Bare administratorer kan koble til AI-assistenter.",
+	"Pick at least one permission." : "Velg minst én tillatelse.",
+	"The old token stops working within a minute — you will get a new one." : "Det gamle tokenet slutter å virke i løpet av et minutt — du får et nytt.",
+	"This app exposes no individual permissions." : "Denne appen viser ingen individuelle tillatelser.",
+	"Token copied." : "Token kopiert.",
+	"Token created." : "Token opprettet.",
+	"Token rotated." : "Token rotert.",
+	"Users can now create their own AI tokens." : "Brukere kan nå opprette sine egne AI-tokens.",
+	"Token revoked." : "Token tilbakekalt."
 	}
 );

@@ -2077,6 +2077,22 @@ OC.L10N.register(
 	"Stop notifications to" : "Benachrichtigungen an",
 	"Test" : "Test",
 	"Test notification queued — check your endpoint." : "Testbenachrichtigung eingereiht — prüfen Sie Ihren Endpunkt.",
-	"Token revoked." : "Token wurde widerrufen."
+	"Token revoked." : "Token wurde widerrufen.",
+	"AI clients using it stop working within a minute." : "KI-Clients, die es verwenden, funktionieren innerhalb einer Minute nicht mehr.",
+	"Action failed." : "Aktion fehlgeschlagen.",
+	"Check the label." : "Bezeichnung prüfen.",
+	"Config copied." : "Konfiguration kopiert.",
+	"Copy failed — select the text and copy it manually." : "Kopieren fehlgeschlagen — markieren Sie den Text und kopieren Sie ihn manuell.",
+	"Could not create the token." : "Token konnte nicht erstellt werden.",
+	"Could not save." : "Speichern fehlgeschlagen.",
+	"Enter a label." : "Bezeichnung eingeben.",
+	"Only administrators can connect AI assistants." : "Nur Administratoren können KI-Assistenten verbinden.",
+	"Pick at least one permission." : "Mindestens eine Berechtigung auswählen.",
+	"The old token stops working within a minute — you will get a new one." : "Das alte Token funktioniert innerhalb einer Minute nicht mehr — Sie erhalten ein neues.",
+	"This app exposes no individual permissions." : "Diese App bietet keine einzelnen Berechtigungen an.",
+	"Token copied." : "Token kopiert.",
+	"Token created." : "Token erstellt.",
+	"Token rotated." : "Token rotiert.",
+	"Users can now create their own AI tokens." : "Benutzer können jetzt eigene KI-Tokens erstellen."
 	}
 );

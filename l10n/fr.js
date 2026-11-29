@@ -2076,6 +2076,23 @@ OC.L10N.register(
 	"Pending events are dropped — your AI can register a new endpoint any time." : "Les événements en attente sont abandonnés — votre IA peut enregistrer un nouveau point de terminaison à tout moment.",
 	"Stop notifications to" : "Arrêter les notifications vers",
 	"Test" : "Tester",
-	"Test notification queued — check your endpoint." : "Notification de test mise en file — vérifiez votre point de terminaison."
+	"Test notification queued — check your endpoint." : "Notification de test mise en file — vérifiez votre point de terminaison.",
+	"AI clients using it stop working within a minute." : "Les clients IA qui l’utilisent cessent de fonctionner dans la minute.",
+	"Action failed." : "L’action a échoué.",
+	"Check the label." : "Vérifiez le libellé.",
+	"Config copied." : "Configuration copiée.",
+	"Copy failed — select the text and copy it manually." : "La copie a échoué — sélectionnez le texte et copiez-le manuellement.",
+	"Could not create the token." : "Impossible de créer le jeton.",
+	"Could not save." : "Enregistrement impossible.",
+	"Enter a label." : "Saisissez un libellé.",
+	"Only administrators can connect AI assistants." : "Seuls les administrateurs peuvent connecter des assistants IA.",
+	"Pick at least one permission." : "Sélectionnez au moins une autorisation.",
+	"The old token stops working within a minute — you will get a new one." : "L’ancien jeton cesse de fonctionner dans la minute — vous en recevrez un nouveau.",
+	"This app exposes no individual permissions." : "Cette app n’expose aucune autorisation individuelle.",
+	"Token copied." : "Jeton copié.",
+	"Token created." : "Jeton créé.",
+	"Token rotated." : "Jeton renouvelé.",
+	"Users can now create their own AI tokens." : "Les utilisateurs peuvent désormais créer leurs propres jetons IA.",
+	"Token revoked." : "Jeton révoqué."
 	}
 );

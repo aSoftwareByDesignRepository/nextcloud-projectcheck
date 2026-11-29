@@ -2102,6 +2102,23 @@
 		"Pending events are dropped — your AI can register a new endpoint any time.": "Bekleyen olaylar atılır — yapay zekânız istediği zaman yeni bir uç nokta kaydedebilir.",
 		"Stop notifications to": "Bildirimleri durdur:",
 		"Test": "Test",
-		"Test notification queued — check your endpoint.": "Test bildirimi kuyruğa alındı — uç noktanızı kontrol edin."
+		"Test notification queued — check your endpoint.": "Test bildirimi kuyruğa alındı — uç noktanızı kontrol edin.",
+		"AI clients using it stop working within a minute.": "Onu kullanan AI istemcileri bir dakika içinde çalışmayı durdurur.",
+		"Action failed.": "İşlem başarısız.",
+		"Check the label.": "Etiketi kontrol edin.",
+		"Config copied.": "Yapılandırma kopyalandı.",
+		"Copy failed — select the text and copy it manually.": "Kopyalama başarısız — metni seçip elle kopyalayın.",
+		"Could not create the token.": "Token oluşturulamadı.",
+		"Could not save.": "Kaydedilemedi.",
+		"Enter a label.": "Bir etiket girin.",
+		"Only administrators can connect AI assistants.": "Yalnızca yöneticiler AI asistanlarını bağlayabilir.",
+		"Pick at least one permission.": "En az bir izin seçin.",
+		"The old token stops working within a minute — you will get a new one.": "Eski token bir dakika içinde çalışmayı durdurur — yeni bir tane alacaksınız.",
+		"This app exposes no individual permissions.": "Bu uygulama ayrı izinler sunmuyor.",
+		"Token copied.": "Token kopyalandı.",
+		"Token created.": "Token oluşturuldu.",
+		"Token revoked.": "Token iptal edildi.",
+		"Token rotated.": "Token yenilendi.",
+		"Users can now create their own AI tokens.": "Kullanıcılar artık kendi AI token’larını oluşturabilir."
 	}
 }

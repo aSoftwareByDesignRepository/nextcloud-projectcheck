@@ -2077,6 +2077,22 @@ OC.L10N.register(
 	"Stop notifications to" : "Stop notifications to",
 	"Test" : "Test",
 	"Test notification queued — check your endpoint." : "Test notification queued — check your endpoint.",
-	"Token revoked." : "Token revoked."
+	"Token revoked." : "Token revoked.",
+	"AI clients using it stop working within a minute." : "AI clients using it stop working within a minute.",
+	"Action failed." : "Action failed.",
+	"Check the label." : "Check the label.",
+	"Config copied." : "Config copied.",
+	"Copy failed — select the text and copy it manually." : "Copy failed — select the text and copy it manually.",
+	"Could not create the token." : "Could not create the token.",
+	"Could not save." : "Could not save.",
+	"Enter a label." : "Enter a label.",
+	"Only administrators can connect AI assistants." : "Only administrators can connect AI assistants.",
+	"Pick at least one permission." : "Pick at least one permission.",
+	"The old token stops working within a minute — you will get a new one." : "The old token stops working within a minute — you will get a new one.",
+	"This app exposes no individual permissions." : "This app exposes no individual permissions.",
+	"Token copied." : "Token copied.",
+	"Token created." : "Token created.",
+	"Token rotated." : "Token rotated.",
+	"Users can now create their own AI tokens." : "Users can now create their own AI tokens."
 	}
 );
