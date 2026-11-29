@@ -291,7 +291,7 @@ OC.L10N.register(
 	"Change status" : "Alterar status",
 	"Changelog" : "Registro de alterações",
 	"Changes: {changes}" : "Mudanças: {changes}",
-	"Check Partner" : "Verifique o parceiro",
+	"Check Partner" : "Check Partner",
 	"Check connection" : "Verifique a conexão",
 	"Checking connection…" : "Verificando conexão…",
 	"Choose a passphrase of at least 12 characters." : "Escolha uma senha longa com pelo menos 12 caracteres.",
@@ -2077,6 +2077,5 @@ OC.L10N.register(
 	"Stop notifications to" : "Parar as notificações para",
 	"Test" : "Testar",
 	"Test notification queued — check your endpoint." : "Notificação de teste na fila — verifique seu endpoint."
-	},
-	"nplurals=2; plural=(n > 1);"
+	}
 );

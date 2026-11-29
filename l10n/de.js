@@ -291,7 +291,7 @@ OC.L10N.register(
 	"Change status" : "Status ändern",
 	"Changelog" : "Änderungsprotokoll",
 	"Changes: {changes}" : "Änderungen: {changes}",
-	"Check Partner" : "Partner-Check",
+	"Check Partner" : "Check Partner",
 	"Check connection" : "Verbindung prüfen",
 	"Checking connection…" : "Verbindung wird geprüft …",
 	"Choose a passphrase of at least 12 characters." : "Eine Passphrase mit mindestens 12 Zeichen wählen.",

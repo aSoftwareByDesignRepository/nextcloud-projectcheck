@@ -2077,6 +2077,5 @@ OC.L10N.register(
 	"Stop notifications to" : "Bildirimleri durdur:",
 	"Test" : "Test",
 	"Test notification queued — check your endpoint." : "Test bildirimi kuyruğa alındı — uç noktanızı kontrol edin."
-	},
-	"nplurals=1; plural=0;"
+	}
 );

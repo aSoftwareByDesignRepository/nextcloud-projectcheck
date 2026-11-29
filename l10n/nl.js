@@ -291,7 +291,7 @@ OC.L10N.register(
 	"Change status" : "Status wijzigen",
 	"Changelog" : "Wijzigingslog",
 	"Changes: {changes}" : "Wijzigingen: {changes}",
-	"Check Partner" : "Controleer partner",
+	"Check Partner" : "Check Partner",
 	"Check connection" : "Verbinding controleren",
 	"Checking connection…" : "Verbinding controleren…",
 	"Choose a passphrase of at least 12 characters." : "Kies een wachtwoordzin van minstens 12 tekens.",

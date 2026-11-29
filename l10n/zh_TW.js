@@ -291,7 +291,7 @@ OC.L10N.register(
 	"Change status" : "更改狀態",
 	"Changelog" : "更新日誌",
 	"Changes: {changes}" : "更改：{changes}",
-	"Check Partner" : "Check 合作夥伴",
+	"Check Partner" : "Check Partner",
 	"Check connection" : "檢查連線",
 	"Checking connection…" : "正在檢查連線……",
 	"Choose a passphrase of at least 12 characters." : "請選擇至少 12 個字元的密碼短語。",
