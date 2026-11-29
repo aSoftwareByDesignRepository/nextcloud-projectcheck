@@ -342,7 +342,7 @@
 		const isEdit = window.timeEntryFormData && window.timeEntryFormData.isEdit;
 		const path = isEdit
 			? '/apps/projectcheck/time-entries/' + window.timeEntryFormData.timeEntryId
-			: '/apps/projectcheck/time-entries';
+			: '/apps/projectcheck/time-entries'; // urlgate:ok feeds ProjectCheckApi.put/post (OC.generateUrl in common/api.js)
 		const payload = buildSubmitPayload(data);
 
 		form.classList.add('submitting');
@@ -665,7 +665,7 @@
 		}
 		rateInput.setAttribute('aria-busy', 'true');
 		try {
-			const path = '/apps/projectcheck/api/projects/' + projectId + '/resolve-hourly-rate';
+			const path = '/apps/projectcheck/api/projects/' + projectId + '/resolve-hourly-rate'; // urlgate:ok feeds ProjectCheckApi.get (OC.generateUrl in common/api.js)
 			const payload = await window.ProjectCheckApi.get(path, { date: isoDate });
 			if (payload && payload.success && payload.data) {
 				rateInput.value = String(payload.data.hourly_rate);
