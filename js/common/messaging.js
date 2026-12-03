@@ -230,7 +230,7 @@ const ProjectControlMessaging = {
    * Show error message
    */
   error(message, options = {}) {
-    return this.show('error', message, { duration: 8000, ...options });
+    return this.show('error', message, { duration: 0, ...options });
   },
 
   /**
