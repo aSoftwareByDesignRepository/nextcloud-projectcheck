@@ -11,8 +11,6 @@ declare(strict_types=1);
 
 namespace OCA\ProjectCheck\Db;
 
-use OCP\AppFramework\Db\Entity;
-
 /**
  * TimeEntry entity
  *
@@ -22,26 +20,33 @@ use OCP\AppFramework\Db\Entity;
  * @method void setProjectId(int $projectId)
  * @method string getUserId()
  * @method void setUserId(string $userId)
- * @method \DateTime getDate()
+ *   string getSourceApp()
+ * @method void setSourceApp(string $sourceApp)
+ *   string getSourceKey()
+ * @method void setSourceKey(string $sourceKey)
+ *   string getSourcePayloadHash()
+ * @method void setSourcePayloadHash(string $sourcePayloadHash)
+ *   \DateTime getDate()
  * @method void setDate(\DateTime $date)
  * @method float getHours()
  * @method void setHours(float $hours)
- * @method string|null getDescription()
+ *   string|null getDescription()
  * @method void setDescription(string|null $description)
- * @method float getHourlyRate()
+ *   float getHourlyRate()
  * @method void setHourlyRate(float $hourlyRate)
- * @method \DateTime getCreatedAt()
+ *   \DateTime getCreatedAt()
  * @method void setCreatedAt(\DateTime $createdAt)
- * @method \DateTime getUpdatedAt()
+ *   \DateTime getUpdatedAt()
  * @method void setUpdatedAt(\DateTime $updatedAt)
+ *   string getBillingStatus()
  * @method void setBillingStatus(string $billingStatus)
- * @method \DateTime|null getBilledAt()
+ *   \DateTime|null getBilledAt()
  * @method void setBilledAt(\DateTime|null $billedAt)
- * @method \DateTime|null getPaidAt()
+ *   \DateTime|null getPaidAt()
  * @method void setPaidAt(\DateTime|null $paidAt)
- * @method string|null getBillingChangedBy()
+ *   string|null getBillingChangedBy()
  * @method void setBillingChangedBy(string|null $billingChangedBy)
- * @method \DateTime|null getBillingChangedAt()
+ *   \DateTime|null getBillingChangedAt()
  * @method void setBillingChangedAt(\DateTime|null $billingChangedAt)
  */
 class TimeEntry extends Entity
@@ -51,6 +56,15 @@ class TimeEntry extends Entity
 
 	/** @var string */
 	protected $userId;
+
+	/** @var string */
+	protected $sourceApp;
+
+	/** @var string */
+	protected $sourceKey;
+
+	/** @var string */
+	protected $sourcePayloadHash;
 
 	/** @var \DateTime */
 	protected $date;
@@ -92,6 +106,9 @@ class TimeEntry extends Entity
 	{
 		$this->addType('projectId', 'integer');
 		$this->addType('userId', 'string');
+		$this->addType('sourceApp', 'string');
+		$this->addType('sourceKey', 'string');
+		$this->addType('sourcePayloadHash', 'string');
 		$this->addType('date', 'date');
 		$this->addType('hours', 'float');
 		$this->addType('description', 'string');
@@ -154,13 +171,13 @@ class TimeEntry extends Entity
 	/**
 	 * Get a non-locale-sensitive ISO date string for serialization.
 	 *
-	 * For user-visible display use {@see \OCA\ProjectCheck\Service\LocaleFormatService::date()}
-	 * (server-side) or `ProjectCheckFormat.dateFmt` (client-side); this helper
-	 * intentionally returns an ISO-8601 date so JSON payloads stay
-	 * machine-parseable across locales (audit ref. AUDIT-FINDINGS B10/H28).
-	 *
-	 * @return string
-	 */
+ * For user-visible display use {@see \OCA\ProjectCheck\Service\LocaleFormatService::date()}
+ * (server-side) or `ProjectCheckFormat.dateFmt` (client-side); this helper
+ * intentionally returns an ISO-8601 date so JSON payloads stay
+ * machine-parseable across locales (audit ref. AUDIT-FINDINGS B10/H28).
+ *
+ * @return string
+ */
 	public function getFormattedDate()
 	{
 		return $this->getDate()->format('Y-m-d');
@@ -169,15 +186,15 @@ class TimeEntry extends Entity
 	/**
 	 * Get time entry summary for display.
 	 *
-	 * Note: pre-formatted currency / hour fields are intentionally omitted.
-	 * The locale and currency context belongs in the presentation layer
-	 * (server: {@see \OCA\ProjectCheck\Service\LocaleFormatService};
-	 * client: `js/common/format.js`), so we expose raw numeric values and
-	 * let the caller render them. This avoids leaking the hard-coded
-	 * `€` glyph into JSON payloads (audit ref. AUDIT-FINDINGS B10/H28).
-	 *
-	 * @return array
-	 */
+ * Note: pre-formatted currency / hour fields are intentionally omitted.
+ * The locale and currency context belongs in the presentation layer
+ * (server: {@see \OCA\ProjectCheck\Service\LocaleFormatService};
+ * client: `js/common/format.js`), so we expose raw numeric values and
+ * let the caller render them. This avoids leaking the hard-coded
+ * `€` glyph into JSON payloads (audit ref. AUDIT-FINDINGS B10/H28).
+ *
+ * @return array
+ */
 	public function getSummary()
 	{
 		return [
@@ -194,15 +211,18 @@ class TimeEntry extends Entity
 			'paidAt' => $this->getPaidAt() ? $this->getPaidAt()->format('Y-m-d H:i:s') : null,
 			'billingLocked' => $this->isBillingLocked(),
 			'createdAt' => $this->getCreatedAt()->format('Y-m-d H:i:s'),
-			'updatedAt' => $this->getUpdatedAt()->format('Y-m-d H:i:s')
+			'updatedAt' => $this->getUpdatedAt()->format('Y-m-d H:i:s'),
+			'sourceApp' => $this->sourceApp,
+			'sourceKey' => $this->sourceKey,
+			'sourcePayloadHash' => $this->sourcePayloadHash,
 		];
 	}
 
 	/**
 	 * Validate time entry data. Values are machine-readable codes; translate in the service layer.
 	 *
-	 * @return array field name => error code
-	 */
+ * @return array field name => error code
+ */
 	public function validate()
 	{
 		$errors = [];
@@ -245,8 +265,8 @@ class TimeEntry extends Entity
 	/**
 	 * Check if time entry data is valid
 	 *
-	 * @return bool
-	 */
+ * @return bool
+ */
 	public function isValid()
 	{
 		return empty($this->validate());
