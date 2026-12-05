@@ -35,7 +35,7 @@ final class Version2017Date202612040000 extends SimpleMigrationStep
 			if (!$table->hasColumn('source_app')) {
 				$table->addColumn('source_app', Types::STRING, [
 					'length' => 32,
-					'nullable' => true,
+					'notnull' => false,
 				]);
 				$output->info('projectcheck: added source_app column to pc_time_entries');
 			}
@@ -44,7 +44,7 @@ final class Version2017Date202612040000 extends SimpleMigrationStep
 			if (!$table->hasColumn('source_key')) {
 				$table->addColumn('source_key', Types::STRING, [
 					'length' => 64,
-					'nullable' => true,
+					'notnull' => false,
 				]);
 				$output->info('projectcheck: added source_key column to pc_time_entries');
 			}
@@ -53,7 +53,7 @@ final class Version2017Date202612040000 extends SimpleMigrationStep
 			if (!$table->hasColumn('source_payload_hash')) {
 				$table->addColumn('source_payload_hash', Types::STRING, [
 					'length' => 64,
-					'nullable' => true,
+					'notnull' => false,
 				]);
 				$output->info('projectcheck: added source_payload_hash column to pc_time_entries');
 			}

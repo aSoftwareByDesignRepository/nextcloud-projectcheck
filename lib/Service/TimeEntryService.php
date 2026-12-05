@@ -110,6 +110,14 @@ class TimeEntryService
 		$timeEntry = new TimeEntry();
 		$timeEntry->setProjectId($pid);
 		$timeEntry->setUserId($userId);
+		// Server-side facade provenance. Normal web/mobile callers never pass these
+		// keys; when the sibling facade does, they are written inside the same
+		// service transaction as hours/counters (spec FM-03).
+		if (isset($data['source_app']) && isset($data['source_key'])) {
+			$timeEntry->setSourceApp((string)$data['source_app']);
+			$timeEntry->setSourceKey((string)$data['source_key']);
+			$timeEntry->setSourcePayloadHash((string)($data['source_payload_hash'] ?? ''));
+		}
 		$timeEntry->setDate($parsedDate);
 		$timeEntry->setHours((float)$data['hours']);
 		$timeEntry->setDescription($data['description'] ?? '');
@@ -300,6 +308,9 @@ class TimeEntryService
 		}
 		if (isset($data['description'])) {
 			$timeEntry->setDescription((string)$data['description']);
+		}
+		if (isset($data['source_payload_hash'])) {
+			$timeEntry->setSourcePayloadHash((string)$data['source_payload_hash']);
 		}
 
 		$targetProjectId = (int) $timeEntry->getProjectId();

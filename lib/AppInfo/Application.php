@@ -275,6 +275,22 @@ class Application extends App implements IBootstrap
 			);
 		});
 
+		// Trusted-app time capture handshakes (server-side only). The write facade
+		// delegates content writes to TimeEntryService; direct mapper access here is
+		// limited to identity lookup/reconciliation.
+		$context->registerService(\OCA\ProjectCheck\Public\ProjectTimeReadFacade::class, function ($c) {
+			return new \OCA\ProjectCheck\Public\ProjectTimeReadFacade(
+				$c->query(\OCA\ProjectCheck\Db\TimeEntryMapper::class),
+				$c->query('ProjectService'),
+			);
+		});
+		$context->registerService(\OCA\ProjectCheck\Public\ProjectTimeWriteFacade::class, function ($c) {
+			return new \OCA\ProjectCheck\Public\ProjectTimeWriteFacade(
+				$c->query(\OCA\ProjectCheck\Db\TimeEntryMapper::class),
+				$c->query('TimeEntryService'),
+			);
+		});
+
 		$context->registerService('BudgetService', function ($c) {
 			return new \OCA\ProjectCheck\Service\BudgetService(
 				$c->query(\OCA\ProjectCheck\Db\TimeEntryMapper::class),

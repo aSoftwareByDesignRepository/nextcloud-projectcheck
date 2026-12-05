@@ -101,6 +101,45 @@ class TimeEntryMapper extends QBMapper
 	}
 
 	/**
+	 * Find a facade-owned time entry by immutable source identity.
+	 */
+	public function findBySource(string $sourceApp, string $sourceKey): ?TimeEntry
+	{
+		try {
+			$qb = $this->db->getQueryBuilder();
+			$qb->select('*')
+				->from($this->getTableName())
+				->where($qb->expr()->eq('source_app', $qb->createNamedParameter($sourceApp)))
+				->andWhere($qb->expr()->eq('source_key', $qb->createNamedParameter($sourceKey)))
+				->setMaxResults(1);
+			return $this->findEntity($qb);
+		} catch (\OCP\AppFramework\Db\DoesNotExistException | \OCP\AppFramework\Db\MultipleObjectsReturnedException) {
+			return null;
+		}
+	}
+
+	/**
+	 * @param list<int> $ids
+	 * @return array<int,TimeEntry> keyed by id
+	 */
+	public function findMapByIds(array $ids): array
+	{
+		$ids = array_values(array_unique(array_filter(array_map('intval', $ids), static fn(int $id): bool => $id > 0)));
+		if ($ids === []) {
+			return [];
+		}
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('*')
+			->from($this->getTableName())
+			->where($qb->expr()->in('id', $qb->createNamedParameter($ids, IQueryBuilder::PARAM_INT_ARRAY)));
+		$out = [];
+		foreach ($this->findEntities($qb) as $entry) {
+			$out[(int)$entry->getId()] = $entry;
+		}
+		return $out;
+	}
+
+	/**
 	 * Find time entry by ID
 	 *
 	 * @param int $id Time entry ID
@@ -414,6 +453,7 @@ class TimeEntryMapper extends QBMapper
 			->set('hours', $qb->createNamedParameter((string) $entry->getHours()))
 			->set('description', $qb->createNamedParameter($entry->getDescription()))
 			->set('hourly_rate', $qb->createNamedParameter((string) $entry->getHourlyRate()))
+			->set('source_payload_hash', $qb->createNamedParameter((string) $entry->getSourcePayloadHash()))
 			->set('updated_at', $qb->createNamedParameter($entry->getUpdatedAt()->format('Y-m-d H:i:s')))
 			->where($qb->expr()->eq('id', $qb->createNamedParameter((int) $entry->getId(), IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->eq('billing_status', $qb->createNamedParameter($expectedStatus)))
@@ -1448,6 +1488,9 @@ class TimeEntryMapper extends QBMapper
 		$timeEntry->setId((int) $row['id']);
 		$timeEntry->setProjectId((int) $row['project_id']);
 		$timeEntry->setUserId($row['user_id']);
+		$timeEntry->setSourceApp($row['source_app'] ?? null);
+		$timeEntry->setSourceKey($row['source_key'] ?? null);
+		$timeEntry->setSourcePayloadHash($row['source_payload_hash'] ?? null);
 		$timeEntry->setDate(SafeDateTime::fromRequired($row['date'] ?? null, 'time_entries.date'));
 		$timeEntry->setHours((float) $row['hours']);
 		$timeEntry->setDescription($row['description']);
