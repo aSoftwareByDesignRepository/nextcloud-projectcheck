@@ -63,6 +63,51 @@ class ProjectTimeReadFacade
         return FacadeResult::success(['allowed' => $this->projectService->canUserAddTimeEntryForProject($actorUid, $projectId)]);
     }
 
+    /**
+     * Describe already-linked projects for sibling capture apps without widening visibility.
+     *
+     * Labels are included only when ProjectCheck's ordinary project-access predicate
+     * permits the actor to see the project. Missing, revoked, archived, and otherwise
+     * non-bookable projects all fail closed as `unavailable`; archived-but-visible
+     * projects may keep their truthful label so legacy links remain identifiable.
+     *
+     * @param list<int> $projectIds
+     */
+    public function describeProjectsForTimeActor(string $actorUid, array $projectIds): FacadeResult
+    {
+        $ids = array_values(array_unique(array_filter(array_map('intval', $projectIds), static fn(int $id): bool => $id > 0)));
+        if (count($ids) > 200) {
+            return FacadeResult::failure('validation_failed', 'At most 200 projects may be described at once.');
+        }
+        $rows = [];
+        foreach ($ids as $projectId) {
+            $project = $this->projectService->getProject($projectId);
+            $accessible = $project !== null && $this->projectService->canUserAccessProject($actorUid, $projectId);
+            $bookable = $project !== null && $this->projectService->canUserAddTimeEntryForProject($actorUid, $projectId);
+            $row = [
+                'projectId' => $projectId,
+                'state' => $accessible && $bookable ? 'available' : 'unavailable',
+                'bookable' => $bookable,
+                'name' => null,
+                'customerId' => null,
+                'customerName' => null,
+                'status' => null,
+                'projectType' => null,
+                'isOverhead' => null,
+            ];
+            if ($project !== null && $accessible) {
+                $row['name'] = mb_substr((string)$project->getName(), 0, 200);
+                $row['customerId'] = (int)$project->getCustomerId();
+                $row['customerName'] = mb_substr((string)$project->getCustomerName(), 0, 200);
+                $row['status'] = (string)$project->getStatus();
+                $row['projectType'] = (string)$project->getProjectType();
+                $row['isOverhead'] = $project->isOverhead();
+            }
+            $rows[$projectId] = $row;
+        }
+        return FacadeResult::success(['projects' => $rows]);
+    }
+
     /** @param list<int> $pcTimeEntryIds */
     public function inspectCaptureLinks(string $actorUid, array $pcTimeEntryIds): FacadeResult
     {
