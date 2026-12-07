@@ -464,8 +464,10 @@ class Application extends App implements IBootstrap
 			);
 		});
 
-		// Alias for legacy mis-cased controller resolution
-		$context->registerService(\OCA\ProjectCheck\Controller\TimeentryController::class, function ($c) {
+		// Alias for legacy mis-cased controller resolution (string name on
+		// purpose: no such class exists — a ::class literal would only produce
+		// this same string but looks like a resolvable reference).
+		$context->registerService('OCA\\ProjectCheck\\Controller\\TimeentryController', function ($c) {
 			return $c->query(\OCA\ProjectCheck\Controller\TimeEntryController::class);
 		});
 
