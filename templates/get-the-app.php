@@ -69,6 +69,7 @@ include __DIR__ . '/common/page-start.php';
 			<a class="pc-btn pc-btn--primary pc-get-app__play" href="<?php p($playStore); ?>" target="_blank" rel="noopener noreferrer">
 				<span class="pc-get-app__play-icon" aria-hidden="true"><?php print_unescaped(IconCatalog::render('smartphone')); ?></span>
 				<span class="pc-get-app__play-label"><?php p($l->t('Get it on Google Play')); ?></span>
+				<span class="pc-sr-only"><?php p($l->t('(opens in a new tab)')); ?></span>
 			</a>
 			<p class="pc-get-app__price-hint">
 				<?php p($l->t('On Google Play. Your organisation licenses official mobile seats — the web app stays free.')); ?>
@@ -108,6 +109,7 @@ include __DIR__ . '/common/page-start.php';
 				<a class="pc-get-app__action" href="<?php p((string)$row['href']); ?>" target="_blank" rel="noopener noreferrer">
 					<span class="pc-get-app__action-label"><?php p((string)$row['label']); ?></span>
 					<span class="pc-get-app__action-external" aria-hidden="true">↗</span>
+					<span class="pc-sr-only"><?php p($l->t('(opens in a new tab)')); ?></span>
 				</a>
 			<?php endforeach; ?>
 		</nav>

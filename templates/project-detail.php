@@ -39,8 +39,10 @@ if (!isset($project) || !($project instanceof \OCA\ProjectCheck\Db\Project)) {
 
 $projectId = $project->getId();
 $costRateMode = $_['costRateMode'] ?? $project->getCostRateMode();
-$statusClass = 'status-' . strtolower(str_replace(' ', '-', $project->getStatus()));
-$priorityClass = 'priority-' . strtolower($project->getPriority());
+$statusClass = 'status-' . strtolower(str_replace(' ', '-', (string)$project->getStatus()));
+// Legacy rows can carry NULL priority — never feed '' into $l->t() (500s).
+$priorityValue = trim((string)($project->getPriority() ?? ''));
+$priorityClass = 'priority-' . strtolower($priorityValue !== '' ? $priorityValue : 'none');
 $budgetConsumption = isset($budgetConsumption) ? $budgetConsumption : 0;
 $warningLevel = isset($warningLevel) ? $warningLevel : 'none';
 $allowedStatusTargets = $_['allowedStatusTargets'] ?? [];
@@ -342,7 +344,7 @@ include __DIR__ . '/common/page-start.php';
                             </div>
                             <div class="pc-entity-facts__chip" role="listitem">
                                 <span class="pc-entity-facts__chip-label"><?php p($l->t('Priority')); ?></span>
-                                <span class="priority-badge <?php p($priorityClass); ?>"><?php p($l->t((string)$project->getPriority())); ?></span>
+                                <span class="priority-badge <?php p($priorityClass); ?>"><?php p($priorityValue !== '' ? $l->t($priorityValue) : $l->t('Not set')); ?></span>
                             </div>
                             <div class="pc-entity-facts__chip" role="listitem">
                                 <span class="pc-entity-facts__chip-label"><?php p($l->t('Project type')); ?></span>
@@ -483,42 +485,76 @@ include __DIR__ . '/common/page-start.php';
                         </p>
                         <?php endif; ?>
                     </div>
+                    <?php
+                    // Only offer the settle step that actually has work — a
+                    // button whose preview can only say "0 affected" is a
+                    // dead end. Close-out always includes the invoice step,
+                    // so with nothing open it duplicates "mark paid" and is
+                    // only offered while open hours exist.
+                    $stlOpenHours = (float)($stlCounters['open_hours'] ?? 0);
+                    $stlInvoicedHours = (float)($stlCounters['invoiced_hours'] ?? 0);
+                    $stlCanInvoice = $stlCanSettle && $stlOpenHours > 0;
+                    $stlCanMarkPaid = $stlCanSettle && $stlInvoicedHours > 0;
+                    $stlCanCloseOut = $stlCanInvoice;
+                    $stlShowReviewLink = $stlOpenHours > 0 && !empty($_['settlementReviewUrl']);
+                    $stlHasMoreOptions = $stlCanCloseOut
+                        || !empty($_['invoicingCheckCreateUrl'])
+                        || !empty($_['invoicingCheckReceivablesUrl']);
+                    $stlHasSettleActions = $stlCanInvoice || $stlCanMarkPaid;
+                    ?>
+                    <?php if ($stlShowReviewLink || $stlHasSettleActions): ?>
                     <div class="pc-invoicing-actions">
-                        <a class="button secondary" href="<?php p((string)($_['settlementReviewUrl'] ?? '')); ?>">
+                        <?php if ($stlShowReviewLink): ?>
+                        <a class="button secondary" href="<?php p((string)$_['settlementReviewUrl']); ?>">
                             <span data-lucide="list" class="lucide-icon" aria-hidden="true"></span>
                             <?php p($l->t('Review open hours')); ?>
                         </a>
-                        <?php if (!empty($_['invoicingCheckCreateUrl'])): ?>
-                            <a class="button secondary" href="<?php p((string)$_['invoicingCheckCreateUrl']); ?>">
-                                <span data-lucide="receipt" class="lucide-icon" aria-hidden="true"></span>
-                                <?php p($l->t('Create invoice (the invoicing app)')); ?>
-                            </a>
                         <?php endif; ?>
-                        <?php if (!empty($_['invoicingCheckReceivablesUrl'])): ?>
-                            <a class="button secondary" href="<?php p((string)$_['invoicingCheckReceivablesUrl']); ?>">
-                                <span data-lucide="wallet" class="lucide-icon" aria-hidden="true"></span>
-                                <?php p($l->t('Open unpaid invoices (the invoicing app)')); ?>
-                            </a>
-                        <?php endif; ?>
-                        <?php if ($stlCanSettle): ?>
+                        <?php if ($stlCanInvoice): ?>
                             <button type="button" class="button primary pc-project-settle-btn" data-settle-action="invoice_open"
                                 aria-haspopup="dialog" aria-controls="projectSettleModal">
                                 <span data-lucide="file-text" class="lucide-icon" aria-hidden="true"></span>
                                 <?php p($l->t('Invoice all open…')); ?>
                             </button>
-                            <button type="button" class="button primary pc-project-settle-btn" data-settle-action="mark_paid"
+                        <?php endif; ?>
+                        <?php if ($stlCanMarkPaid): ?>
+                            <button type="button" class="button <?php p($stlCanInvoice ? 'secondary' : 'primary'); ?> pc-project-settle-btn" data-settle-action="mark_paid"
                                 aria-haspopup="dialog" aria-controls="projectSettleModal">
                                 <span data-lucide="circle-check" class="lucide-icon" aria-hidden="true"></span>
                                 <?php p($l->t('Mark all invoiced as paid…')); ?>
                             </button>
-                            <button type="button" class="button secondary pc-project-settle-btn" data-settle-action="close_out"
-                                aria-haspopup="dialog" aria-controls="projectSettleModal">
-                                <span data-lucide="wallet" class="lucide-icon" aria-hidden="true"></span>
-                                <?php p($l->t('Close out (invoice, then mark paid)…')); ?>
-                            </button>
                         <?php endif; ?>
                     </div>
-                    <?php if ($stlCanSettle): ?>
+                    <?php endif; ?>
+                    <?php if ($stlHasMoreOptions): ?>
+                    <details class="pc-advanced-details pc-invoicing-actions__more">
+                        <summary class="pc-advanced-details__summary"><?php p($l->t('More options')); ?></summary>
+                        <div class="pc-advanced-details__body">
+                            <div class="pc-invoicing-actions">
+                                <?php if ($stlCanCloseOut): ?>
+                                    <button type="button" class="button secondary pc-project-settle-btn" data-settle-action="close_out"
+                                        aria-haspopup="dialog" aria-controls="projectSettleModal">
+                                        <span data-lucide="wallet" class="lucide-icon" aria-hidden="true"></span>
+                                        <?php p($l->t('Close out (invoice, then mark paid)…')); ?>
+                                    </button>
+                                <?php endif; ?>
+                                <?php if (!empty($_['invoicingCheckCreateUrl'])): ?>
+                                    <a class="button secondary" href="<?php p((string)$_['invoicingCheckCreateUrl']); ?>">
+                                        <span data-lucide="receipt" class="lucide-icon" aria-hidden="true"></span>
+                                        <?php p($l->t('Create invoice (the invoicing app)')); ?>
+                                    </a>
+                                <?php endif; ?>
+                                <?php if (!empty($_['invoicingCheckReceivablesUrl'])): ?>
+                                    <a class="button secondary" href="<?php p((string)$_['invoicingCheckReceivablesUrl']); ?>">
+                                        <span data-lucide="wallet" class="lucide-icon" aria-hidden="true"></span>
+                                        <?php p($l->t('Open unpaid invoices (the invoicing app)')); ?>
+                                    </a>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    </details>
+                    <?php endif; ?>
+                    <?php if ($stlHasSettleActions): ?>
                         <p class="form-hint"><?php p($l->t('Each action shows how many hours are affected before anything changes. Close-out is two confirmations — open hours become invoiced, then invoiced hours become paid. There is no shortcut that skips invoiced.')); ?></p>
                     <?php endif; ?>
                 </div>
@@ -724,7 +760,7 @@ include __DIR__ . '/common/page-start.php';
                                         <a class="file-name"
                                             href="<?php p($urlGenerator->linkToRoute('projectcheck.project_file.download', ['projectId' => $projectId, 'fileId' => $file->getId()])); ?>"
                                             target="_blank" rel="noreferrer noopener">
-                                            <?php p($file->getDisplayName()); ?>
+                                            <?php p($file->getDisplayName()); ?><span class="pc-sr-only"><?php p($l->t('(opens in a new tab)')); ?></span>
                                         </a>
                                         <div class="file-details">
                                             <span><?php p($l->t('Uploaded by %s', [$file->getUploadedBy()])); ?></span>
@@ -741,7 +777,7 @@ include __DIR__ . '/common/page-start.php';
                                         target="_blank" rel="noreferrer noopener"
                                         aria-label="<?php p($l->t('Download %s', [$file->getDisplayName()])); ?>">
                                         <span data-lucide="download" class="lucide-icon" aria-hidden="true"></span>
-                                        <span><?php p($l->t('Download')); ?></span>
+                                        <span><?php p($l->t('Download')); ?><span class="pc-sr-only"><?php p($l->t('(opens in a new tab)')); ?></span></span>
                                     </a>
                                     <?php if ($canManageFiles): ?>
                                         <button type="button"

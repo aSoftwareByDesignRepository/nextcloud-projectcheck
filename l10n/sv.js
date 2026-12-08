@@ -957,6 +957,7 @@ OC.L10N.register(
 	"More about this project" : "Mer om det här projektet",
 	"More filters" : "Fler filter",
 	"More information" : "Mer information",
+	"More options" : "Fler alternativ",
 	"Move projects to another customer" : "Flytta projekt till en annan kund",
 	"Must be at least %s" : "Måste vara minst %s",
 	"Must be at least %s characters long" : "Måste vara minst %s tecken lång",

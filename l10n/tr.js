@@ -957,6 +957,7 @@ OC.L10N.register(
 	"More about this project" : "Bu proje hakkında daha fazlası",
 	"More filters" : "Diğer filtreler",
 	"More information" : "Daha fazla bilgi",
+	"More options" : "Diğer seçenekler",
 	"Move projects to another customer" : "Projeleri başka bir müşteriye taşıyın",
 	"Must be at least %s" : "En az %s olmalıdır",
 	"Must be at least %s characters long" : "En az %s karakter uzunluğunda olmalıdır",

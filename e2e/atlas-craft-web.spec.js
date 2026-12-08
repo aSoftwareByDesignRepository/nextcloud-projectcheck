@@ -191,7 +191,7 @@ test.describe('atlas craft: projectcheck web surfaces', () => {
 		await waitApp(page);
 		const modals = [
 			['status-modal', '#open-status-modal-btn', '#statusChangeModal', '#cancel-status-change'],
-			['settle-modal', '.pc-project-settle-btn[data-settle-action="invoice_open"]', '#projectSettleModal', '#cancel-project-settle'],
+			['settle-modal', '.pc-project-settle-btn', '#projectSettleModal', '#cancel-project-settle'],
 			['add-member-modal', '#add-team-member-btn', '#addTeamMemberModal', '#cancel-add-member'],
 		];
 		for (const [name, open, modal, cancel] of modals) {

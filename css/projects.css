@@ -9805,6 +9805,12 @@ a.project-title:hover,
 	min-height: 44px;
 }
 
+/* Secondary settle actions + cross-app links live behind the
+   "More options" disclosure so the row keeps one primary step. */
+.pc-invoicing-actions__more {
+	margin-top: var(--pc-space-2, 8px);
+}
+
 /* Project list "Invoicing" cell */
 .pc-invoicing-cell {
 	display: flex;
