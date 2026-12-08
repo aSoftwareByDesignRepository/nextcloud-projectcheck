@@ -2094,5 +2094,6 @@ OC.L10N.register(
 	"Token revoked." : "Token iptal edildi.",
 	"Token rotated." : "Token yenilendi.",
 	"Users can now create their own AI tokens." : "Kullanıcılar artık kendi AI token’larını oluşturabilir."
-	}
+	},
+	"nplurals=1; plural=0;"
 );

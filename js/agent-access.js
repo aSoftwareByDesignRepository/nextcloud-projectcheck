@@ -44,25 +44,31 @@
 
 	function api(path, options) {
 		options = options || {};
-		var headers = { 'requesttoken': requestToken() };
-		if (options.body !== undefined) {
-			headers['Content-Type'] = 'application/json';
-		}
-		return fetch(url(path), {
-			method: options.method || 'GET',
-			headers: headers,
-			body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
-			credentials: 'same-origin'
-		}).then(function (resp) {
-			return resp.json().catch(function () { return {}; }).then(function (data) {
-				if (!resp.ok) {
-					var err = new Error((data.error && data.error.message) || resp.statusText || 'error');
-					err.code = data.error && data.error.code;
-					err.fields = data.error && data.error.details && data.error.details.fields;
-					throw err;
+		return new Promise(function (resolve, reject) {
+			var xhr = new XMLHttpRequest();
+			xhr.open(options.method || 'GET', url(path), true);
+			xhr.setRequestHeader('requesttoken', requestToken());
+			if (options.body !== undefined) {
+				xhr.setRequestHeader('Content-Type', 'application/json');
+			}
+			xhr.onreadystatechange = function () {
+				if (xhr.readyState !== 4) {
+					return;
 				}
-				return data;
-			});
+				var data = {};
+				try {
+					data = JSON.parse(xhr.responseText || '{}');
+				} catch (e) { /* non-JSON body — keep {} */ }
+				if (xhr.status >= 200 && xhr.status < 300) {
+					resolve(data);
+					return;
+				}
+				var err = new Error((data.error && data.error.message) || xhr.statusText || 'error');
+				err.code = data.error && data.error.code;
+				err.fields = data.error && data.error.details && data.error.details.fields;
+				reject(err);
+			};
+			xhr.send(options.body !== undefined ? JSON.stringify(options.body) : null);
 		});
 	}
 
@@ -213,8 +219,29 @@
 			el.hidden = true;
 			if (input) {
 				input.removeAttribute('aria-invalid');
+				if (input.getAttribute('aria-describedby') === el.id) {
+					input.removeAttribute('aria-describedby');
+				}
 			}
 		}
+	}
+
+	/* field_error_stale_on_valid_input: a failed submit paints the inline
+	   error + aria-invalid; editing the field must clear both without a
+	   re-submit round-trip (same wireFieldClearOnEdit idiom as
+	   _shared/field-errors). The scopes error clears only once at least
+	   one chip is checked — toggling to zero keeps the field invalid. */
+	if (labelInput) {
+		labelInput.addEventListener('input', function () {
+			fieldError(labelError, labelInput, '');
+		});
+	}
+	if (chipsBox) {
+		chipsBox.addEventListener('change', function (e) {
+			if (e.target && e.target.name === 'scope' && customScopes().length) {
+				fieldError(scopesError, null, '');
+			}
+		});
 	}
 
 	var mintForm = document.getElementById(prefix + '-agent-mint-form');
@@ -356,6 +383,7 @@
 
 	// ── revoke / rotate ──────────────────────────────────────────────
 
+	var revokeTitle = document.getElementById(prefix + '-agent-revoke-h');
 	var revokeText = document.getElementById(prefix + '-agent-revoke-text');
 	var revokeConfirm = document.getElementById(prefix + '-agent-revoke-confirm');
 	var revokeCancel = document.getElementById(prefix + '-agent-revoke-cancel');
@@ -365,8 +393,18 @@
 	// reload once the secret dialog closes so canonical markup renders it.
 	var pendingReload = false;
 
+	function confirmationTitle(kind) {
+		if (kind === 'webhook') {
+			return t('Revoke webhook endpoint?');
+		}
+		return kind === 'rotate' ? t('Rotate token?') : t('Revoke token?');
+	}
+
 	function askConfirm(kind, tokenId, label) {
 		pendingAction = { kind: kind, tokenId: tokenId };
+		if (revokeTitle) {
+			revokeTitle.textContent = confirmationTitle(kind);
+		}
 		if (revokeText) {
 			revokeText.textContent = kind === 'webhook'
 				? t('Stop notifications to') + ' "' + label + '"? ' + t('Pending events are dropped — your AI can register a new endpoint any time.')
@@ -639,6 +677,9 @@
 			if (w.lastStatus === 'failed') {
 				last += ' — ' + t('failed');
 			}
+			if (w.failCount > 0) {
+				last += ' · ' + t('Failed deliveries:') + ' ' + String(w.failCount);
+			}
 			tr.appendChild(cell(t('Last delivery'), last));
 			var actions = document.createElement('td');
 			actions.className = prefix + '-row-actions';
@@ -670,7 +711,7 @@
 		if (inner instanceof Node) {
 			td.appendChild(inner);
 		} else {
-			td.innerHTML = inner;
+			td.textContent = inner == null ? '' : String(inner);
 		}
 		return td;
 	}

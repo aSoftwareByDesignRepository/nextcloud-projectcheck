@@ -5,6 +5,7 @@ declare(strict_types=1);
 
 namespace OCA\ProjectCheck\Tests\Unit\Agent;
 
+use OCA\ProjectCheck\Agent\AgentAccessGate;
 use OCA\ProjectCheck\Agent\AgentAudit;
 use OCA\ProjectCheck\Agent\AgentContext;
 use OCA\ProjectCheck\Agent\AgentException;
@@ -109,7 +110,7 @@ class AgentAuthMiddlewareTest extends TestCase
 		}
 	}
 
-	private function middlewareWithManifest(array $tools, ?AgentWebhookDispatcher $dispatcher = null): void
+	private function middlewareWithManifest(array $tools, ?AgentWebhookDispatcher $dispatcher = null, ?AgentAccessGate $accessGate = null): void
 	{
 		file_put_contents($this->manifestFile, json_encode([
 			'schemaVersion' => 1,
@@ -128,6 +129,7 @@ class AgentAuthMiddlewareTest extends TestCase
 			$this->logger,
 			'projectcheck',
 			$dispatcher,
+			$accessGate,
 		);
 	}
 
@@ -238,6 +240,45 @@ class AgentAuthMiddlewareTest extends TestCase
 		$this->assertTrue($this->context->isArmed());
 		$this->assertSame('agent-owner', $this->context->uid());
 		$this->assertSame(5, $this->context->tokenId());
+	}
+
+	public function testTokenOwnerWithoutAppAccessDenied(): void
+	{
+		$gate = $this->createMock(AgentAccessGate::class);
+		$gate->method('canUseApp')->with('agent-owner')->willReturn(false);
+		$this->middlewareWithManifest([self::TOOL_WRITE], null, $gate);
+		$this->headers([self::HEADER => 'ckst_projectcheck_abc', 'Authorization' => '']);
+		$this->request->method('getPathInfo')->willReturn('/apps/projectcheck/mobile/v1/things');
+		$this->request->method('getMethod')->willReturn('POST');
+		$this->request->method('getParams')->willReturn(['title' => 'x']);
+		$this->tokenService->method('resolve')->willReturn($this->agentToken(['projectcheck:things:write']));
+		$this->seatGate->method('assertEntitled');
+		$this->auditMapper->expects($this->once())->method('record')
+			->with(5, 'agent-owner', 'pc_write', 'mobile#writeThing', null, 'denied', $this->anything());
+		$this->tokenService->expects($this->never())->method('touch');
+		try {
+			$this->middleware->beforeController(new \stdClass(), 'x');
+			$this->fail('a token whose owner lost app access must die on the next call');
+		} catch (AgentException $e) {
+			$this->assertSame('agent_scope_denied', $e->getErrorCode());
+			$this->assertSame(403, $e->getHttpStatus());
+		}
+	}
+
+	public function testTokenOwnerWithAppAccessPasses(): void
+	{
+		$gate = $this->createMock(AgentAccessGate::class);
+		$gate->expects($this->once())->method('canUseApp')->with('agent-owner')->willReturn(true);
+		$this->middlewareWithManifest([self::TOOL_READ], null, $gate);
+		$this->headers([self::HEADER => 'ckst_projectcheck_abc', 'Authorization' => '']);
+		$this->request->method('getPathInfo')->willReturn('/apps/projectcheck/mobile/v1/things');
+		$this->request->method('getMethod')->willReturn('GET');
+		$this->request->method('getParams')->willReturn([]);
+		$this->tokenService->method('resolve')->willReturn($this->agentToken());
+		$this->seatGate->method('assertEntitled');
+		$this->tokenService->expects($this->once())->method('touch');
+		$this->middleware->beforeController(new \stdClass(), 'x');
+		$this->assertTrue($this->context->isArmed());
 	}
 
 	public function testMissingScopeDenied(): void

@@ -59,14 +59,16 @@ final class AgentScopeChecker
 				continue;
 			}
 			if (!self::isValidFormat($scope) || self::containsWildcard($scope)) {
-				throw new AgentException('validation', 'Invalid scope: ' . $scope, 422, [
+				throw new AgentException('validation', 'Invalid scope.', 422, [
 					'fields' => ['scopes' => 'invalid_format'],
+					'scope' => $scope,
 				]);
 			}
 			if (!in_array($scope, $declared, true)) {
 				// Never grant what the contract does not declare.
-				throw new AgentException('validation', 'Undeclared scope: ' . $scope, 422, [
+				throw new AgentException('validation', 'Undeclared scope.', 422, [
 					'fields' => ['scopes' => 'undeclared_scope'],
+					'scope' => $scope,
 				]);
 			}
 			$grants[$scope] = true;

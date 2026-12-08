@@ -24,102 +24,90 @@
 	color: var(--color-text-maxcontrast, var(--pc-muted));
 }
 
-/* Token table — cards by default (mobile), real table ≥768px. */
+/* Token table — stacked card rows below 769px via the pc-table--cards
+ * markup contract (td data-cell labels); on desktop the modifier changes
+ * nothing. The card rules must stay INSIDE @media (max-width: 768.98px) —
+ * view-components.css canon. Writing them unscoped plus a min-width revert
+ * on the bare table class loses: pc-agent-table.pc-table--cards selectors
+ * (0,2,x) always outrank pc-agent-table reverts (0,1,x), which is exactly
+ * how this block once shipped the card layout to desktop. */
 .pc-agent-tablewrap { overflow: visible; }
 .pc-agent-table { width: 100%; border-collapse: collapse; }
-.pc-agent-table thead {
-	position: absolute;
-	width: 1px; height: 1px;
-	margin: -1px; padding: 0;
-	overflow: hidden;
-	clip: rect(0 0 0 0);
-	white-space: nowrap; border: 0;
-}
-.pc-agent-table,
-.pc-agent-table tbody,
-.pc-agent-table tr,
-.pc-agent-table td { display: block; width: 100%; }
-.pc-agent-table tbody tr {
-	display: grid;
-	gap: var(--pc-space-1, 4px);
-	padding: var(--pc-space-3, 12px) var(--pc-space-4, 16px);
-	margin-bottom: var(--pc-space-3, 12px);
-	border: 1px solid var(--color-border-dark, var(--pc-border));
-	border-radius: var(--pc-radius-md, 8px);
-	background: var(--color-main-background, var(--pc-bg-card));
-}
-.pc-agent-table td { border: 0; padding: 0; }
-.pc-agent-table td[data-cell]::before {
-	content: attr(data-cell);
-	display: block;
-	font-size: var(--pc-fs-xs, 0.75rem);
-	font-weight: 700;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
-	color: var(--color-text-maxcontrast, var(--pc-muted));
-	margin-bottom: 2px;
-}
-.pc-agent-table .pc-row-actions {
-	display: flex;
-	gap: var(--pc-space-2, 8px);
-	flex-wrap: wrap;
-	padding-top: var(--pc-space-2, 8px);
+@media (max-width: 768.98px) {
+	.pc-agent-table.pc-table--cards thead {
+		position: absolute;
+		width: 1px; height: 1px;
+		margin: -1px; padding: 0;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap; border: 0;
+	}
+	.pc-agent-table.pc-table--cards,
+	.pc-agent-table.pc-table--cards tbody,
+	.pc-agent-table.pc-table--cards tr,
+	.pc-agent-table.pc-table--cards td { display: block; width: 100%; }
+	.pc-agent-table.pc-table--cards tbody tr {
+		display: grid;
+		gap: var(--pc-space-1, 4px);
+		padding: var(--pc-space-3, 12px) var(--pc-space-4, 16px);
+		margin-bottom: var(--pc-space-3, 12px);
+		border: 1px solid var(--color-border-dark, var(--pc-border));
+		border-radius: var(--pc-radius-md, 8px);
+		background: var(--color-main-background, var(--pc-bg-card));
+	}
+	.pc-agent-table.pc-table--cards td { border: 0; padding: 0; }
+	.pc-agent-table.pc-table--cards td[data-cell]::before {
+		content: attr(data-cell);
+		display: block;
+		font-size: var(--pc-fs-xs, 0.75rem);
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-text-maxcontrast, var(--pc-muted));
+		margin-bottom: 2px;
+	}
+	.pc-agent-table.pc-table--cards .pc-row-actions {
+		display: flex;
+		gap: var(--pc-space-2, 8px);
+		flex-wrap: wrap;
+		padding-top: var(--pc-space-2, 8px);
+	}
 }
 .pc-agent-row--inactive .pc-agent-label,
 .pc-agent-row--inactive .pc-agent-owner {
 	opacity: 0.6;
 }
 
-@media (min-width: 768px) {
-	.pc-agent-table thead {
-		position: static;
-		width: auto; height: auto;
-		margin: 0;
-		overflow: visible;
-		clip: auto;
-		white-space: normal;
-	}
-	.pc-agent-table { display: table; }
-	.pc-agent-table thead { display: table-header-group; }
-	.pc-agent-table tbody { display: table-row-group; }
-	.pc-agent-table tr { display: table-row; }
+@media (min-width: 769px) {
 	.pc-agent-table tbody tr {
-		display: table-row;
-		padding: 0;
-		margin-bottom: 0;
-		border: 0;
 		border-bottom: 1px solid var(--color-border-dark, var(--pc-border));
-		border-radius: 0;
-		background: transparent;
 	}
 	.pc-agent-table td,
 	.pc-agent-table th {
-		display: table-cell;
 		padding: var(--pc-space-2, 8px) var(--pc-space-3, 12px);
 		vertical-align: top;
 		text-align: left;
 	}
-	.pc-agent-table td[data-cell]::before { content: none; }
-	/* clipped_control_text_at_screen_edge: a real-width actions column plus
-	   unbounded elastic cells pushed the table ~107px past the wrap at
-	   1280px — actions clipped at rest, labels clipped when scrolled (DS:
-	   row actions never force sideways scrolling). Bound the two elastic
-	   cells so summed min-contents fit: the label ellipsizes with a title
-	   fallback, scope pills wrap between whole badges inside the capped
-	   cell, and the actions cell returns to a real table-cell (the card
-	   layout's flex rule would otherwise anonymous-wrap it). Buttons keep
-	   normal wrapping: nowrap made the column's min-content the combined
+	/* clipped_control_text_at_screen_edge / cardless_form_table_hidden_mobile:
+	   a real-width actions column plus unbounded elastic cells pushed the
+	   table past the wrap at 1280px (~107px dutycheck, ~172px inventorycheck
+	   where the card affords only ~620px) — actions clipped at rest, labels
+	   clipped when scrolled (DS: row actions never force sideways scrolling).
+	   Bound the two elastic cells tighter so summed min-contents fit: the
+	   label ellipsizes with a title fallback, scope pills wrap between whole
+	   badges inside the capped cell, and the date cells reflow to two lines
+	   instead of pinning a max-content date column. Buttons keep normal
+	   wrapping: nowrap made the column's min-content the combined
 	   Rotate+Revoke width, which alone overran the wrap in long-action
 	   locales (de 'Widerrufen' clipped mid-glyph @1280px); with normal
-	   wrapping auto layout keeps both buttons on one line when space
-	   allows and stacks them when squeezed, so the table's summed
-	   min-content never exceeds the card. */
+	   wrapping auto layout keeps both buttons on one line when space allows
+	   and stacks them when squeezed, so the table's summed min-content never
+	   exceeds the card. */
 	.pc-agent-table td.pc-row-actions {
-		display: table-cell;
 		white-space: normal;
 		text-align: end;
 	}
-	.pc-agent-table td.pc-agent-label-cell { max-width: 14rem; }
+	.pc-agent-table td.pc-agent-label-cell { max-width: 10rem; }
 	.pc-agent-table .pc-agent-label {
 		display: inline-block;
 		max-width: 100%;
@@ -128,7 +116,31 @@
 		white-space: nowrap;
 		vertical-align: bottom;
 	}
-	.pc-agent-table td.pc-agent-scopes-cell { max-width: 12rem; }
+	/* meta_pill_overlap (ivc-vis-r44): the bound only decides how much
+	   room the Scopes column may claim — it can NEVER hold back paint.
+	   A nowrap pill contributes its full label as min-content (~166px
+	   measured for 21-char labels), so at 8rem the painted box was capped
+	   while the badge laid out at max-content and its tail painted over
+	   the Created column's glyphs. Now that pills wrap at word
+	   boundaries (below), the column shrinks to what the card affords;
+	   11rem is the generous ceiling — the wrap + overflow:hidden pair is
+	   the actual collision guard, and the badge-bbox probe fails CI if
+	   any pill ever escapes its td. */
+	.pc-agent-table td.pc-agent-scopes-cell { max-width: 11rem; }
+	/* Date cells carry '30 Nov 2026'-style medium dates — nowrap pinned each
+	   to ~110px max-content; letting the three tokens break to a second line
+	   drops the column to its longest word without losing information. */
+	.pc-agent-table td[data-ts] {
+		white-space: normal;
+	}
+	/* Header cells inherit NC core's th nowrap: 'Last used'/'Created' labels
+	   pinned their columns to full header width (~90px each) even after the
+	   data cells wrapped — the residual ~13px that still pushed Rotate+Revoke
+	   past a ~620px settings card (ivc-vis-r43). Header wrap is free space:
+	   two-line labels keep full meaning. */
+	.pc-agent-table th {
+		white-space: normal;
+	}
 }
 
 /* Family app sheets blanket-hide .pc-table-wrap at ≤640px expecting a
@@ -166,18 +178,23 @@
 	flex-wrap: wrap;
 	gap: var(--pc-space-1, 4px);
 }
-/* Scope pills must wrap BETWEEN whole badges, never fragment inside one —
- * the family .pc-badge recipe carries white-space:normal +
- * overflow-wrap:anywhere, which inside a squeezed flex cell collapses to
- * one-character-per-line columns (clipped_chips class). Pinning nowrap on
- * the dedicated scope class keeps each badge's min-content at the full
- * label, so auto table layout widens the Scopes cell to the widest pill
- * and flex-wrap breaks lines between intact pills. The two-class selector
- * is load-order-proof: a bare .pc-agent-scope ties .pc-badge's (0,1,0)
- * and loses whenever the app sheet is served after this pack. */
+/* Scope pills wrap BETWEEN badges first and at word boundaries inside
+ * one only when the 11rem cell cannot host the badge. nowrap keeps the
+ * whole label atomic for table min-content sizing, so the capped column
+ * still overruns the settings card even though overflow:hidden hides the
+ * paint (meta_pill_overlap, ivc-vis-r44). white-space:normal drops the
+ * cell's min-content to the longest word; break-word — NOT 'anywhere' —
+ * splits only genuinely unbreakable compounds and never collapses the
+ * pill to char-per-line (clipped_chips). overflow:hidden remains the
+ * last-resort paint guard. The two-class selector is load-order-proof:
+ * a bare .pc-agent-scope ties .pc-badge's (0,1,0) and loses whenever
+ * the app sheet is served after this pack. */
 .pc-agent-scopes .pc-agent-scope {
-	white-space: nowrap;
-	overflow-wrap: normal;
+	white-space: normal;
+	overflow-wrap: break-word;
+	min-width: 0;
+	max-width: 100%;
+	overflow: hidden;
 }
 .pc-agent-never {
 	color: var(--color-text-maxcontrast, var(--pc-muted));
@@ -264,6 +281,10 @@
 .pc-form-row legend { display: block; font-weight: 600; margin-bottom: var(--pc-space-1, 4px); }
 .pc-form-row input[type="password"],
 .pc-form-row input[type="text"] {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 44px;
 	padding: 8px 12px;
 	border: 1px solid var(--pc-form-border, var(--color-border-maxcontrast, #767676));
 	border-radius: var(--pc-radius-md, 8px);

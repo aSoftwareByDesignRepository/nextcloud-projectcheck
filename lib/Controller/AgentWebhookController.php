@@ -19,8 +19,10 @@ use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\PublicPage;
 use OCP\AppFramework\Http\Attribute\UserRateLimit;
 use OCP\AppFramework\Http\JSONResponse;
+use OCP\IL10N;
 use OCP\IRequest;
 use OCP\IUserSession;
+use OCP\L10N\IFactory;
 
 /**
  * NH-02 outbound webhook subscriptions — declared agent tools AND a
@@ -52,6 +54,7 @@ class AgentWebhookController extends Controller
 		private readonly AgentAccessGate $accessGate,
 		private readonly AgentContext $agentContext,
 		private readonly IUserSession $userSession,
+		private readonly ?IFactory $l10nFactory = null,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -152,13 +155,35 @@ class AgentWebhookController extends Controller
 		// never a fan-out, so no other row (same owner's '*' subs included)
 		// sees the probe.
 		$this->dispatcher->deliverTo($webhook, AgentWebhookDispatcher::EVENT_TEST, [
-			'message' => 'Test delivery from ' . Application::APP_ID,
+			'message' => $this->t('Test delivery from %s', [Application::APP_ID]),
 			'webhookId' => $webhook->getId(),
 		]);
 		return new JSONResponse(['ok' => true, 'queued' => true]);
 	}
 
 	// ── internals ────────────────────────────────────────────────────
+
+	private function l10n(): ?IL10N
+	{
+		return $this->l10nFactory?->get(Application::APP_ID);
+	}
+
+	/**
+	 * Catalog msgid → request-locale text with English fallback when the
+	 * factory is not wired (older consumers) or the msgid is uncatalogued.
+	 *
+	 * @param list<string> $params
+	 */
+	private function t(string $msgid, array $params = []): string
+	{
+		$l = $this->l10n();
+		if ($l !== null) {
+			return $l->t($msgid, $params);
+		}
+		return $params === [] ? $msgid : vsprintf($msgid, $params);
+	}
+
+
 
 	private function requireUid(): string
 	{
@@ -207,8 +232,9 @@ class AgentWebhookController extends Controller
 				continue;
 			}
 			if ($event !== AgentWebhook::ALL_EVENTS && !in_array($event, $catalog, true)) {
-				throw new AgentException('validation', 'Unknown event: ' . $event, 422, [
+				throw new AgentException('validation', 'Unknown event.', 422, [
 					'fields' => ['events' => 'unknown_event'],
+					'event' => $event,
 				]);
 			}
 			$events[$event] = true;
