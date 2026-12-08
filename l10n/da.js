@@ -2093,6 +2093,10 @@ OC.L10N.register(
 	"Token created." : "Token oprettet.",
 	"Token rotated." : "Token roteret.",
 	"Users can now create their own AI tokens." : "Brugere kan nu oprette deres egne AI-tokens.",
-	"Token revoked." : "Token tilbagekaldt."
+	"Token revoked." : "Token tilbagekaldt.",
+	"License saved, but it has expired. Please renew your license." : "Licensen er gemt, men den er udløbet. Forny venligst din licens.",
+	"License signature could not be verified. Please check that you copied the complete, unchanged key." : "Licenssignaturen kunne ikke bekræftes. Kontrollér, at du har kopieret den komplette, uændrede nøgle.",
+	"The license key format is invalid. Please paste the complete key as a single line." : "Formatet på licensnøglen er ugyldigt. Indsæt venligst hele nøglen som en enkelt linje.",
+	"The license key is invalid. Please check the key and try again." : "Licensnøglen er ugyldig. Kontrollér nøglen, og prøv igen."
 	}
 );

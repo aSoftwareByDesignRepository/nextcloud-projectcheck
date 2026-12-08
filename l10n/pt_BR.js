@@ -2076,7 +2076,11 @@ OC.L10N.register(
 	"Pending events are dropped — your AI can register a new endpoint any time." : "Os eventos pendentes são descartados — sua IA pode registrar um novo endpoint a qualquer momento.",
 	"Stop notifications to" : "Parar as notificações para",
 	"Test" : "Testar",
-	"Test notification queued — check your endpoint." : "Notificação de teste na fila — verifique seu endpoint."
+	"Test notification queued — check your endpoint." : "Notificação de teste na fila — verifique seu endpoint.",
+	"License saved, but it has expired. Please renew your license." : "Licença salva, mas ela expirou. Renove sua licença.",
+	"License signature could not be verified. Please check that you copied the complete, unchanged key." : "Não foi possível verificar a assinatura da licença. Verifique se você copiou a chave completa e inalterada.",
+	"The license key format is invalid. Please paste the complete key as a single line." : "O formato da chave de licença é inválido. Cole a chave completa em uma única linha.",
+	"The license key is invalid. Please check the key and try again." : "A chave de licença é inválida. Verifique a chave e tente novamente."
 	},
 	"nplurals=2; plural=(n > 1);"
 );

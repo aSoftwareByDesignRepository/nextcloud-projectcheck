@@ -206,18 +206,29 @@
 
 		// Show the outcome of a save/clear that triggered a page reload.
 		try {
-			const flash = window.sessionStorage.getItem(FLASH_KEY);
-			if (flash) {
+			const raw = window.sessionStorage.getItem(FLASH_KEY);
+			if (raw) {
 				window.sessionStorage.removeItem(FLASH_KEY);
-				showFeedback(flash, 'success');
+				let msg = raw;
+				let type = 'success';
+				try {
+					const parsed = JSON.parse(raw);
+					if (parsed && typeof parsed === 'object' && typeof parsed.message === 'string') {
+						msg = parsed.message;
+						type = parsed.type === 'error' || parsed.type === 'warning' ? parsed.type : 'success';
+					}
+				} catch (e) {
+					// Legacy plain-string flash.
+				}
+				showFeedback(msg, type);
 			}
 		} catch (e) {
 			// Session storage unavailable — reload without flash.
 		}
 
-		function setFlashAndReload(message) {
+		function setFlashAndReload(message, type) {
 			try {
-				window.sessionStorage.setItem(FLASH_KEY, message);
+				window.sessionStorage.setItem(FLASH_KEY, JSON.stringify({ message: message, type: type || 'success' }));
 			} catch (e) {
 				// Best effort only.
 			}
@@ -597,11 +608,34 @@
 						body: JSON.stringify({ licenseKey: key, key: key, license_key: key }),
 					});
 					if (isOk(data)) {
-						// Keep disabled: reload follows, re-enabling opens a double-submit window.
-						setFlashAndReload(t('License saved successfully.'));
-						return;
+						// A backend may save and still report an unusable license (invalid
+						// signature/format or expired). Never announce success in that case.
+						const lic = (data && typeof data === 'object')
+							? (data.license || data.licenseStatus || data.license_status || null)
+							: null;
+						const licState = (lic && typeof lic === 'object' && typeof lic.state === 'string')
+							? lic.state.toLowerCase()
+							: '';
+						if (licState === 'invalid') {
+							const reason = (lic && typeof lic.error === 'string') ? lic.error : '';
+							const msg = reason === 'invalid_signature'
+								? t('License signature could not be verified. Please check that you copied the complete, unchanged key.')
+								: reason === 'invalid_format'
+									? t('The license key format is invalid. Please paste the complete key as a single line.')
+									: (data.message || t('The license key is invalid. Please check the key and try again.'));
+							showFeedback(msg, 'error');
+						} else if (licState === 'expired') {
+							// Key is genuine but no longer active — saved state is shown after reload.
+							setFlashAndReload(t('License saved, but it has expired. Please renew your license.'), 'error');
+							return;
+						} else {
+							// Keep disabled: reload follows, re-enabling opens a double-submit window.
+							setFlashAndReload(t('License saved successfully.'));
+							return;
+						}
+					} else {
+						showFeedback(data.message || data.error || t('Could not save license.'), 'error');
 					}
-					showFeedback(data.message || data.error || t('Could not save license.'), 'error');
 				} catch (e) {
 					showNetworkErrorUnlessAbort(e);
 				}
@@ -838,7 +872,6 @@
 		function highlightSearchOption(index) {
 			const options = getSearchOptions();
 			options.forEach((opt, i) => {
-				opt.setAttribute('aria-selected', i === index ? 'true' : 'false');
 				opt.classList.toggle('is-active', i === index);
 			});
 			const active = options[index];
@@ -877,26 +910,23 @@
 					li.dataset.userId = uid;
 					li.className = p + '-seat-search-results__option';
 
-					const label = document.createElement('label');
-					label.className = p + '-seat-search-results__label';
-					const cb = document.createElement('input');
-					cb.type = 'checkbox';
-					cb.className = p + '-seat-search-results__check';
-					cb.checked = pendingSeatSelection.has(uid);
-					cb.setAttribute('aria-label', display + ' (' + uid + ')');
-					cb.addEventListener('change', () => {
-						togglePendingSeat({ id: uid, userId: uid, displayName: display }, cb.checked);
-						li.setAttribute('aria-selected', cb.checked ? 'true' : 'false');
-					});
+					const row = document.createElement('span');
+					row.className = p + '-seat-search-results__label';
+					const check = document.createElement('span');
+					check.className = p + '-seat-search-results__check';
+					check.setAttribute('aria-hidden', 'true');
 					const text = document.createElement('span');
 					text.textContent = display + ' (' + uid + ')';
-					label.appendChild(cb);
-					label.appendChild(text);
-					li.appendChild(label);
+					row.appendChild(check);
+					row.appendChild(text);
+					li.appendChild(row);
 					li.addEventListener('mousedown', (e) => {
-						if (e.target !== cb) {
-							e.preventDefault();
-						}
+						e.preventDefault();
+					});
+					li.addEventListener('click', () => {
+						const checked = !pendingSeatSelection.has(uid);
+						togglePendingSeat({ id: uid, userId: uid, displayName: display }, checked);
+						li.setAttribute('aria-selected', checked ? 'true' : 'false');
 					});
 					searchResults.appendChild(li);
 				});
@@ -1075,10 +1105,8 @@
 				} else if (e.key === 'Enter' && searchActiveIndex >= 0) {
 					e.preventDefault();
 					const opt = options[searchActiveIndex];
-					const cb = opt && opt.querySelector('input[type="checkbox"]');
-					if (cb) {
-						cb.checked = !cb.checked;
-						cb.dispatchEvent(new Event('change', { bubbles: true }));
+					if (opt) {
+						opt.click();
 					}
 				} else if (e.key === 'Escape') {
 					e.preventDefault();

@@ -2133,6 +2133,10 @@ OC.L10N.register(
 	"clientRequestId and client_request_id must not carry different values." : "clientRequestId und client_request_id dürfen keine unterschiedlichen Werte tragen.",
 	"events must be a list." : "events muss eine Liste sein.",
 	"scopes must be a list." : "scopes muss eine Liste sein.",
-	"url must be a string." : "url muss eine Zeichenkette sein."
+	"url must be a string." : "url muss eine Zeichenkette sein.",
+	"License saved, but it has expired. Please renew your license." : "Lizenz gespeichert, aber sie ist abgelaufen. Bitte erneuern Sie Ihre Lizenz.",
+	"License signature could not be verified. Please check that you copied the complete, unchanged key." : "Die Lizenzsignatur konnte nicht geprüft werden. Bitte prüfen Sie, ob Sie den vollständigen, unveränderten Schlüssel eingefügt haben.",
+	"The license key format is invalid. Please paste the complete key as a single line." : "Das Lizenzschlüssel-Format ist ungültig. Bitte fügen Sie den vollständigen Schlüssel als einzelne Zeile ein.",
+	"The license key is invalid. Please check the key and try again." : "Der Lizenzschlüssel ist ungültig. Bitte prüfen Sie den Schlüssel und versuchen Sie es erneut."
 	}
 );

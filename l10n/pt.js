@@ -2093,7 +2093,11 @@ OC.L10N.register(
 	"Token created." : "Token criado.",
 	"Token revoked." : "Token revogado.",
 	"Token rotated." : "Token rotacionado.",
-	"Users can now create their own AI tokens." : "Os utilizadores podem agora criar os seus próprios tokens de IA."
+	"Users can now create their own AI tokens." : "Os utilizadores podem agora criar os seus próprios tokens de IA.",
+	"License saved, but it has expired. Please renew your license." : "Licença guardada, mas expirou. Renove a sua licença.",
+	"License signature could not be verified. Please check that you copied the complete, unchanged key." : "Não foi possível verificar a assinatura da licença. Verifique se copiou a chave completa e inalterada.",
+	"The license key format is invalid. Please paste the complete key as a single line." : "O formato da chave de licença é inválido. Cole a chave completa numa única linha.",
+	"The license key is invalid. Please check the key and try again." : "A chave de licença é inválida. Verifique a chave e tente novamente."
 	},
 	"nplurals=2; plural=(n > 1);"
 );

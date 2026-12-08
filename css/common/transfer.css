@@ -163,12 +163,49 @@
    which loads AFTER this file, so the extra .pc-form-row class hop (2-3-1)
    is needed for the 100% column width to land regardless of sheet order. */
 #content #app-content .pc-form-row input[type="file"].pc-file-input {
-	min-height: 44px;
-	padding: var(--pc-space-2, 8px);
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--pc-touch, 44px);
+	max-width: 100%;
+	padding: var(--pc-space-1, 4px) var(--pc-space-2, 8px);
 	border: 1px dashed var(--pc-form-border, var(--color-border-maxcontrast, var(--color-border, #c8c8c8)));
 	border-radius: var(--pc-radius-md, 8px);
 	width: 100%;
 	box-sizing: border-box;
+	color: var(--color-main-text);
+	font: inherit;
+	line-height: normal;
+}
+
+/* Native picker chrome is user-facing chrome too: size and align it with
+   the family button recipe instead of leaving the browser default floating
+   mid-row (native_file_input_unstyled). */
+#content #app-content .pc-form-row input[type="file"].pc-file-input::file-selector-button {
+	min-height: var(--pc-touch, 44px);
+	padding: 0 var(--pc-space-3, 12px);
+	margin-inline-end: var(--pc-space-2, 8px);
+	border: 1px solid var(--pc-form-border, var(--color-border-maxcontrast, var(--color-border)));
+	border-radius: var(--pc-radius-sm, 6px);
+	background-color: var(--color-main-background);
+	color: var(--color-main-text);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+
+#content #app-content .pc-form-row input[type="file"].pc-file-input::file-selector-button:hover {
+	background-color: var(--color-background-hover);
+	border-color: var(--color-primary-element);
+}
+
+#content #app-content .pc-form-row input[type="file"].pc-file-input::file-selector-button:active {
+	background-color: var(--color-background-dark, var(--color-background-hover));
+}
+
+#content #app-content .pc-form-row input[type="file"].pc-file-input:focus-visible {
+	outline: var(--pc-focus, 3px solid var(--color-primary-element));
+	outline-offset: var(--pc-focus-offset, 2px);
 }
 .pc-dialog {
 	border: 1px solid var(--color-border, #c8c8c8);

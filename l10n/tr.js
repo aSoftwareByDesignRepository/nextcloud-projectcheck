@@ -2093,7 +2093,11 @@ OC.L10N.register(
 	"Token created." : "Token oluşturuldu.",
 	"Token revoked." : "Token iptal edildi.",
 	"Token rotated." : "Token yenilendi.",
-	"Users can now create their own AI tokens." : "Kullanıcılar artık kendi AI token’larını oluşturabilir."
+	"Users can now create their own AI tokens." : "Kullanıcılar artık kendi AI token’larını oluşturabilir.",
+	"License saved, but it has expired. Please renew your license." : "Lisans kaydedildi ancak süresi dolmuş. Lütfen lisansınızı yenileyin.",
+	"License signature could not be verified. Please check that you copied the complete, unchanged key." : "Lisans imzası doğrulanamadı. Lütfen anahtarın tamamını, değiştirilmemiş hâliyle kopyaladığınızı kontrol edin.",
+	"The license key format is invalid. Please paste the complete key as a single line." : "Lisans anahtarı biçimi geçersiz. Lütfen anahtarın tamamını tek bir satır olarak yapıştırın.",
+	"The license key is invalid. Please check the key and try again." : "Lisans anahtarı geçersiz. Lütfen anahtarı kontrol edin ve tekrar deneyin."
 	},
 	"nplurals=1; plural=0;"
 );

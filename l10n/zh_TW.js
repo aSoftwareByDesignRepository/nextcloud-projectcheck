@@ -2093,6 +2093,10 @@ OC.L10N.register(
 	"Token created." : "權杖已建立。",
 	"Token revoked." : "權杖已撤銷。",
 	"Token rotated." : "權杖已輪替。",
-	"Users can now create their own AI tokens." : "使用者現在可以建立自己的 AI 權杖。"
+	"Users can now create their own AI tokens." : "使用者現在可以建立自己的 AI 權杖。",
+	"License saved, but it has expired. Please renew your license." : "授權已儲存，但已過期。請續訂您的授權。",
+	"License signature could not be verified. Please check that you copied the complete, unchanged key." : "無法驗證授權簽章。請檢查您是否已複製完整且未經變更的金鑰。",
+	"The license key format is invalid. Please paste the complete key as a single line." : "授權金鑰格式無效。請將完整的金鑰貼成單一行。",
+	"The license key is invalid. Please check the key and try again." : "授權金鑰無效。請檢查金鑰，然後再試一次。"
 	}
 );

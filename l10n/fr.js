@@ -2093,6 +2093,10 @@ OC.L10N.register(
 	"Token created." : "Jeton créé.",
 	"Token rotated." : "Jeton renouvelé.",
 	"Users can now create their own AI tokens." : "Les utilisateurs peuvent désormais créer leurs propres jetons IA.",
-	"Token revoked." : "Jeton révoqué."
+	"Token revoked." : "Jeton révoqué.",
+	"License saved, but it has expired. Please renew your license." : "Licence enregistrée, mais elle a expiré. Veuillez renouveler votre licence.",
+	"License signature could not be verified. Please check that you copied the complete, unchanged key." : "La signature de la licence n'a pas pu être vérifiée. Veuillez vérifier que vous avez copié la clé complète et inchangée.",
+	"The license key format is invalid. Please paste the complete key as a single line." : "Le format de la clé de licence n'est pas valide. Veuillez coller la clé complète sur une seule ligne.",
+	"The license key is invalid. Please check the key and try again." : "La clé de licence n'est pas valide. Veuillez vérifier la clé et réessayer."
 	}
 );
