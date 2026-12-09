@@ -25,7 +25,6 @@ foreach ($locales as $lang) {
 	}
 	$cat = json_decode((string)file_get_contents($jsonPath), true, 512, JSON_THROW_ON_ERROR);
 	$translations = $cat['translations'] ?? [];
-	$pluralForm = $cat['pluralForm'] ?? null;
 
 	$lines = ["OC.L10N.register(\n", "\t\"projectcheck\",\n", "\t{\n"];
 	$first = true;
@@ -42,14 +41,8 @@ foreach ($locales as $lang) {
 	$last = array_pop($lines);
 	$last = rtrim($last, ",\n") . "\n";
 	$lines[] = $last;
-	if ($pluralForm !== null && $pluralForm !== '') {
-		$lines[] = "\t},\n";
-		$lines[] = "\t" . json_encode($pluralForm) . "\n";
-		$lines[] = ");\n";
-	} else {
-		$lines[] = "\t}\n";
-		$lines[] = ");\n";
-	}
+	$lines[] = "\t}\n";
+	$lines[] = ");\n";
 	file_put_contents($jsPath, implode('', $lines));
 	echo "Wrote $jsPath (" . count($translations) . " keys)\n";
 }
