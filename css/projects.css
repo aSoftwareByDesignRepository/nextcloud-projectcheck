@@ -8475,6 +8475,8 @@ a.project-title:hover,
 	font-size: 0.9rem;
 	line-height: 1.5;
 	color: var(--color-main-text);
+
+	list-style: disc;
 }
 
 /* Server-rendered field errors after a failed non-XHR store() —
