@@ -156,56 +156,59 @@
 @media (forced-colors: active) {
 	.pc-choice-card { border-color: ButtonBorder; }
 	.pc-choice-card:has(> input[type="radio"]:checked) { outline: 2px solid Highlight; }
+	.pc-transfer-dropzone { border-color: ButtonBorder; }
+	.pc-transfer-dropzone:hover, .pc-transfer-dropzone.is-dragover { border-color: Highlight; }
 }
-/* NC core pins input[type=file] to width:auto (inputs.css, 0-1-1) — the
-   intrinsic ~320px min-size overflows narrow sheets. check-shell
-   form-controls.css re-pins it at #content.app-* #app-content level (2-2-1)
-   which loads AFTER this file, so the extra .pc-form-row class hop (2-3-1)
-   is needed for the 100% column width to land regardless of sheet order. */
-#content #app-content .pc-form-row input[type="file"].pc-file-input {
-	display: inline-flex;
+/* Upload affordance: the native file picker chrome reads as an unfinished
+   widget (native_file_input_unstyled), so the visible control is a
+   click/drop zone per the family upload recipe (ticketcheck
+   helpdesk-upload-dropzone). The real input stays in the DOM
+   visually-hidden — label-for and .click() still open the picker and
+   the API layer reads input.files unchanged. */
+#content #app-content .pc-form-row .pc-transfer-dropzone {
+	display: flex;
+	flex-direction: column;
 	align-items: center;
-	min-height: var(--pc-touch, 44px);
-	max-width: 100%;
-	padding: var(--pc-space-1, 4px) var(--pc-space-2, 8px);
-	border: 1px dashed var(--pc-form-border, var(--color-border-maxcontrast, var(--color-border, #c8c8c8)));
+	justify-content: center;
+	gap: var(--pc-space-1, 4px);
+	min-height: 96px;
+	padding: var(--pc-space-3, 12px) var(--pc-space-4, 16px);
+	border: 2px dashed var(--pc-form-border, var(--color-border-maxcontrast, var(--color-border, #c8c8c8)));
 	border-radius: var(--pc-radius-md, 8px);
-	width: 100%;
-	box-sizing: border-box;
+	background: var(--color-main-background);
 	color: var(--color-main-text);
-	font: inherit;
-	line-height: normal;
-}
-
-/* Native picker chrome is user-facing chrome too: size and align it with
-   the family button recipe instead of leaving the browser default floating
-   mid-row (native_file_input_unstyled). */
-#content #app-content .pc-form-row input[type="file"].pc-file-input::file-selector-button {
-	min-height: var(--pc-touch, 44px);
-	padding: 0 var(--pc-space-3, 12px);
-	margin-inline-end: var(--pc-space-2, 8px);
-	border: 1px solid var(--pc-form-border, var(--color-border-maxcontrast, var(--color-border)));
-	border-radius: var(--pc-radius-sm, 6px);
-	background-color: var(--color-main-background);
-	color: var(--color-main-text);
-	font: inherit;
-	font-weight: 600;
+	text-align: center;
 	cursor: pointer;
 	transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
 }
 
-#content #app-content .pc-form-row input[type="file"].pc-file-input::file-selector-button:hover {
-	background-color: var(--color-background-hover);
+#content #app-content .pc-form-row .pc-transfer-dropzone:hover,
+#content #app-content .pc-form-row .pc-transfer-dropzone.is-dragover {
 	border-color: var(--color-primary-element);
+	background-color: var(--color-background-hover);
 }
 
-#content #app-content .pc-form-row input[type="file"].pc-file-input::file-selector-button:active {
-	background-color: var(--color-background-dark, var(--color-background-hover));
-}
-
-#content #app-content .pc-form-row input[type="file"].pc-file-input:focus-visible {
+#content #app-content .pc-form-row .pc-transfer-dropzone:focus-visible {
 	outline: var(--pc-focus, 3px solid var(--color-primary-element));
 	outline-offset: var(--pc-focus-offset, 2px);
+}
+
+.pc-transfer-dropzone__icon {
+	color: var(--color-primary-element);
+}
+
+.pc-transfer-dropzone__title {
+	font-weight: 600;
+}
+
+.pc-transfer-dropzone__subtitle {
+	font-size: var(--pc-fs-sm, 0.875rem);
+	color: var(--color-text-maxcontrast);
+}
+
+.pc-transfer-dropzone__subtitle--has-file {
+	color: var(--color-main-text);
+	font-weight: 600;
 }
 .pc-dialog {
 	border: 1px solid var(--color-border, #c8c8c8);

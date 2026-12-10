@@ -728,6 +728,7 @@ include __DIR__ . '/common/page-start.php';
                             name="project_files[]"
                             aria-describedby="pc-files-upload-hint"
                             class="pc-file-input"
+                            data-file-input-styled="custom"
                             multiple
                             required>
                     </form>
