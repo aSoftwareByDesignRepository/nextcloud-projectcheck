@@ -471,6 +471,7 @@ final class PcCoreSchemaBootstrap
 	}
 	private static function ensureTimeEntries(ISchemaWrapper $schema): bool
 	{
+		$changed = false;
 		if (!$schema->hasTable('pc_time_entries')) {
 			$table = $schema->createTable('pc_time_entries');
 			$table->addColumn('id', Types::BIGINT, [
@@ -513,10 +514,46 @@ final class PcCoreSchemaBootstrap
 			$table->addIndex(['date'], 'pc_te_date_idx');
 			$table->addIndex(['project_id', 'user_id'], 'pc_te_proj_user_idx');
 			$table->addIndex(['project_id', 'date'], 'pc_te_proj_date_idx');
-			return true;
+			$changed = true;
+		} else {
+			$table = $schema->getTable('pc_time_entries');
 		}
 
-		return false;
+		foreach (['source_app' => 32, 'source_key' => 64, 'source_payload_hash' => 64] as $column => $length) {
+			if (!$table->hasColumn($column)) {
+				$table->addColumn($column, Types::STRING, [
+					'length' => $length,
+					'notnull' => false,
+				]);
+				$changed = true;
+			} else {
+				$existing = $table->getColumn($column);
+				if ($existing->getNotnull() || $existing->getLength() !== $length) {
+					$table->modifyColumn($column, [
+						'length' => $length,
+						'notnull' => false,
+					]);
+					$changed = true;
+				}
+			}
+		}
+
+		$sourceIndexValid = false;
+		if ($table->hasIndex('pc_te_source_uq')) {
+			$sourceIndex = $table->getIndex('pc_te_source_uq');
+			$sourceIndexValid = $sourceIndex->isUnique()
+				&& array_map('strtolower', $sourceIndex->getColumns()) === ['source_app', 'source_key'];
+			if (!$sourceIndexValid) {
+				$table->dropIndex('pc_te_source_uq');
+				$changed = true;
+			}
+		}
+		if (!$sourceIndexValid) {
+			$table->addUniqueIndex(['source_app', 'source_key'], 'pc_te_source_uq');
+			$changed = true;
+		}
+
+		return $changed;
 	}
 	private static function ensureProjectFiles(ISchemaWrapper $schema): bool
 	{

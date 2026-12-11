@@ -22,7 +22,7 @@ final class Version2018Date202612040001 extends SimpleMigrationStep
         $table = $schema->getTable('pc_time_entries');
         foreach (['source_app', 'source_key', 'source_payload_hash'] as $column) {
             if ($table->hasColumn($column)) {
-                $table->changeColumn($column, ['notnull' => false]);
+                $table->modifyColumn($column, ['notnull' => false]);
             }
         }
         return $schema;
