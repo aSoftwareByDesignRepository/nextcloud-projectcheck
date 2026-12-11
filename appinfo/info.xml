@@ -284,6 +284,7 @@ as taxas horárias nos lançamentos são resolvidas no servidor a partir do hist
 			<step>OCA\ProjectCheck\Repair\EnsureAgentTables</step>
 		</install>
 		<pre-migration>
+			<step>OCA\ProjectCheck\Repair\VerifyDeployedTree</step>
 			<step>OCA\ProjectCheck\Repair\BackupBeforeUpdate</step>
 		</pre-migration>
 		<post-migration>

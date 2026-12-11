@@ -32,6 +32,7 @@ use OCP\Lock\ILockingProvider;
 use OCP\User\Events\UserDeletedEvent;
 use OCP\L10N\IFactory;
 use OCP\Util;
+use OCA\ProjectCheck\Repair\VerifyDeployedTree;
 
 /**
  * Class Application
@@ -52,6 +53,9 @@ class Application extends App implements IBootstrap
 	 */
 	public function register(IRegistrationContext $context): void
 	{
+		$context->registerService(VerifyDeployedTree::class, function ($c): VerifyDeployedTree {
+			return new VerifyDeployedTree();
+		});
 		$context->registerNotifierService(\OCA\ProjectCheck\Notification\Notifier::class);
 
 		$context->registerService(
@@ -124,7 +128,9 @@ class Application extends App implements IBootstrap
 				$c->query(\OCA\ProjectCheck\Agent\AgentAuditMapper::class),
 				$c->query(\Psr\Log\LoggerInterface::class),
 				'projectcheck',
-				$c->query(\OCA\ProjectCheck\Agent\AgentWebhookDispatcher::class)
+				$c->query(\OCA\ProjectCheck\Agent\AgentWebhookDispatcher::class),
+				$c->query(\OCA\ProjectCheck\Agent\AgentAccessGate::class),
+				$c->query(\OCP\L10N\IFactory::class),
 			);
 		});
 		$context->registerMiddleware(\OCA\ProjectCheck\Middleware\AgentAuthMiddleware::class);
@@ -723,7 +729,9 @@ class Application extends App implements IBootstrap
 				$c->query(\Psr\Log\LoggerInterface::class),
 			);
 		});
-		$context->registerService(\OCA\ProjectCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\ProjectCheck\ConfigTransfer\TransferPendingStore($c->query(IRootFolder::class), $c->query(\OCP\IConfig::class), self::APP_ID));
+		$context->registerService(\OCA\ProjectCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\ProjectCheck\ConfigTransfer\TransferPendingStore($c->query(IRootFolder::class), $c->query(\OCP\IConfig::class), self::APP_ID,
+			$c->query(\Psr\Log\LoggerInterface::class),
+		));
 		$context->registerService(\OCA\ProjectCheck\ConfigTransfer\TransferReceiptStore::class, fn ($c) => new \OCA\ProjectCheck\ConfigTransfer\TransferReceiptStore($c->query(\OCP\IConfig::class), self::APP_ID));
 		$context->registerService(\OCA\ProjectCheck\ConfigTransfer\TransferService::class, function ($c): \OCA\ProjectCheck\ConfigTransfer\TransferService {
 			return new \OCA\ProjectCheck\ConfigTransfer\TransferService(

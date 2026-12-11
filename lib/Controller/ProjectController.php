@@ -2262,6 +2262,26 @@ class ProjectController extends Controller
 			$filters = $this->request->getParams();
 			$projects = $this->projectService->getUserScopedProjects($user->getUID(), $filters);
 
+			// Additive picker fields (MemoCheck refcard lookup, 2026-12-11):
+			// entities serialize id-only here, so map the label fields
+			// clients need to search/display without per-project round-trips.
+			$projects = array_map(static function ($p) {
+				if (is_object($p)) {
+					return [
+						'id' => $p->getId(),
+						'name' => $p->getName(),
+						'status' => $p->getStatus(),
+						'customerName' => $p->getCustomerName(),
+					];
+				}
+				return [
+					'id' => $p['id'] ?? null,
+					'name' => $p['name'] ?? null,
+					'status' => $p['status'] ?? null,
+					'customerName' => $p['customerName'] ?? ($p['customer_name'] ?? null),
+				];
+			}, $projects);
+
 			return new DataResponse([
 				'success' => true,
 				'projects' => $projects,
