@@ -19,7 +19,7 @@
 	<summary lang="pt">Acompanhem projetos, tempo e orçamentos no vosso Nextcloud, no servidor que já utilizam.</summary>
 	<summary lang="pt-br">Controle projetos, tempo e orçamentos no seu Nextcloud</summary>
 	<summary lang="ru">Проекты, время и бюджеты на вашем Nextcloud</summary>
-	<summary lang="tr">Projeleri, zamanı ve bütçeleri Nextcloud'unuzda izleyin</summary>
+	<summary lang="tr">İzleyin projelerinizi, zamanınızı ve bütçelerinizi Nextcloud'unuzda; zaten barındırdığınız sunucuda tutun.</summary>
 	<summary lang="zh-hans">在您的 Nextcloud 上跟踪项目、工时与预算</summary>
 	<summary lang="zh-hant">在您的 Nextcloud 上追蹤專案、工時與預算</summary>
 	<description><![CDATA[
@@ -400,33 +400,33 @@ ProjectCheck 把客户、项目、人员、工时记录和可选预算保存在�
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB 或 PostgreSQL
 	]]></description>
 	<description lang="tr"><![CDATA[
-# Projeler, zaman ve bütçeler tek yerde.
+# İzleyin projelerinizi, zamanınızı ve bütçelerinizi tek yerde Nextcloud'unuzda
 
-ProjectCheck; müşterileri, projeleri, kişileri, zaman kayıtlarını ve isteğe bağlı bütçeleri zaten barındırdığınız Nextcloud'da tutar. Zamanı projelere yazın. Saat ücretleri, tarihli geçmişten sunucuda çözümlenir. Ay kaçmadan kalan bütçeyi görün.
+Müşterileri, projeleri, kişileri, zaman kayıtlarını ve isteğe bağlı bütçeleri ProjectCheck'te, zaten barındırdığınız Nextcloud'da tutun. Zamanı projelere karşı kaydedin, saat ücretlerini tarihli geçmişten sunucuda çözümleyin ve ay kaçmadan önce kalan bütçeyi görün.
 
-**Ücretsiz web uygulaması** (AGPL-3.0-or-later). Companion uygulamalar: https://nextcloud.software-by-design.de/
+Web uygulamasını ücretsiz kullanın — lisans ücreti yok (AGPL-3.0-or-later). Mobil ve terminal uygulamalarını https://nextcloud.software-by-design.de/ adresinde bulun.
 
 ## Ekipler neden kuruyor
 
-- **Portföyü yönetin**: durum, tarih, arama ve sıralamalı müşteriler ve projeler
-- **Doğru kişileri davet edin**: proje başına rol ve izinlerle Nextcloud kullanıcıları
-- **Zamanı yazın ve aktarın**: projelere karşı kayıtları gezinin, filtreleyin ve dışa aktarın
-- **Geçmişiyle fiyatlayın**: projeden, çalışan ana verisinden veya projede kişi başına sunucu taraflı ücretler; eklemeli ücret geçmişi
-- **Rakamları izleyin**: isteğe bağlı bütçeler ve kalan görünürlüğü; pano özeti; projelerde dosyalar
+- **Portföyü yönetin**: durum, tarihler, arama ve sıralamayla müşteriler ve projeler
+- **Doğru kişileri davet edin**: proje başına roller ve izinlerle Nextcloud kullanıcılarını kullanın
+- **Zamanı kaydedin ve dışa aktarın**: kayıtlara projelere karşı göz atın, filtreleyin ve dışa aktarın
+- **Geçmişiyle fiyatlandırın**: proje, çalışan ana verisi veya projede kişi başına sunucu tarafında ücretler; yalnızca eklenen ücret geçmişi kullanın
+- **Rakamları izleyin**: isteğe bağlı bütçeleri ve kalan görünürlüğünü, pano genel bakışını ve projelerdeki dosyaları kullanın
 
 ## Net sınırlar
 
 - Mobil ücretleri önizleyebilir; yetkili olan sunucudur.
 - Yeni entegrasyonlarda `ProjectCheck*` kullanın. `ProjectControl*` / `OCA.ProjectControl` kullanımdan kaldırılmış takma adlardır.
 
-## Geri bildirim bekliyoruz
+## Geri bildiriminizi bekleriz
 
-Bu uygulamayı gerçek kullanımla iyileştiriyoruz. Hata raporları, pürüzler ve fikirler yardımcı olur. GitHub'da sorun açın (https://github.com/aSoftwareByDesignRepository/nextcloud-projectcheck/issues) veya info@software-by-design.de adresine yazın. Geri bildiriminiz bundan sonra ne inşa edeceğimizi doğrudan şekillendirir.
+Bu uygulamayı gerçek kullanım yoluyla geliştiriyoruz. Hata raporları, pürüzler ve fikirler yardımcı olur. Bir GitHub Issue açın (https://github.com/aSoftwareByDesignRepository/nextcloud-projectcheck/issues) veya info@software-by-design.de adresine yazın. Geri bildiriminiz, bundan sonra ne geliştireceğimizi doğrudan şekillendirir.
 
 ## Gereksinimler
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB veya PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="ru"><![CDATA[
 # Проекты, время и бюджеты в одном месте.
 
