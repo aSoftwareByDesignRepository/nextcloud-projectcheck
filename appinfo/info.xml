@@ -14,7 +14,7 @@
 	<summary lang="nl">Volg projecten, tijd en budgetten in uw Nextcloud op de server die u al beheert</summary>
 	<summary lang="it">Tracci progetti, tempi e budget nella Sua Nextcloud, sul server che ospita già.</summary>
 	<summary lang="pl">Proszę śledzić projekty, czas i budżety w Państwa Nextcloud na serwerze, który Państwo już hostują.</summary>
-	<summary lang="sv">IT-projektledning med tidrapportering och budgetkontroll</summary>
+	<summary lang="sv">Följ projekt, tid och budgetar i er Nextcloud på den server ni redan hostar.</summary>
 	<summary lang="nb">IT-prosjektstyring med tidsregistrering og budsjettkontroll</summary>
 	<summary lang="pt">Acompanhem projetos, tempo e orçamentos no vosso Nextcloud, no servidor que já utilizam.</summary>
 	<summary lang="pt-br">Controle projetos, tempo e orçamentos no seu Nextcloud</summary>
@@ -235,22 +235,33 @@ Rozwijamy tę aplikację na podstawie rzeczywistego zastosowania. Pomagają zgł
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB lub PostgreSQL
 	]]></description>
 	<description lang="sv"><![CDATA[
-# ProjectCheck
+# Följ projekt, tid och budgetar på ett ställe i er Nextcloud
 
-IT-projektledning med tidrapportering, budgetkontroll och serverauktoritativ kostnadsprissättning.
-Välj hur timmar prissätts (projektsats, medarbetarstamdata eller per person i projektet);
-timpriser på tidposter löses på servern från historik med giltighetsdatum.
+Bevara kunder, projekt, personer, tidposter och valfria budgetar i ProjectCheck på den Nextcloud ni redan hostar. Bokför tid mot projekt, lös timpriser på servern från daterad historik och se återstående budget innan månaden rinner iväg.
 
-## Funktioner
+Använd webbappen gratis — ingen licensavgift (AGPL-3.0-or-later). Hitta mobil- och terminalappar på https://nextcloud.software-by-design.de/
 
-- Projekt- och kundhantering, teamtilldelning, budgetövervakning
-- WCAG-orienterat gränssnitt i Check-appfamiljen
-- Endast tilläggbar taxehistorik
+## Därför installerar team den
 
-## Feedback välkomnas
+- **Hantera portföljen**: kunder och projekt med status, datum, sök och sortering
+- **Bjud in rätt personer**: Nextcloud-användare med roller och behörigheter per projekt
+- **Bokför och exportera tid**: bläddra, filtrera och exportera poster mot projekt
+- **Prissätt med en historik**: priser på servern från projekt, medarbetarstamdata eller per person i projektet; append-only taxehistorik
+- **Bevaka siffrorna**: valfria budgetar och synlighet av återstående; dashboardöversikt; filer på projekt
 
-Vi förbättrar den här appen med verklig användning. Felrapporter, friktioner och idéer hjälper. Öppna en GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-projectcheck/issues) eller skriv till info@software-by-design.de. Er feedback formar direkt det vi bygger härnäst.
-]]></description>
+## Tydliga gränser
+
+- Mobilappen kan förhandsvisa priser; servern förblir auktoritativ.
+- Föredra `ProjectCheck*` i nya integrationer. `ProjectControl*` / `OCA.ProjectControl` är föråldrade alias.
+
+## Feedback är välkommen
+
+Vi förbättrar den här appen med verklig användning. Felrapporter, ojämnheter och idéer hjälper. Öppna ett GitHub-ärende (https://github.com/aSoftwareByDesignRepository/nextcloud-projectcheck/issues) eller skriv till info@software-by-design.de. Er feedback formar direkt det vi bygger härnäst.
+
+## Krav
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB eller PostgreSQL
+	]]></description>
 	<description lang="nb"><![CDATA[
 # ProjectCheck
 
