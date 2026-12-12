@@ -11,7 +11,7 @@
 	<summary lang="fr">Suivez projets, temps et budgets dans votre Nextcloud sur le serveur que vous hébergez déjà</summary>
 	<summary lang="da">IT-projektstyring med tidsregistrering og budgetkontrol</summary>
 	<summary lang="es">Controle proyectos, tiempo y presupuestos en su Nextcloud en el servidor que ya utiliza.</summary>
-	<summary lang="nl">IT-projectbeheer met tijdregistratie en budgetcontrole</summary>
+	<summary lang="nl">Volg projecten, tijd en budgetten in uw Nextcloud op de server die u al beheert</summary>
 	<summary lang="it">Gestione progetti IT con registrazione ore e controllo budget</summary>
 	<summary lang="pl">Zarządzanie projektami IT z rejestracją czasu i kontrolą budżetu</summary>
 	<summary lang="sv">IT-projektledning med tidrapportering och budgetkontroll</summary>
@@ -150,21 +150,32 @@ Mejoramos esta aplicación con el uso real. Los informes de errores, las asperez
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB o PostgreSQL
 ]]></description>
 	<description lang="nl"><![CDATA[
-# ProjectCheck
+# Volg projecten, tijd en budgetten op één plek in uw Nextcloud
 
-IT-projectbeheer met tijdregistratie, budgetcontrole en server-side kostprijsberekening.
-Kies hoe uren worden geprijsd (projectsat, medewerkerstamgegevens of per persoon op het project);
-uurtarieven op tijdregistraties worden op de server bepaald vanuit historie met ingangsdatum.
+Bewaar klanten, projecten, personen, tijdvermeldingen en optionele budgetten in ProjectCheck op de Nextcloud die u al beheert. Boek tijd tegen projecten, bepaal uurtarieven op de server aan de hand van gedateerde historie en zie het resterende budget voordat de maand u ontglipt.
 
-## Functies
+Gebruik de webapp gratis — geen licentiekosten (AGPL-3.0-or-later). Vind mobiele en terminal-apps op https://nextcloud.software-by-design.de/
 
-- Project- en klantbeheer, teamtoewijzing, budgetbewaking
-- WCAG-gerichte interface, afgestemd op de Check-appfamilie
-- Append-only tariefhistorie
+## Waarom teams de app installeren
+
+- **Beheer de portefeuille**: klanten en projecten met status, datums, zoeken en sorteren
+- **Nodig de juiste personen uit**: Nextcloud-gebruikers met rollen en machtigingen per project
+- **Boek en exporteer tijd**: bekijk, filter en exporteer vermeldingen tegen projecten
+- **Bepaal prijzen met een historie**: tarieven aan serverzijde uit het project, medewerkerstamgegevens of per persoon op het project; een append-only tariefhistorie
+- **Volg de cijfers**: optionele budgetten en zicht op wat resteert; dashboardoverzicht; bestanden bij projecten
+
+## Duidelijke grenzen
+
+- Mobiel mag tarieven vooraf tonen; de server blijft leidend.
+- Geef in nieuwe integraties de voorkeur aan `ProjectCheck*`. `ProjectControl*` / `OCA.ProjectControl` zijn verouderde aliassen.
 
 ## Feedback welkom
 
-We verbeteren deze app met gebruik in de praktijk. Bugmeldingen, struikelblokken en ideeën helpen. Open een GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-projectcheck/issues) of mail naar info@software-by-design.de. Uw feedback bepaalt mede wat we als volgende bouwen.
+Wij verbeteren deze app op basis van gebruik in de praktijk. Meldingen van fouten, onhandigheden en ideeën helpen ons vooruit. Open een GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-projectcheck/issues) of schrijf naar info@software-by-design.de. Uw feedback bepaalt direct wat wij als volgende bouwen.
+
+## Vereisten
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB of PostgreSQL
 ]]></description>
 	<description lang="it"><![CDATA[
 # ProjectCheck
