@@ -17,6 +17,10 @@
 	<summary lang="sv">IT-projektledning med tidrapportering och budgetkontroll</summary>
 	<summary lang="nb">IT-prosjektstyring med tidsregistrering og budsjettkontroll</summary>
 	<summary lang="pt-br">Controle projetos, tempo e orçamentos no seu Nextcloud</summary>
+	<summary lang="ru">Проекты, время и бюджеты на вашем Nextcloud</summary>
+	<summary lang="tr">Projeleri, zamanı ve bütçeleri Nextcloud'unuzda izleyin</summary>
+	<summary lang="zh-hans">在您的 Nextcloud 上跟踪项目、工时与预算</summary>
+	<summary lang="zh-hant">在您的 Nextcloud 上追蹤專案、工時與預算</summary>
 	<description><![CDATA[
 # Projects, time and budgets, in one place.
 
@@ -221,6 +225,118 @@ as taxas horárias nos lançamentos são resolvidas no servidor a partir do hist
 - Gestão de projetos e clientes, atribuição de equipe, monitoramento de orçamento
 - Interface orientada a WCAG, alinhada à família de apps Check
 - Histórico de taxas apenas com inclusão (append-only)
+	]]></description>
+	<description lang="zh-hant"><![CDATA[
+# 專案、工時與預算，一處全覽。
+
+ProjectCheck 把客戶、專案、人員、工時記錄和可選預算保存在您已有的 Nextcloud 上。把工時記到專案上。費率由伺服器按帶日期的歷史解析。在月份溜走前看清剩餘預算。
+
+**免費網頁應用**（AGPL-3.0-or-later）。配套應用：https://nextcloud.software-by-design.de/
+
+## 團隊為什麼安裝它
+
+- **管好組合**：帶狀態、日期、搜尋和排序的客戶與專案
+- **請進對的人**：按專案帶角色和權限的 Nextcloud 用戶
+- **記並匯出工時**：針對專案的記錄瀏覽、篩選和匯出
+- **有歷史地計價**：伺服器端費率來自專案、員工主資料或專案上的個人；僅附加的費率歷史
+- **盯住數字**：可選預算和剩餘可見性；儀表板概覽；專案上的檔案
+
+## 明確邊界
+
+- 行動端可預覽費率；伺服器始終是權威。
+- 新整合請用 `ProjectCheck*`。`ProjectControl*` / `OCA.ProjectControl` 是已棄用的別名。
+
+## 歡迎回饋
+
+我們用真實使用來改進這個應用。錯誤報告、粗糙之處和想法都有幫助。請在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-projectcheck/issues）或致信 info@software-by-design.de。您的回饋直接決定我們接下來做什麼。
+
+## 環境需求
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB 或 PostgreSQL
+	]]></description>
+	<description lang="zh-hans"><![CDATA[
+# 项目、工时与预算，一处全览。
+
+ProjectCheck 把客户、项目、人员、工时记录和可选预算保存在您已有的 Nextcloud 上。把工时记到项目上。费率由服务器按带日期的历史解析。在月份溜走前看清剩余预算。
+
+**免费网页应用**（AGPL-3.0-or-later）。配套应用：https://nextcloud.software-by-design.de/
+
+## 团队为什么安装它
+
+- **管好组合**：带状态、日期、搜索和排序的客户与项目
+- **请进对的人**：按项目带角色和权限的 Nextcloud 用户
+- **记并导出工时**：针对项目的记录浏览、筛选和导出
+- **有历史地计价**：服务器端费率来自项目、员工主数据或项目上的个人；仅追加的费率历史
+- **盯住数字**：可选预算和剩余可见性；仪表板概览；项目上的文件
+
+## 明确边界
+
+- 移动端可预览费率；服务器始终是权威。
+- 新集成请用 `ProjectCheck*`。`ProjectControl*` / `OCA.ProjectControl` 是已弃用的别名。
+
+## 欢迎反馈
+
+我们用真实使用来改进这个应用。错误报告、粗糙之处和想法都有帮助。请在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-projectcheck/issues）或致信 info@software-by-design.de。您的反馈直接决定我们接下来做什么。
+
+## 环境要求
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB 或 PostgreSQL
+	]]></description>
+	<description lang="tr"><![CDATA[
+# Projeler, zaman ve bütçeler tek yerde.
+
+ProjectCheck; müşterileri, projeleri, kişileri, zaman kayıtlarını ve isteğe bağlı bütçeleri zaten barındırdığınız Nextcloud'da tutar. Zamanı projelere yazın. Saat ücretleri, tarihli geçmişten sunucuda çözümlenir. Ay kaçmadan kalan bütçeyi görün.
+
+**Ücretsiz web uygulaması** (AGPL-3.0-or-later). Companion uygulamalar: https://nextcloud.software-by-design.de/
+
+## Ekipler neden kuruyor
+
+- **Portföyü yönetin**: durum, tarih, arama ve sıralamalı müşteriler ve projeler
+- **Doğru kişileri davet edin**: proje başına rol ve izinlerle Nextcloud kullanıcıları
+- **Zamanı yazın ve aktarın**: projelere karşı kayıtları gezinin, filtreleyin ve dışa aktarın
+- **Geçmişiyle fiyatlayın**: projeden, çalışan ana verisinden veya projede kişi başına sunucu taraflı ücretler; eklemeli ücret geçmişi
+- **Rakamları izleyin**: isteğe bağlı bütçeler ve kalan görünürlüğü; pano özeti; projelerde dosyalar
+
+## Net sınırlar
+
+- Mobil ücretleri önizleyebilir; yetkili olan sunucudur.
+- Yeni entegrasyonlarda `ProjectCheck*` kullanın. `ProjectControl*` / `OCA.ProjectControl` kullanımdan kaldırılmış takma adlardır.
+
+## Geri bildirim bekliyoruz
+
+Bu uygulamayı gerçek kullanımla iyileştiriyoruz. Hata raporları, pürüzler ve fikirler yardımcı olur. GitHub'da sorun açın (https://github.com/aSoftwareByDesignRepository/nextcloud-projectcheck/issues) veya info@software-by-design.de adresine yazın. Geri bildiriminiz bundan sonra ne inşa edeceğimizi doğrudan şekillendirir.
+
+## Gereksinimler
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB veya PostgreSQL
+	]]></description>
+	<description lang="ru"><![CDATA[
+# Проекты, время и бюджеты в одном месте.
+
+ProjectCheck хранит клиентов, проекты, людей, записи времени и опциональные бюджеты на Nextcloud, который вы уже хостите. Списывайте время на проекты. Ставки разрешаются на сервере из датированной истории. Видьте остаток бюджета до того, как месяц убежит.
+
+**Бесплатное веб-приложение** (AGPL-3.0-or-later). Компаньоны: https://nextcloud.software-by-design.de/
+
+## Почему команды её ставят
+
+- **Ведите портфель**: клиенты и проекты со статусом, датами, поиском и сортировкой
+- **Приглашайте правильных людей**: пользователи Nextcloud с ролями и правами на каждый проект
+- **Списывайте и выгружайте время**: просмотр, фильтрация и экспорт записей на проекты
+- **Цена с историей**: ставки на сервере из проекта, мастер-данных сотрудника или на человека в проекте; append-only история ставок
+- **Следите за цифрами**: опциональные бюджеты и видимость остатков; обзор на дашборде; файлы на проектах
+
+## Чёткие границы
+
+- Мобильные могут показывать ставки; авторитетным остаётся сервер.
+- В новых интеграциях используйте `ProjectCheck*`. `ProjectControl*` / `OCA.ProjectControl`: устаревшие псевдонимы.
+
+## Обратная связь приветствуется
+
+Мы улучшаем это приложение по реальному использованию. Отчёты об ошибках, шероховатости и идеи помогают. Откройте issue на GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-projectcheck/issues) или напишите на info@software-by-design.de. Ваши отзывы напрямую определяют, что мы строим дальше.
+
+## Требования
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB или PostgreSQL
 	]]></description>
 
 	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-projectcheck/refs/heads/main/screenshots/appstore/01.png</screenshot>
