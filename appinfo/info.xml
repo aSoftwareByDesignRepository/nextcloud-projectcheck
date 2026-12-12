@@ -20,7 +20,7 @@
 	<summary lang="pt-br">Controle projetos, tempo e orçamentos no seu Nextcloud</summary>
 	<summary lang="ru">Отслеживайте проекты, время и бюджеты в вашем Nextcloud на сервере, который вы уже используете.</summary>
 	<summary lang="tr">İzleyin projelerinizi, zamanınızı ve bütçelerinizi Nextcloud'unuzda; zaten barındırdığınız sunucuda tutun.</summary>
-	<summary lang="zh-hans">在您的 Nextcloud 上跟踪项目、工时与预算</summary>
+	<summary lang="zh-hans">跟踪您现有 Nextcloud 服务器上的项目、工时和预算</summary>
 	<summary lang="zh-hant">在您的 Nextcloud 上追蹤專案、工時與預算</summary>
 	<description><![CDATA[
 # Track projects, time and budgets in one place in your Nextcloud
@@ -372,28 +372,28 @@ ProjectCheck 把客戶、專案、人員、工時記錄和可選預算保存在�
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB 或 PostgreSQL
 	]]></description>
 	<description lang="zh-hans"><![CDATA[
-# 项目、工时与预算，一处全览。
+# 在您的 Nextcloud 中集中跟踪项目、工时和预算
 
-ProjectCheck 把客户、项目、人员、工时记录和可选预算保存在您已有的 Nextcloud 上。把工时记到项目上。费率由服务器按带日期的历史解析。在月份溜走前看清剩余预算。
+在您已托管的 Nextcloud 上使用 ProjectCheck 保存客户、项目、人员、工时记录和可选预算。将工时记到项目上，由服务器根据带日期的历史记录解析小时费率，并在月份结束前查看剩余预算。
 
-**免费网页应用**（AGPL-3.0-or-later）。配套应用：https://nextcloud.software-by-design.de/
+免费使用网页应用 — 无许可证费（AGPL-3.0-or-later）。您可在 https://nextcloud.software-by-design.de/ 找到移动和终端应用。
 
 ## 团队为什么安装它
 
-- **管好组合**：带状态、日期、搜索和排序的客户与项目
-- **请进对的人**：按项目带角色和权限的 Nextcloud 用户
-- **记并导出工时**：针对项目的记录浏览、筛选和导出
-- **有历史地计价**：服务器端费率来自项目、员工主数据或项目上的个人；仅追加的费率历史
-- **盯住数字**：可选预算和剩余可见性；仪表板概览；项目上的文件
+- **管理项目组合**：管理带状态、日期、搜索和排序功能的客户与项目
+- **邀请合适的人员**：为每个项目中的 Nextcloud 用户设置角色和权限
+- **记录并导出工时**：浏览、筛选并导出按项目记录的工时
+- **凭历史记录确定价格**：在服务器端根据项目、员工主数据或项目中的个人确定费率，并保存仅追加的费率历史
+- **关注关键数字**：使用可选预算并查看剩余预算，在仪表板上查看概览，并将文件关联到项目
 
 ## 明确边界
 
-- 移动端可预览费率；服务器始终是权威。
-- 新集成请用 `ProjectCheck*`。`ProjectControl*` / `OCA.ProjectControl` 是已弃用的别名。
+- 移动应用可以预览费率；服务器始终是权威来源。
+- 新集成请优先使用 `ProjectCheck*`。`ProjectControl*` / `OCA.ProjectControl` 是已弃用的别名。
 
 ## 欢迎反馈
 
-我们用真实使用来改进这个应用。错误报告、粗糙之处和想法都有帮助。请在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-projectcheck/issues）或致信 info@software-by-design.de。您的反馈直接决定我们接下来做什么。
+我们通过真实使用改进此应用。错误报告、未完善之处和想法都有帮助。请在 GitHub 提交 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-projectcheck/issues），或致信 info@software-by-design.de。您的反馈直接影响我们接下来建设的功能。
 
 ## 环境要求
 
