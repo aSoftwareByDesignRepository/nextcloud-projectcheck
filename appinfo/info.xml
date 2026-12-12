@@ -6,8 +6,8 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>projectcheck</id>
 	<name>ProjectCheck</name>
-	<summary>Track projects, time and budgets on your Nextcloud</summary>
-	<summary lang="de">Projekte, Zeit und Budgets in Ihrer Nextcloud steuern</summary>
+	<summary>Track projects, time and budgets in your Nextcloud on the server you already host</summary>
+	<summary lang="de">Steuern Sie Projekte, Zeiten und Budgets in Ihrer Nextcloud.</summary>
 	<summary lang="fr">Gestion de projets IT avec suivi du temps et contrôle budgétaire</summary>
 	<summary lang="da">IT-projektstyring med tidsregistrering og budgetkontrol</summary>
 	<summary lang="es">Gestión de proyectos IT con registro de tiempo y control presupuestario</summary>
@@ -22,11 +22,11 @@
 	<summary lang="zh-hans">在您的 Nextcloud 上跟踪项目、工时与预算</summary>
 	<summary lang="zh-hant">在您的 Nextcloud 上追蹤專案、工時與預算</summary>
 	<description><![CDATA[
-# Projects, time and budgets, in one place.
+# Track projects, time and budgets in one place in your Nextcloud
 
-ProjectCheck keeps customers, projects, people, time entries and optional budgets on the Nextcloud you already host. Book time against projects. Resolve hourly rates on the server from dated history. See remaining budget before the month runs away.
+Keep customers, projects, people, time entries and optional budgets in ProjectCheck on the Nextcloud you already host. Book time against projects, resolve hourly rates on the server from dated history, and see remaining budget before the month runs away.
 
-**Free web app** (AGPL-3.0-or-later). Companion apps: https://nextcloud.software-by-design.de/
+Use the web app free of charge — no licence fee (AGPL-3.0-or-later). Find mobile/terminal apps at https://nextcloud.software-by-design.de/
 
 ## Why teams install it
 
@@ -47,14 +47,13 @@ We improve this app with real-world use. Bug reports, rough edges, and ideas hel
 
 ## Requirements
 
-- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB or PostgreSQL
-	]]></description>
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB or PostgreSQL]]></description>
 	<description lang="de"><![CDATA[
-# Projekte, Zeit und Budgets, an einem Ort.
+# Führen Sie Projekte, Zeiten und Budgets an einem Ort zusammen.
 
-ProjectCheck führt Kunden, Projekte, Personen, Zeiteinträge und optionale Budgets in der Nextcloud, die Sie schon betreiben. Zeit auf Projekte buchen. Stundensätze serverseitig aus historisierten Tarifen auflösen. Restbudget sehen, bevor der Monat davonläuft.
+ProjectCheck führt Kunden, Projekte, Personen, Zeiteinträge und optionale Budgets in der Nextcloud, die Sie bereits betreiben. Buchen Sie Zeit auf Projekte, lösen Sie Stundensätze serverseitig aus historisierten Tarifen auf und sehen Sie das Restbudget, bevor der Monat endet.
 
-**Kostenlose Web-App** (AGPL-3.0-or-later). Companion-Apps: https://nextcloud.software-by-design.de/
+**Kostenlose Web-App** (AGPL-3.0-or-later). Ergänzende Mobile-Apps finden Sie unter https://nextcloud.software-by-design.de/
 
 ## Warum Teams es einsetzen
 
@@ -66,7 +65,7 @@ ProjectCheck führt Kunden, Projekte, Personen, Zeiteinträge und optionale Budg
 
 ## Klare Grenzen
 
-- Mobile kann Tarife nur voranzeigen; maßgeblich ist der Server.
+- Die Mobile-App kann Tarife nur als Vorschau anzeigen; maßgeblich bleibt der Server.
 - Für neue Anbindungen `ProjectCheck*` verwenden. `ProjectControl*` / `OCA.ProjectControl` sind veraltete Aliase.
 
 ## Feedback willkommen
