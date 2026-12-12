@@ -21,7 +21,7 @@
 	<summary lang="ru">Отслеживайте проекты, время и бюджеты в вашем Nextcloud на сервере, который вы уже используете.</summary>
 	<summary lang="tr">İzleyin projelerinizi, zamanınızı ve bütçelerinizi Nextcloud'unuzda; zaten barındırdığınız sunucuda tutun.</summary>
 	<summary lang="zh-hans">跟踪您现有 Nextcloud 服务器上的项目、工时和预算</summary>
-	<summary lang="zh-hant">在您的 Nextcloud 上追蹤專案、工時與預算</summary>
+	<summary lang="zh-hant">在您已託管的伺服器上，於您的 Nextcloud 中追蹤專案、時間與預算</summary>
 	<description><![CDATA[
 # Track projects, time and budgets in one place in your Nextcloud
 
@@ -344,28 +344,28 @@ as taxas horárias nos lançamentos são resolvidas no servidor a partir do hist
 - Histórico de taxas apenas com inclusão (append-only)
 	]]></description>
 	<description lang="zh-hant"><![CDATA[
-# 專案、工時與預算，一處全覽。
+# 在您的 Nextcloud 中於一處追蹤專案、時間與預算
 
-ProjectCheck 把客戶、專案、人員、工時記錄和可選預算保存在您已有的 Nextcloud 上。把工時記到專案上。費率由伺服器按帶日期的歷史解析。在月份溜走前看清剩餘預算。
+在您已託管的 Nextcloud 上的 ProjectCheck 中保存客戶、專案、人員、工時記錄與可選預算。將時間記入專案，由伺服器依日期歷史解析時薪，並在月份溜失前查看剩餘預算。
 
-**免費網頁應用**（AGPL-3.0-or-later）。配套應用：https://nextcloud.software-by-design.de/
+使用網頁應用程式免費 — 無授權費（AGPL-3.0-or-later）。在 https://nextcloud.software-by-design.de/ 尋找移動與終端應用。
 
 ## 團隊為什麼安裝它
 
-- **管好組合**：帶狀態、日期、搜尋和排序的客戶與專案
-- **請進對的人**：按專案帶角色和權限的 Nextcloud 用戶
-- **記並匯出工時**：針對專案的記錄瀏覽、篩選和匯出
-- **有歷史地計價**：伺服器端費率來自專案、員工主資料或專案上的個人；僅附加的費率歷史
-- **盯住數字**：可選預算和剩餘可見性；儀表板概覽；專案上的檔案
+- **管理專案組合**：具狀態、日期、搜尋與排序的客戶與專案
+- **邀請對的人**：依專案具角色與權限的 Nextcloud 使用者
+- **記錄並匯出時間**：瀏覽、篩選並匯出針對專案的記錄
+- **以歷史計價**：伺服器端費率來自專案、員工主資料，或人員在專案上的費率；僅附加的費率歷史
+- **盯住數字**：可選預算與剩餘金額可見性；儀表板總覽；專案上的檔案
 
 ## 明確邊界
 
-- 行動端可預覽費率；伺服器始終是權威。
-- 新整合請用 `ProjectCheck*`。`ProjectControl*` / `OCA.ProjectControl` 是已棄用的別名。
+- 行動版可預覽費率；伺服器始終具權威性。
+- 新整合請優先使用 `ProjectCheck*`。`ProjectControl*`／`OCA.ProjectControl` 為已棄用別名。
 
 ## 歡迎回饋
 
-我們用真實使用來改進這個應用。錯誤報告、粗糙之處和想法都有幫助。請在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-projectcheck/issues）或致信 info@software-by-design.de。您的回饋直接決定我們接下來做什麼。
+我們透過實際使用改進本應用程式。錯誤報告、粗糙之處與想法都很有幫助。請在 GitHub 開啟 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-projectcheck/issues），或寫信給 info@software-by-design.de。您的回饋直接決定我們接下來打造的內容。
 
 ## 環境需求
 
