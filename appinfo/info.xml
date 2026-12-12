@@ -16,6 +16,7 @@
 	<summary lang="pl">Proszę śledzić projekty, czas i budżety w Państwa Nextcloud na serwerze, który Państwo już hostują.</summary>
 	<summary lang="sv">IT-projektledning med tidrapportering och budgetkontroll</summary>
 	<summary lang="nb">IT-prosjektstyring med tidsregistrering og budsjettkontroll</summary>
+	<summary lang="pt">Acompanhem projetos, tempo e orçamentos no vosso Nextcloud, no servidor que já utilizam.</summary>
 	<summary lang="pt-br">Controle projetos, tempo e orçamentos no seu Nextcloud</summary>
 	<summary lang="ru">Проекты, время и бюджеты на вашем Nextcloud</summary>
 	<summary lang="tr">Projeleri, zamanı ve bütçeleri Nextcloud'unuzda izleyin</summary>
@@ -267,6 +268,35 @@ timesatser på tidsregistreringer beregnes på serveren fra historikk med ikraft
 
 Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer hjelper. Åpne en GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-projectcheck/issues) eller skriv til info@software-by-design.de. Tilbakemeldingen deres former direkte det vi bygger videre.
 ]]></description>
+	<description lang="pt"><![CDATA[
+
+# Acompanhem projetos, tempo e orçamentos num único lugar no vosso Nextcloud
+
+Mantenham clientes, projetos, pessoas, registos de tempo e orçamentos opcionais no ProjectCheck, no Nextcloud que já utilizam. Registem tempo em projetos, resolvam taxas horárias no servidor a partir de um histórico datado e vejam o orçamento restante antes de o mês fugir.
+
+Utilizem a aplicação web gratuitamente — sem taxa de licença (AGPL-3.0-or-later). Encontrem as aplicações móveis e de terminal em https://nextcloud.software-by-design.de/
+
+## Porque é que as equipas o instalam
+
+- **Giram o portefólio**: clientes e projetos com estado, datas, pesquisa e ordenação
+- **Convidem as pessoas certas**: utilizadores do Nextcloud com papéis e permissões por projeto
+- **Registem e exportem tempo**: naveguem, filtrem e exportem registos em projetos
+- **Tarifem com histórico**: taxas no servidor a partir do projeto, dos dados-mestre do colaborador ou por pessoa no projeto; histórico de taxas apenas de adição
+- **Acompanhem os números**: orçamentos opcionais e visibilidade do restante; visão geral no painel; ficheiros nos projetos
+
+## Limites claros
+
+- A aplicação móvel pode apresentar uma pré-visualização das taxas; o servidor permanece autoritativo.
+- Prefiram `ProjectCheck*` em novas integrações. `ProjectControl*` / `OCA.ProjectControl` são aliases obsoletos.
+
+## O vosso feedback é bem-vindo
+
+Melhoramos esta aplicação com a utilização real. Relatórios de erros, arestas e ideias ajudam. Abram um GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-projectcheck/issues) ou escrevam para info@software-by-design.de. O vosso feedback determina diretamente o que construímos a seguir.
+
+## Requisitos
+
+- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL/MariaDB ou PostgreSQL
+	]]></description>
 	<description lang="pt-br"><![CDATA[
 # ProjectCheck
 
