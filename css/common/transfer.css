@@ -189,8 +189,8 @@
 }
 
 #content #app-content .pc-form-row .pc-transfer-dropzone:focus-visible {
-	outline: var(--pc-focus, 3px solid var(--color-primary-element));
-	outline-offset: var(--pc-focus-offset, 2px);
+	outline: 3px solid var(--color-primary-element, #0082c9);
+	outline-offset: 2px;
 }
 
 .pc-transfer-dropzone__icon {
