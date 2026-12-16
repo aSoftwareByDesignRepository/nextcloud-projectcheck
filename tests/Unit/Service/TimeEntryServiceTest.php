@@ -317,4 +317,13 @@ class TimeEntryServiceTest extends TestCase {
 
 		$this->assertSame(12.5, $this->service->sumTimeEntriesHours($filters));
 	}
+
+	public function testGetUserDisplayNameDelegatesToMapperAndKeepsFallback(): void {
+		$this->timeEntryMapper->expects($this->once())
+			->method('userDisplayName')
+			->with('oidc-abc')
+			->willReturn('Jane Doe');
+		$this->assertSame('Jane Doe', $this->service->getUserDisplayName('oidc-abc'));
+		$this->assertSame('', $this->service->getUserDisplayName(''));
+	}
 }

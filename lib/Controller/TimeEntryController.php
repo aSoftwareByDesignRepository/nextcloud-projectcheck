@@ -584,6 +584,8 @@ class TimeEntryController extends Controller
 
 		$response = new TemplateResponse($this->appName, 'time-entry-detail', [
 			'timeEntry' => $timeEntry,
+			// Owner label resolves display name; uid stays the machine key.
+			'entryOwnerName' => $this->timeEntryService->getUserDisplayName((string) $timeEntry->getUserId()),
 			'project' => $project,
 			'projectName' => $projectName,
 			'projectShowUrl' => $projectShowUrl,

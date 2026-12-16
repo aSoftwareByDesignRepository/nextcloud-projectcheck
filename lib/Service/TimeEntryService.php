@@ -169,6 +169,17 @@ class TimeEntryService
 	}
 
 	/**
+	 * Display name for a time-entry owner (snapshot, live profile, uid fallback).
+	 */
+	public function getUserDisplayName(string $uid): string
+	{
+		if ($uid === '') {
+			return '';
+		}
+		return $this->timeEntryMapper->userDisplayName($uid);
+	}
+
+	/**
 	 * Get all time entries for a user
 	 *
 	 * @param string $userId User ID

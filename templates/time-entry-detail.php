@@ -66,7 +66,7 @@ ob_start(); ?>
                             </div>
                             <div class="meta-item">
                                 <span data-lucide="user" class="lucide-icon" aria-hidden="true"></span>
-                                <span><?php p($timeEntry->isOwnedBy((string)($userId ?? '')) ? $l->t('Your time entry') : $l->t('Time entry by %s', [$timeEntry->getUserId()])); ?></span>
+                                <span><?php p($timeEntry->isOwnedBy((string)($userId ?? '')) ? $l->t('Your time entry') : $l->t('Time entry by %s', [$entryOwnerName ?? $timeEntry->getUserId()])); ?></span>
                             </div>
                             <div class="meta-item">
                                 <?php
@@ -209,7 +209,7 @@ include __DIR__ . '/common/page-start.php';
                             <?php endif; ?>
                             <div class="pc-entity-facts__row">
                                 <dt><?php p($l->t('Created by')); ?></dt>
-                                <dd><?php p($timeEntry->getUserId()); ?></dd>
+                                <dd><?php p($entryOwnerName ?? $timeEntry->getUserId()); ?></dd>
                             </div>
                             <div class="pc-entity-facts__row">
                                 <dt><?php p($l->t('Created')); ?></dt>
@@ -347,7 +347,7 @@ include __DIR__ . '/common/page-start.php';
                             </div>
                             <div class="timeline-content">
                                 <label><?php p($l->t('Created By')); ?></label>
-                                <span><?php p($timeEntry->getUserId()); ?></span>
+                                <span><?php p($entryOwnerName ?? $timeEntry->getUserId()); ?></span>
                             </div>
                         </div>
                         <div class="timeline-item">

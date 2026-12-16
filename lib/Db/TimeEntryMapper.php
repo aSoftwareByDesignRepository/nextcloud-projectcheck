@@ -890,6 +890,27 @@ class TimeEntryMapper extends QBMapper
 	}
 
 	/**
+	 * Display name for one time-entry owner: account snapshot, live profile,
+	 * then the uid itself (deleted users / opaque backends keep a label).
+	 */
+	public function userDisplayName(string $uid): string
+	{
+		$qb = $this->db->getQueryBuilder();
+		$coalesce = SqlPortableExpressions::coalesceUserDisplayName();
+		$qb->from($this->getTableName(), 't')
+			->leftJoin('t', 'pc_user_account_snapshots', 's', $qb->expr()->eq('t.user_id', 's.user_id'))
+			->leftJoin('t', 'users', 'u', $qb->expr()->eq('t.user_id', 'u.uid'))
+			->selectAlias($qb->createFunction($coalesce), 'displayname')
+			->where($qb->expr()->eq('t.user_id', $qb->createNamedParameter($uid)))
+			->setMaxResults(1);
+		$result = $qb->executeQuery();
+		$row = $result->fetch();
+		$result->closeCursor();
+		$name = trim((string)($row['displayname'] ?? ''));
+		return $name !== '' ? $name : $uid;
+	}
+
+	/**
 	 * Get yearly statistics for a project
 	 *
 	 * @param int $projectId Project ID
