@@ -5,6 +5,56 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.0.110 - 2026-12-17
+
+### Fixed
+
+- render owner display name, not raw uid, on detail view
+- resync self-contained dropzone focus ring
+- complete and fix Chinese (zh_CN/zh_TW) translations
+- converge time-entry source schema
+- allow occ app:remove in UninstallRepairFlow (pack sync)
+- sync license companion-device Polish copy
+- counter-gate invoicing settle actions, one primary CTA
+- add missing app-side ApiTrait contract for synced TransferApiController
+- name mis-cased controller alias by string; bump OCP stub to v35
+
+### Added
+
+- fill store descriptions + summaries to 15 locales
+- deployed-tree repair gate; project picker fields for MemoCheck refcards
+
+### Changed
+
+- sync pending worktree changes
+- resync config-transfer
+- commit pending worktree changes
+- resync app-feedback, config-transfer and support-us consumer copies
+- refresh localized app metadata
+- resync config-transfer hidden-input pin
+- resync config-transfer disclosure affordance
+- resync shared engine (apply locks released post-commit, REPLACE wipe in locked window)
+- rewrite ZH-Hant app-store texts (summary/description)
+- rewrite ZH app-store texts (summary/description)
+- rewrite RU app-store texts (summary/description)
+- rewrite TR app-store texts (summary/description)
+- rewrite NB app-store texts (summary/description)
+- rewrite DA app-store texts (summary/description)
+- rewrite SV app-store texts (summary/description)
+- rewrite PT app-store texts (summary/description)
+- rewrite PL app-store texts (summary/description)
+- rewrite IT app-store texts (summary/description)
+- rewrite NL app-store texts (summary/description)
+- rewrite ES app-store texts (summary/description)
+- rewrite FR app-store texts (summary/description)
+- rewrite DE+EN app-store texts (summary/description)
+- license-page resync + app registration updates
+- waive styled file picker + resynced packs
+- register harmonization — cohort-aligned address forms, key-order sync
+- re-sync pack drift (config-transfer/license-page/support-us)
+- re-sync agent-auth pack (drift repair)
+- Expose linked project identities to capture integrations
+
 ## 2.0.108 - 2026-11-26
 
 ### Fixed
