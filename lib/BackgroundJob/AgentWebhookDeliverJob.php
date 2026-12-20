@@ -153,7 +153,11 @@ final class AgentWebhookDeliverJob extends QueuedJob
 					],
 				];
 			}
-			$response = $this->clientService->newClient()->post($webhook->getUrl(), $requestOptions);
+			// Explicit SSRF floor next to the dial: public targets only
+			// unless the dev escape hatch skipped DNS enforcement.
+			$response = $this->clientService->newClient()->post($webhook->getUrl(), $requestOptions + [
+				'nextcloud' => ['allow_local_address' => $pinIps === []],
+			]);
 			$status = $response->getStatusCode();
 			$ok = $status >= 200 && $status < 300;
 		} catch (\Throwable $e) {

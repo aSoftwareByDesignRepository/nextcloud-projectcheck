@@ -394,3 +394,8 @@ dialog .pc-btn--ghost:active,
 	min-width: var(--pc-touch, 44px);
 	min-height: var(--pc-touch, 44px);
 }
+
+/* Shell scrollport is a column flex container: keep the wrapper at content
+   height so the space-7 bottom padding is never clamped inside one viewport
+   (shell_wrapper_shrink_bottom_gap). */
+#app-content-wrapper { flex-shrink: 0; }
