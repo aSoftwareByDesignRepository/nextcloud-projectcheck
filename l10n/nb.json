@@ -49,7 +49,7 @@
 		"/hour": "/time",
 		"1 row": "1 rad",
 		"1 setting": "1 innstilling",
-		"A license key is stored, but this server cannot verify its signature with the vendor public key. The companion apps will reject the license until the key was signed with the matching vendor signing key. Re-apply a correctly signed license, or contact support if this persists after an app update.": "En lisensnøkkel er lagret, men denne serveren kan ikke verifisere signaturen med leverandørens offentlige nøkkel. Følge-appene avviser lisensen til nøkkelen er signert med den samsvarende leverandørsignernøkkelen. Bruk en korrekt signert lisens på nytt, eller kontakt brukerstøtte hvis problemet vedvarer etter en app-oppdatering.",
+		"A license key is stored, but this server cannot verify its signature with the vendor public key. The companion apps will reject the license until the key was signed with the matching vendor signing key. Re-apply a correctly signed license, or contact support if this persists after an app update.": "En lisensnøkkel er lagret, men denne serveren kan ikke verifisere signaturen med leverandørens offentlige nøkkel. Følge-appene avviser lisensen til nøkkelen er signert med den tilsvarende signeringsnøkkelen fra leverandøren. Bruk en korrekt signert lisens på nytt, eller kontakt brukerstøtte hvis problemet vedvarer etter en app-oppdatering.",
 		"A name and a customer are enough to save.": "Navn og kunde er nok for å lagre.",
 		"A network error occurred": "Det oppstod en nettverksfeil.",
 		"A pre-flight check failed — see the report for details.": "En før-sjekk mislyktes — se rapporten for detaljer.",
