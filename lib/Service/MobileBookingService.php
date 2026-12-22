@@ -128,9 +128,15 @@ class MobileBookingService
 	 */
 	public function listMyEntries(string $uid, ?string $from, ?string $to, ?string $billingStatus): array
 	{
-		$status = $billingStatus === null || $billingStatus === ''
-			? BillingStatus::OPEN
-			: BillingStatus::normalize($billingStatus);
+		// Keep the virtual values intact: normalize() would silently collapse
+		// 'all' and 'outstanding' to 'open', hiding excluded/invoiced entries
+		// from the mobile lists (the clients do send 'all').
+		$requested = $billingStatus === null ? '' : strtolower(trim($billingStatus));
+		$status = match (true) {
+			$requested === '' => BillingStatus::OPEN,
+			$requested === 'all', $requested === 'outstanding' => $requested,
+			default => BillingStatus::normalize($requested),
+		};
 		if ($status !== 'all' && !in_array($status, BillingStatus::ALL, true) && $status !== 'outstanding') {
 			throw new MobileApiException('validation', $this->l->t('Invalid billing status filter.'), 422, [
 				'fields' => ['billingStatus' => 'invalid'],

@@ -162,6 +162,30 @@ final class MobileBookingServiceTest extends TestCase
 		self::assertCount(200, $result['entries']);
 	}
 
+	public function testListMyEntriesAllDoesNotFilterBillingStatus(): void
+	{
+		$this->timeEntries->expects(self::once())->method('getTimeEntriesWithProjectInfo')
+			->with(self::callback(static function (array $filters): bool {
+				return ($filters['user_id'] ?? null) === 'alice'
+					&& !array_key_exists('billing_status', $filters);
+			}))
+			->willReturn([]);
+
+		$result = $this->svc->listMyEntries('alice', null, null, 'all');
+		self::assertSame([], $result['entries']);
+	}
+
+	public function testListMyEntriesOutstandingIsPassedThrough(): void
+	{
+		$this->timeEntries->expects(self::once())->method('getTimeEntriesWithProjectInfo')
+			->with(self::callback(static function (array $filters): bool {
+				return ($filters['billing_status'] ?? null) === 'outstanding';
+			}))
+			->willReturn([]);
+
+		$this->svc->listMyEntries('alice', null, null, 'outstanding');
+	}
+
 	public function testUpdateBlocksInvoiced(): void
 	{
 		$entry = $this->makeEntry(7, 1, 'alice', 1.0, BillingStatus::INVOICED);
