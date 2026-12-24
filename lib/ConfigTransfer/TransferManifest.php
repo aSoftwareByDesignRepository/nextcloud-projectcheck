@@ -36,6 +36,7 @@ final class TransferManifest extends AbstractTransferManifest
 			'access_allowed_user_ids' => ['class' => 'plain', 'security' => true, 'refs' => ['kind' => 'uid_list_json'], 'section' => 'access'],
 			'access_allowed_group_ids' => ['class' => 'plain', 'security' => true, 'refs' => ['kind' => 'gid_list_json'], 'section' => 'access'],
 			'app_admin_user_ids' => ['class' => 'plain', 'security' => true, 'refs' => ['kind' => 'uid_list_json'], 'section' => 'admins'],
+			'agent_self_mint' => ['class' => 'plain', 'security' => true, 'section' => 'agent'],
 			// ── app defaults (Settings → Defaults) — validated through the
 			// same rules AppConfigController::saveAppDefaults applies ──
 			'currency' => ['class' => 'plain', 'section' => 'defaults'],
