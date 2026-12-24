@@ -25,6 +25,7 @@ function loadModule() {
 const SECTION_URLS = Object.freeze({
 	access: '/apps/projectcheck/settings/access',
 	admins: '/apps/projectcheck/settings/admins',
+	agent: '/apps/projectcheck/settings/agent',
 	defaults: '/apps/projectcheck/settings/defaults',
 	license: '/apps/projectcheck/settings/license',
 	support: '/apps/projectcheck/settings/support',
