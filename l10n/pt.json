@@ -1,5 +1,5 @@
 {
-	"pluralForm": "nplurals=2; plural=(n > 1);",
+	"pluralForm": "nplurals=2; plural=(n != 1);",
 	"translations": {
 		"\"{name}\" is selected. One more step:": "«{name}» está selecionado. Mais um passo:",
 		"\"{name}\" is selected. Press Save at the bottom when you are done.": "«{name}» está selecionado. Prima Guardar em baixo quando terminar.",
