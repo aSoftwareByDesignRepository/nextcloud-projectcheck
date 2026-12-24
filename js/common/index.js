@@ -8,8 +8,8 @@ import './components.js';
 import './theme.js';
 import './validation.js';
 import './messaging.js';
-import './performance.js';
-import './cache.js';
+import PerformanceOptimizer from './performance.js';
+import { cacheManager } from './cache.js';
 
 // Export common utilities for use in other modules
 export { default as LayoutManager } from './layout.js';
@@ -27,8 +27,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const componentManager = window.ComponentManager || window.ProjectCheckComponents || window.ProjectControlComponents;
     const validationManager = window.ValidationManager || window.ProjectCheckValidation || window.ProjectControlValidation;
     const messageManager = window.MessageManager || window.ProjectCheckMessaging || window.ProjectControlMessaging;
-    const performanceManager = window.PerformanceOptimizer || window.ProjectCheckPerformance || window.ProjectControlPerformance;
-    const cacheManager = window.CacheManager || window.ProjectCheckCache || window.ProjectControlCache;
+    const performanceManager = new PerformanceOptimizer();
+    const cacheManagerInstance = cacheManager;
 
     // Initialize theme management
     if (themeManager && typeof themeManager.init === 'function') {
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     
     // Initialize cache management
-    if (cacheManager && typeof cacheManager.init === 'function') {
-        cacheManager.init();
+    if (cacheManagerInstance && typeof cacheManagerInstance.init === 'function') {
+        cacheManagerInstance.init();
     }
 });

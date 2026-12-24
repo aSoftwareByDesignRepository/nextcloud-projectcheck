@@ -17,6 +17,10 @@ class CacheManager {
     }
 
     init() {
+        if (this.initialized) {
+            return;
+        }
+        this.initialized = true;
         this.setupServiceWorker();
         this.setupLocalStorage();
         this.setupSessionStorage();
@@ -406,6 +410,7 @@ const cacheManager = new CacheManager();
 
 // Export for use in other modules
 export default CacheManager;
+export { cacheManager };
 
 // Make available globally
 if (typeof window !== 'undefined') {
