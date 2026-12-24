@@ -45,7 +45,7 @@ class PtBrCatalogContractTest extends TestCase
 		$js = (string)file_get_contents($jsPath);
 		$this->assertStringContainsString('OC.L10N.register(', $js);
 		$this->assertStringContainsString('"projectcheck"', $js);
-		$this->assertStringContainsString('nplurals=2', $js);
+		$this->assertStringNotContainsString('nplurals=2; plural=', $js, 'plural metadata belongs in the JSON catalog, not the CSP-safe two-argument JS mirror');
 
 		$pt = $this->loadJson('pt_BR.json');
 		foreach (array_keys($pt['translations']) as $key) {
