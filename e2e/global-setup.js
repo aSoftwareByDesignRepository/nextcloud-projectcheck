@@ -54,7 +54,8 @@ module.exports = async function globalSetup() {
 		fs.unlinkSync(outputPath);
 	}
 
-	const browser = await chromium.launch({ headless: true });
+	const executablePath = process.env.E2E_CHROMIUM_EXECUTABLE || undefined;
+	const browser = await chromium.launch({ headless: true, executablePath });
 	const context = await browser.newContext();
 	const page = await context.newPage();
 

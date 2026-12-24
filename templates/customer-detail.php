@@ -446,8 +446,9 @@ $crmBadgeMod = $crmState === 'linked' ? 'success' : ($crmState === 'not_linked' 
 												<div class="project-name-content">
 													<a href="<?php p($showUrl); ?>" class="project-title"><?php p($project->getName()); ?></a>
 													<div class="project-badges">
-														<span class="priority-badge priority-<?php p(strtolower((string)$project->getPriority())); ?>">
-															<?php p($l->t((string)$project->getPriority())); ?>
+														<?php $priorityValue = trim((string)($project->getPriority() ?? '')); ?>
+														<span class="priority-badge priority-<?php p($priorityValue !== '' ? strtolower($priorityValue) : 'none'); ?>">
+															<?php p($priorityValue !== '' ? $l->t($priorityValue) : $l->t('Not set')); ?>
 														</span>
 														<?php if ($consumption >= 100): ?>
 															<span class="budget-warning-badge critical" title="<?php p($l->t('Budget Exceeded')); ?>">

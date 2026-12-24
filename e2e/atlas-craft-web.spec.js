@@ -280,16 +280,17 @@ test.describe('atlas craft: projectcheck web surfaces', () => {
 		// below-fold license tail — at a shorter viewport the tail must start
 		// below the fold and reach the frame after scroll (non-vacuous proof:
 		// a hidden element returns a zeroed rect and would fake `delta <= 1`).
-		await page.setViewportSize({ width: 1440, height: 760 });
+		// 600px: the license page must actually overflow for this proof to be
+		// non-vacuous (at 760px the save button already sits inside the fold).
+		await page.setViewportSize({ width: 1440, height: 600 });
 		await gotoApp(page, `${APP}/settings/license`);
 		await waitApp(page);
 		const pickTail = () => page.evaluate(() => {
 			const sels = [
-				'#pc-license-form #pc-license-save',
-				'#pc-license-form',
-				'#pc-license-key',
-				'.pc-license-cta__link',
-				'#pc-license-meter-text',
+				'#pc-license-save',
+				'#pc-license-key-input',
+				'.pc-license-form',
+				'#pc-license-page',
 			];
 			for (const sel of sels) {
 				const el = document.querySelector(sel);
@@ -307,7 +308,7 @@ test.describe('atlas craft: projectcheck web surfaces', () => {
 		console.log(`license-tail pre-scroll ${tailBefore.sel} top=${tailBefore.top} bottom=${tailBefore.bottom} vh=${tailBefore.vh}`);
 		expect(
 			tailBefore.bottom,
-			`license tail not below the fold at 760px viewport: ${tailBefore.sel} bottom=${tailBefore.bottom}`,
+			`license tail not below the fold at 600px viewport: ${tailBefore.sel} bottom=${tailBefore.bottom}`,
 		).toBeGreaterThan(tailBefore.vh);
 		const tail = page.locator(tailBefore.sel).first();
 		await tail.scrollIntoViewIfNeeded();

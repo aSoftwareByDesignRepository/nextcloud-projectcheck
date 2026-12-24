@@ -116,7 +116,9 @@ test.describe('select chevron contract (pc deletion-modal reassign)', () => {
 	test('reassign select keeps a computed chevron in light and dark', async ({ page }) => {
 		test.skip(!customerId, 'fixture customer missing');
 		await page.setViewportSize({ width: 1280, height: 800 });
-		await gotoApp(page, `${APP}/customers`);
+		// Customers paginate 20/page sorted by name; search the fixture so its
+		// row is guaranteed on the rendered page.
+		await gotoApp(page, `${APP}/customers?search=${encodeURIComponent(MARK)}`);
 
 		for (const theme of ['light', 'dark']) {
 			await setUserTheme(page, theme);

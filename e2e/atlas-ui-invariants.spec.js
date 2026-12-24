@@ -162,7 +162,7 @@ test.describe('ProjectCheck UI invariants (atlas-ui-invariants)', () => {
 					freshId = JSON.parse(created.body)?.customer?.id || 0;
 					expect(freshId, `customer create failed: ${created.body.slice(0, 160)}`).toBeGreaterThan(0);
 				},
-				visit: () => page.goto(`${APP}/customers`, { waitUntil: 'networkidle' }),
+				visit: () => page.goto(`${APP}/customers?search=${encodeURIComponent(catName)}`, { waitUntil: 'networkidle' }),
 				expect: { present: catName },
 				content: CONTENT,
 			});

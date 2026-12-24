@@ -311,8 +311,9 @@ include __DIR__ . '/common/page-start.php';
                                             <?php p($project->getName()); ?>
                                         </a>
                                         <div class="project-badges">
-                                            <span class="priority-badge priority-<?php echo strtolower($project->getPriority()); ?>">
-                                                <?php p($l->t($project->getPriority())); ?>
+                                            <?php $priorityValue = trim((string)($project->getPriority() ?? '')); ?>
+                                            <span class="priority-badge priority-<?php p($priorityValue !== '' ? strtolower($priorityValue) : 'none'); ?>">
+                                                <?php p($priorityValue !== '' ? $l->t($priorityValue) : $l->t('Not set')); ?>
                                             </span>
                                             <?php if ($budgetInfo): ?>
                                                 <?php if ($budgetInfo['consumption_percentage'] >= 100): ?>

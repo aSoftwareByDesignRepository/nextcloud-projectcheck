@@ -41,6 +41,9 @@ delete process.env.E2E_SETTINGS_URL;
 const storageState = process.env.E2E_STORAGE_STATE
 	? path.resolve(process.env.E2E_STORAGE_STATE)
 	: path.join(__dirname, '.auth', 'storage-state.json');
+// Farm hosts often cache a different Chromium revision than the one this
+// Playwright pins. Point at an installed build instead of skipping the suite.
+const chromiumExecutablePath = process.env.E2E_CHROMIUM_EXECUTABLE || undefined;
 
 export default defineConfig({
 	testDir: './e2e',
@@ -57,6 +60,9 @@ export default defineConfig({
 		trace: 'on-first-retry',
 		screenshot: 'only-on-failure',
 		...devices['Desktop Chrome'],
+		...(chromiumExecutablePath
+			? { launchOptions: { executablePath: chromiumExecutablePath } }
+			: {}),
 		...(process.env.E2E_USER && (process.env.E2E_PASS || process.env.E2E_PASSWORD)
 			? { storageState }
 			: {}),

@@ -507,7 +507,8 @@
   font-weight: 600;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: var(--color-text-maxcontrast);
+  /* Variant backgrounds are tinted; maxcontrast ink drops below 4.5:1 there. */
+  color: var(--color-main-text);
   line-height: 1.3;
 }
 

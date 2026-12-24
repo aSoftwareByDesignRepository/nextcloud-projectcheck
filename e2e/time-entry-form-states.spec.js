@@ -59,20 +59,44 @@ async function expectNoHorizontalOverflow(page, label) {
 async function selectBudgetedProject(page) {
 	const options = page.locator('#project_id option[value]:not([disabled])');
 	const count = await options.count();
+	/**
+	 * The section is shown optimistically while the budget request runs, then
+	 * hidden again when the project has no budget. "Visible" alone is therefore
+	 * a loading flash, not proof of a budget panel: wait for real numbers.
+	 */
+	const hasLoadedBudget = async () => {
+		const visible = await page.locator('#budget-info-section')
+			.isVisible()
+			.catch(() => false);
+		if (!visible) return false;
+		return page
+			.waitForFunction(
+				() => {
+					const pct = document.querySelector('#budget-percentage');
+					const section = document.querySelector('#budget-info-section');
+					return (
+						section instanceof HTMLElement
+						&& section.style.display !== 'none'
+						&& pct instanceof HTMLElement
+						&& /^\d+%$/.test((pct.textContent || '').trim())
+					);
+				},
+				null,
+				{ timeout: 6_000 },
+			)
+			.then(() => true)
+			.catch(() => false);
+	};
 	// Prefer the known budgeted seed project; fall back to scanning options.
 	for (let i = 0; i < count; i++) {
 		const text = (await options.nth(i).innerText()) || '';
 		if (!/elbstrand|budget/i.test(text)) continue;
 		await page.selectOption('#project_id', { index: i + 1 });
-		const shown = await page.locator('#budget-info-section')
-			.waitFor({ state: 'visible', timeout: 6_000 }).then(() => true).catch(() => false);
-		if (shown) return true;
+		if (await hasLoadedBudget()) return true;
 	}
 	for (let i = 0; i < count; i++) {
 		await page.selectOption('#project_id', { index: i + 1 });
-		const shown = await page.locator('#budget-info-section')
-			.waitFor({ state: 'visible', timeout: 6_000 }).then(() => true).catch(() => false);
-		if (shown) return true;
+		if (await hasLoadedBudget()) return true;
 	}
 	return false;
 }

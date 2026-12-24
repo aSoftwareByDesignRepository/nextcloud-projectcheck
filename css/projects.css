@@ -8682,7 +8682,6 @@ a.project-title:hover,
 	flex-shrink: 0;
 	width: 1.35rem;
 	height: 1.35rem;
-	margin-top: 0.15rem;
 	border: 2px solid var(--pc-form-border, var(--color-border-maxcontrast, var(--color-border-dark, var(--color-border))));
 	border-radius: 50%;
 	background: var(--color-main-background);
