@@ -180,6 +180,30 @@ final class MobileBookingHttpIntegrationTest extends TestCase
 		self::assertSame($customer['customer']['name'], $project['project']['customerName']);
 	}
 
+	public function testCatalogCreateProjectUsesExplicitActorWithoutSession(): void
+	{
+		$this->loginAs(self::ADMIN);
+		$catalog = \OC::$server->get(MobileCatalogService::class);
+		$customer = $catalog->createCustomer(self::ADMIN, ['name' => 'PC Cat Cust ' . bin2hex(random_bytes(3))]);
+
+		\OC::$server->get(IUserSession::class)->setUser(null);
+		$project = $catalog->createProject(self::ADMIN, [
+			'name' => 'PC Cat Agent Proj ' . bin2hex(random_bytes(3)),
+			'customerId' => $customer['customer']['id'],
+			'clientRequestId' => 'tp-agent-' . bin2hex(random_bytes(6)),
+		]);
+
+		self::assertSame($customer['customer']['id'], $project['project']['customerId']);
+		$projects = \OC::$server->get(ProjectService::class);
+		$stored = $projects->getProject((int)$project['project']['id']);
+		self::assertNotNull($stored);
+		self::assertSame(self::ADMIN, (string)$stored->getCreatedBy());
+		$member = $projects->getActiveProjectMember((int)$project['project']['id'], self::ADMIN);
+		self::assertNotNull($member);
+		self::assertSame(\OCA\ProjectCheck\Util\ProjectMemberRole::MANAGER, (string)$member->getRole());
+		self::assertSame(self::ADMIN, (string)$member->getAssignedBy());
+	}
+
 	public function testCatalogCreateProjectForbiddenForNonAdmin(): void
 	{
 		$this->loginAs(self::UID);

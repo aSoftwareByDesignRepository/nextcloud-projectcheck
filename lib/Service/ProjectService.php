@@ -295,11 +295,18 @@ class ProjectService
 	 * @return Project
 	 * @throws \Exception
 	 */
-	public function createProject(array $data): Project
+	public function createProject(array $data, ?string $actorUserId = null): Project
 	{
-		$user = $this->userSession->getUser();
-		if (!$user) {
-			throw new \Exception('User not authenticated');
+		if ($actorUserId !== null) {
+			$user = $this->userManager->get($actorUserId);
+			if (!$user || !$user->isEnabled()) {
+				throw new \Exception('User not authenticated');
+			}
+		} else {
+			$user = $this->userSession->getUser();
+			if (!$user) {
+				throw new \Exception('User not authenticated');
+			}
 		}
 		$userId = $user->getUID();
 		if (!$this->canUserCreateProject($userId)) {
@@ -417,7 +424,7 @@ class ProjectService
 			// created even if the membership insert hits a legacy edge case.
 			// The creator is a project Manager (settlement rights) by default
 			// (feature spec D5a); the created_by check remains a fallback.
-			$this->addTeamMember((int) $project->getId(), $userId, ProjectMemberRole::MANAGER, null);
+			$this->addTeamMember((int) $project->getId(), $userId, ProjectMemberRole::MANAGER, null, $actorUserId);
 		} catch (\Throwable $e) {
 			// Intentionally ignore; access control still treats the creator as
 			// having project access via created_by even if the membership row is
@@ -1532,7 +1539,7 @@ class ProjectService
 	 * @return ProjectMember
 	 * @throws \Exception
 	 */
-	public function addTeamMember(int $projectId, string $userId, string $role = self::DEFAULT_MEMBER_ROLE, ?float $hourlyRate = null): ProjectMember
+	public function addTeamMember(int $projectId, string $userId, string $role = self::DEFAULT_MEMBER_ROLE, ?float $hourlyRate = null, ?string $actorUserId = null): ProjectMember
 	{
 		$userId = trim($userId);
 		// Only known roles are stored; anything unexpected demotes to Member so
@@ -1572,11 +1579,18 @@ class ProjectService
 			throw new \Exception('User not found');
 		}
 
-		$sessionUser = $this->userSession->getUser();
-		if (!$sessionUser) {
-			throw new \Exception('User not authenticated');
+		if ($actorUserId !== null) {
+			$actor = $this->userManager->get($actorUserId);
+			if (!$actor || !$actor->isEnabled()) {
+				throw new \Exception('User not authenticated');
+			}
+		} else {
+			$actor = $this->userSession->getUser();
+			if (!$actor) {
+				throw new \Exception('User not authenticated');
+			}
 		}
-		if (!$this->canUserManageMembers($sessionUser->getUID(), $projectId)) {
+		if (!$this->canUserManageMembers($actor->getUID(), $projectId)) {
 			throw new \Exception('Access denied');
 		}
 
@@ -1595,12 +1609,12 @@ class ProjectService
 					? $qb->createNamedParameter(null, IQueryBuilder::PARAM_NULL)
 					: $qb->createNamedParameter($hourlyRate))
 				->set('assigned_at', $qb->createNamedParameter($now, IQueryBuilder::PARAM_DATETIME_MUTABLE))
-				->set('assigned_by', $qb->createNamedParameter($sessionUser->getUID()))
+				->set('assigned_by', $qb->createNamedParameter($actor->getUID()))
 				->where($qb->expr()->eq('id', $qb->createNamedParameter($existingMember->getId(), IQueryBuilder::PARAM_INT)));
 			$qb->executeStatement();
 			$ref = $this->getProjectMemberAnyState($projectId, $userId);
 			if ($ref !== null) {
-				$this->seedMemberRateHistoryAfterAdd($project, $ref, $hourlyRate, $sessionUser->getUID());
+				$this->seedMemberRateHistoryAfterAdd($project, $ref, $hourlyRate, $actor->getUID());
 				return $ref;
 			}
 			return $existingMember;
@@ -1612,7 +1626,7 @@ class ProjectService
 		$member->setRole($role);
 		$member->setHourlyRate($hourlyRate);
 		$member->setAssignedAt(new \DateTime());
-		$member->setAssignedBy($sessionUser->getUID());
+		$member->setAssignedBy($actor->getUID());
 		$member->setMemberState(ProjectMember::STATE_ACTIVE);
 		$member->setArchivedAt(null);
 
@@ -1645,7 +1659,7 @@ class ProjectService
 		}
 		$member->setId((int) $this->db->lastInsertId('pc_project_members'));
 
-		$this->seedMemberRateHistoryAfterAdd($project, $member, $hourlyRate, $sessionUser->getUID());
+		$this->seedMemberRateHistoryAfterAdd($project, $member, $hourlyRate, $actor->getUID());
 
 		return $member;
 	}

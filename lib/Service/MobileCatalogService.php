@@ -149,9 +149,9 @@ class MobileCatalogService
 			$id = $this->formIdempotency->rememberCreate(
 				$uid,
 				$this->nonce('mp', $clientRequestId),
-				function () use ($data): int {
+				function () use ($uid, $data): int {
 					try {
-						return (int)$this->projects->createProject($data)->getId();
+						return (int)$this->projects->createProject($data, $uid)->getId();
 					} catch (\Exception $e) {
 						throw $this->mapCreateError($e, 'project');
 					}
