@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.0.111 - 2026-12-25
+
+### Fixed
+
+- Mobile "My entries": `billingStatus=all`/`outstanding` now pass through unchanged — the values used to collapse to `open`, hiding excluded entries (meeting/overhead).
+- Mobile catalog project writes with a scoped agent token now carry the validated acting user instead of rediscovering the actor from session state; the agent self-mint policy is classified in config transfer.
+- Performance and cache managers are wired directly in JS.
+- Spanish help and login copy corrected.
+
 ## 2.0.110 - 2026-12-17
 
 ### Fixed
