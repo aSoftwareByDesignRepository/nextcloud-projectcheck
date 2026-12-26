@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OCA\ProjectCheck\Tests\Unit\Service;
 
 use OCA\ProjectCheck\Exception\UpgradeBackupException;
-use OCA\ProjectCheck\Migration\ProjectCheckTableCatalog;
 use OCA\ProjectCheck\Service\UpgradeBackupCatalog;
 use OCA\ProjectCheck\Service\UpgradeBackupIntegrity;
 use PHPUnit\Framework\TestCase;
