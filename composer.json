@@ -1,43 +1,44 @@
 {
-	"name": "software-by-design/nextcloud-projectcheck",
-	"description": "IT project management with time tracking and budget control",
-	"type": "project",
-	"license": "AGPL-3.0-or-later",
-	"authors": [
-		{
-			"name": "Alexander Mäule",
-			"email": "info@software-by-design.de"
-		}
-	],
-	"require": {
-		"php": ">=8.2"
-	},
-	"require-dev": {
-		"doctrine/dbal": "^3.9",
-		"nextcloud/ocp": "^32.0 || ^33.0 || ^34.0 || ^35.0",
-		"phpunit/phpunit": "^9.6"
-	},
-	"autoload": {
-		"psr-4": {
-			"OCA\\ProjectCheck\\": "lib/"
-		}
-	},
-	"autoload-dev": {
-		"psr-4": {
-			"OCA\\ProjectCheck\\Tests\\": "tests/",
-			"OCP\\": "vendor/nextcloud/ocp/OCP/",
-			"NCU\\": "vendor/nextcloud/ocp/NCU/"
-		}
-	},
-	"scripts": {
-    "test": "phpunit --testsuite unit",
-    "test:unit": "phpunit --testsuite unit",
-    "test:integration": "phpunit --testsuite integration",
-    "mutate:pc2": "php tests/Mutation/run-pc2-license-mutations.php",
-    "mutate:booking": "php tests/Mutation/run-mobile-booking-mutations.php"
-	},
-	"config": {
-		"optimize-autoloader": true,
-		"sort-packages": true
-	}
+    "name": "software-by-design/nextcloud-projectcheck",
+    "description": "IT project management with time tracking and budget control",
+    "type": "project",
+    "license": "AGPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Alexander M\u00e4ule",
+            "email": "info@software-by-design.de"
+        }
+    ],
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "doctrine/dbal": "^3.9",
+        "nextcloud/ocp": "^32.0 || ^33.0 || ^34.0 || ^35.0",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^9.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "OCA\\ProjectCheck\\": "lib/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "OCA\\ProjectCheck\\Tests\\": "tests/",
+            "OCP\\": "vendor/nextcloud/ocp/OCP/",
+            "NCU\\": "vendor/nextcloud/ocp/NCU/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit --testsuite unit",
+        "test:unit": "phpunit --testsuite unit",
+        "test:integration": "phpunit --testsuite integration",
+        "mutate:pc2": "php tests/Mutation/run-pc2-license-mutations.php",
+        "mutate:booking": "php tests/Mutation/run-mobile-booking-mutations.php"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
 }
