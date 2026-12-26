@@ -1,0 +1,2101 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method OCA\\ProjectCheck\\Agent\\AgentException\:\:__construct\(\) has parameter \$details with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentException.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Agent\\AgentManifest\:\:isBatchForbidden\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Agent\\AgentManifest\:\:isMutating\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Agent\\AgentManifest\:\:requiresConfirm\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Agent\\AgentManifest\:\:supportsDryRun\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Right side of \|\| is always false\.$#'
+			identifier: booleanOr.rightAlwaysFalse
+			count: 1
+			path: lib/Agent/AgentSettingsPayload.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Agent\\AgentToken\:\:getReadWindowStart\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Agent/AgentTokenService.php
+
+		-
+			message: '#^Dead catch \- OCA\\ProjectCheck\\Agent\\AgentException is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 1
+			path: lib/Agent/ProjectCheckAgentSeatGate.php
+
+		-
+			message: '#^Parameter \#1 \$container of static method OCA\\ProjectCheck\\Support\\NavGate\:\:register\(\) expects OCP\\AppFramework\\IAppContainer, Psr\\Container\\ContainerInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/AppInfo/Application.php
+
+		-
+			message: '#^Cannot access offset ''host'' on array\{scheme\?\: string, host\?\: string, port\?\: int\<0, 65535\>, user\?\: string, pass\?\: string, path\?\: string, query\?\: string, fragment\?\: string\}\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Comparison operation "\>" between 12 and 5 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\BackgroundJob\\AgentWebhookDeliverJob\:\:deliver\(\) has parameter \$argument with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDate\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/BackgroundJob/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\BackgroundJob\\CleanupJob\:\:cleanupOldTimeEntries\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/BackgroundJob/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\BackgroundJob\\CleanupJob\:\:cleanupOrphanedCustomers\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/BackgroundJob/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\BackgroundJob\\CleanupJob\:\:cleanupOrphanedProjects\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/BackgroundJob/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\BackgroundJob\\CleanupJob\:\:doRun\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/BackgroundJob/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\BackgroundJob\\CleanupJob\:\:run\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/BackgroundJob/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\BackgroundJob\\CleanupJob\:\:run\(\) has parameter \$argument with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/BackgroundJob/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\BackgroundJob\\CleanupJob\:\:updateProjectStatistics\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/BackgroundJob/CleanupJob.php
+
+		-
+			message: '#^Parameter \#1 \$dateFrom of method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getTimeEntriesByDateRange\(\) expects string, null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/BackgroundJob/CleanupJob.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDate\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Command/CleanupCommand.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Command\\CleanupCommand\:\:cleanupOldTimeEntries\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Command/CleanupCommand.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Command\\CleanupCommand\:\:cleanupOrphanedCustomers\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Command/CleanupCommand.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Command\\CleanupCommand\:\:cleanupOrphanedProjects\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Command/CleanupCommand.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Command\\CleanupCommand\:\:updateProjectStatistics\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Command/CleanupCommand.php
+
+		-
+			message: '#^Parameter \#1 \$dateFrom of method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getTimeEntriesByDateRange\(\) expects string, null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Command/CleanupCommand.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\ConfigTransfer\\TransferService\:\:planRow\(\) has parameter \$bundleTables with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Parameter \#1 \$requested of static method OCA\\ProjectCheck\\Agent\\AgentScopeChecker\:\:validateGrantRequest\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentTokenController.php
+
+		-
+			message: '#^Parameter \#1 \$requested of method OCA\\ProjectCheck\\Controller\\AgentWebhookController\:\:validateEvents\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentWebhookController.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentWebhookController.php
+
+		-
+			message: '#^Access to static property \$server on an unknown class OC\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDate\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDescription\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Cannot call method findByPcCustomerId\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Controller\\CustomerController\:\:enrichProjectsWithBudgetInfo\(\) has parameter \$projects with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Controller\\CustomerController\:\:getBestHourlyRates\(\) has parameter \$projects with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Controller\\CustomerController\:\:getBestHourlyRates\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Controller\\CustomerController\:\:getBudgetUtilization\(\) has parameter \$projects with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Controller\\CustomerController\:\:getBudgetUtilization\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Controller\\CustomerController\:\:getMostProfitableProjects\(\) has parameter \$projects with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Controller\\CustomerController\:\:getMostProfitableProjects\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Controller\\CustomerController\:\:getTopCustomersByHours\(\) has parameter \$customers with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Controller\\CustomerController\:\:getTopCustomersByHours\(\) has parameter \$projects with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Controller\\CustomerController\:\:getTopCustomersByHours\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Controller\\CustomerController\:\:getTopCustomersByRevenue\(\) has parameter \$customers with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Controller\\CustomerController\:\:getTopCustomersByRevenue\(\) has parameter \$projects with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Parameter \#1 \$customerIds of method OCA\\ProjectCheck\\Service\\CustomerSettlementService\:\:getSettlementForCustomers\(\) expects list\<int\>, array\<int\> given\.$#'
+			identifier: argument.type
+			count: 3
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Parameter \#1 \$projects of method OCA\\ProjectCheck\\Service\\ProjectSettlementService\:\:enrichProjectsWithSettlementInfo\(\) expects list\<OCA\\ProjectCheck\\Db\\Project\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Parameter \#4 \$renderAs of class OCP\\AppFramework\\Http\\TemplateResponse constructor expects ''''\|''base''\|''error''\|''guest''\|''public''\|''user'', ''main'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/CustomerController.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Controller\\DashboardController\:\:enrichProjectsWithBudgetInfo\(\) has parameter \$projects with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/DashboardController.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Controller\\DashboardController\:\:getComprehensiveStats\(\) has parameter \$accessibleProjectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/DashboardController.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Controller\\DashboardController\:\:getDashboardProjects\(\) should return list\<OCA\\ProjectCheck\\Db\\Project\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Controller/DashboardController.php
+
+		-
+			message: '#^Parameter \#1 \$accessibleProjectIds of method OCA\\ProjectCheck\\Controller\\DashboardController\:\:getDashboardProjects\(\) expects list\<int\>\|null, array\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/DashboardController.php
+
+		-
+			message: '#^Parameter \#1 \$accessibleProjectIds of method OCA\\ProjectCheck\\Controller\\DashboardController\:\:getRecentTimeEntries\(\) expects list\<int\>\|null, array\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/DashboardController.php
+
+		-
+			message: '#^Parameter \#1 \$accessibleProjectIds of method OCA\\ProjectCheck\\Controller\\DashboardController\:\:timeEntryStatsProjectScope\(\) expects list\<int\>\|null, array\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/DashboardController.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Controller\\EmployeeController\:\:show\(\) should return OCP\\AppFramework\\Http\\TemplateResponse but returns OCP\\AppFramework\\Http\\RedirectResponse\<int, array\>\.$#'
+			identifier: return.type
+			count: 2
+			path: lib/Controller/EmployeeController.php
+
+		-
+			message: '#^Array has 2 duplicate keys with value ''available_hours'' \(''available_hours'', ''available_hours''\)\.$#'
+			identifier: array.duplicateKey
+			count: 1
+			path: lib/Controller/ProjectController.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$additional_hours$#'
+			identifier: parameter.notFound
+			count: 1
+			path: lib/Controller/ProjectController.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$entry_date$#'
+			identifier: parameter.notFound
+			count: 1
+			path: lib/Controller/ProjectController.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$project_id$#'
+			identifier: parameter.notFound
+			count: 1
+			path: lib/Controller/ProjectController.php
+
+		-
+			message: '#^Parameter \#1 \$projects of method OCA\\ProjectCheck\\Service\\ProjectSettlementService\:\:enrichProjectsWithSettlementInfo\(\) expects list\<OCA\\ProjectCheck\\Db\\Project\>, array\<int, OCA\\ProjectCheck\\Db\\Project\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Controller/ProjectController.php
+
+		-
+			message: '#^Parameter \#4 \$renderAs of class OCP\\AppFramework\\Http\\TemplateResponse constructor expects ''''\|''base''\|''error''\|''guest''\|''public''\|''user'', ''main'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ProjectController.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: lib/Controller/ProjectController.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 3
+			path: lib/Controller/ProjectController.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: lib/Controller/ProjectController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\ProjectFile\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ProjectFileController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\ProjectFile\:\:getDisplayName\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/ProjectFileController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\ProjectFile\:\:getMimeType\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/ProjectFileController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\ProjectFile\:\:getSize\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ProjectFileController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\ProjectFile\:\:getUploadedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ProjectFileController.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Controller\\ProjectFileController\:\:download\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Controller/ProjectFileController.php
+
+		-
+			message: '#^Parameter \#1 \$data of class OCP\\AppFramework\\Http\\DataResponse constructor contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: lib/Controller/ProjectFileController.php
+
+		-
+			message: '#^Parameter \#1 \$entryIds of method OCA\\ProjectCheck\\Service\\TimeEntryBillingService\:\:bulkChangeStatusByIds\(\) expects list\<int\>, non\-empty\-array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/SettlementController.php
+
+		-
+			message: '#^Constructor of class OCA\\ProjectCheck\\Controller\\TimeEntryController has an unused parameter \$budgetService\.$#'
+			identifier: constructor.unusedParameter
+			count: 1
+			path: lib/Controller/TimeEntryController.php
+
+		-
+			message: '#^Parameter \#2 \$projects of method OCA\\ProjectCheck\\Controller\\TimeEntryController\:\:buildProjectMembershipFlags\(\) expects list\<OCA\\ProjectCheck\\Db\\Project\>, array\<OCA\\ProjectCheck\\Db\\Project\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Controller/TimeEntryController.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: lib/Controller/TimeEntryController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDate\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Cron/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Cron\\CleanupJob\:\:checkBudgetWarnings\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Cron/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Cron\\CleanupJob\:\:checkDeadlineWarnings\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Cron/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Cron\\CleanupJob\:\:cleanupOldTimeEntries\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Cron/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Cron\\CleanupJob\:\:cleanupOrphanedCustomers\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Cron/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Cron\\CleanupJob\:\:cleanupOrphanedProjects\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Cron/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Cron\\CleanupJob\:\:doRun\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Cron/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Cron\\CleanupJob\:\:run\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Cron/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Cron\\CleanupJob\:\:run\(\) has parameter \$argument with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Cron/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Cron\\CleanupJob\:\:updateProjectStatistics\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Cron/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectService\:\:getProjectsByUser\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/Cron/CleanupJob.php
+
+		-
+			message: '#^Parameter \#1 \$dateFrom of method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getTimeEntriesByDateRange\(\) expects string, null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Cron/CleanupJob.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Dashboard\\ProjectWidget\:\:getItems\(\) should return list\<OCP\\Dashboard\\Model\\WidgetItem\> but returns array\<OCP\\Dashboard\\Model\\WidgetItem\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Dashboard/ProjectWidget.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectService\:\:getProjectsByUser\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/Dashboard/ProjectWidget.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\CustomerMapper\:\:countWithFilters\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/CustomerMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\CustomerMapper\:\:findAll\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/CustomerMapper.php
+
+		-
+			message: '#^Variable \$idList in PHPDoc tag @var does not exist\.$#'
+			identifier: varTag.variableNotFound
+			count: 1
+			path: lib/Db/CustomerMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\Project\:\:setTagsArray\(\) has parameter \$tags with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/Project.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 3
+			path: lib/Db/Project.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 1
+			path: lib/Db/Project.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlExcludedAmount\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/ProjectMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlExcludedHours\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/ProjectMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlInvoicedAmount\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/ProjectMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlInvoicedHours\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/ProjectMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlOpenAmount\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/ProjectMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlOpenHours\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/ProjectMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlPaidAmount\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/ProjectMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlPaidHours\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/ProjectMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/ProjectMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\ProjectMapper\:\:countWithFilters\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/ProjectMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\ProjectMapper\:\:mapRowToEntity\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/ProjectMapper.php
+
+		-
+			message: '#^Parameter \#1 \$endDate of method OCA\\ProjectCheck\\Db\\Project\:\:setEndDate\(\) expects DateTime, DateTime\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Db/ProjectMapper.php
+
+		-
+			message: '#^Parameter \#1 \$startDate of method OCA\\ProjectCheck\\Db\\Project\:\:setStartDate\(\) expects DateTime, DateTime\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Db/ProjectMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\ProjectQueryColumns\:\:withExtra\(\) should return list\<string\> but returns array\<int\<0, max\>\|string, string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Db/ProjectQueryColumns.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getBilledAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Db/TimeEntry.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/TimeEntry.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDate\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Db/TimeEntry.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDescription\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Db/TimeEntry.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getHourlyRate\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Db/TimeEntry.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getPaidAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Db/TimeEntry.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/TimeEntry.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDate\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDescription\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getHourlyRate\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getSourcePayloadHash\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:configureFilteredListFrom\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:count\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:findAll\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:findMapByIds\(\) should return array\<int, OCA\\ProjectCheck\\Db\\TimeEntry\> but returns array\<int, OCP\\AppFramework\\Db\\Entity\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:findUsersWithTimeEntries\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:findWithProjectInfo\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getDetailedYearlyStats\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getDetailedYearlyStats\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getDetailedYearlyStatsByProjectType\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getDetailedYearlyStatsByProjectType\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getDetailedYearlyStatsByProjectTypeForEmployees\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getDetailedYearlyStatsByProjectTypeForEmployees\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getEmployeeComparisonStats\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getEmployeeComparisonStats\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getEmployeeYearlyStats\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getEmployeeYearlyStats\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getProductivityAnalysis\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getProductivityAnalysis\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getProductivityAnalysisForEmployee\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getTotalHoursForUser\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getYearlyStatsByProjectType\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getYearlyStatsByProjectType\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getYearlyStatsByProjectTypeForEmployee\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getYearlyStatsForCustomer\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getYearlyStatsForCustomer\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:mapRowToEntity\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:sumHours\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Parameter \#3 \$projectIds of method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:applyProjectScope\(\) expects list\<int\>\|null, array\|null given\.$#'
+			identifier: argument.type
+			count: 10
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^Parameter \#3 \$userIds of method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:applyUserScope\(\) expects list\<string\>\|null, array\|null given\.$#'
+			identifier: argument.type
+			count: 8
+			path: lib/Db/TimeEntryMapper.php
+
+		-
+			message: '#^PHPDoc type int\|null of property OCA\\ProjectCheck\\Db\\UserAccountSnapshot\:\:\$id is not covariant with PHPDoc type int of overridden property OCP\\AppFramework\\Db\\Entity\:\:\$id\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: lib/Db/UserAccountSnapshot.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Exception\\ValidationException\:\:__construct\(\) has parameter \$errors with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Exception/ValidationException.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Facade\\CrmCustomerReadFacade\:\:listCustomers\(\) should return list\<array\<string, mixed\>\> but returns array\<array\<string, mixed\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Facade/CrmCustomerReadFacade.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Facade\\CrmCustomerReadFacade\:\:searchCustomers\(\) should return list\<array\<string, mixed\>\> but returns array\<array\<string, mixed\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Facade/CrmCustomerReadFacade.php
+
+		-
+			message: '#^Parameter \#3 \$public_key of function sodium_crypto_sign_verify_detached expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/License/Pc2Codec.php
+
+		-
+			message: '#^Parameter \#1 \$haystack of function str_contains expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Listener/CSPListener.php
+
+		-
+			message: '#^Parameter \#1 \$haystack of function str_ends_with expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Listener/CSPListener.php
+
+		-
+			message: '#^Parameter \#1 \$haystack of function str_starts_with expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Listener/CSPListener.php
+
+		-
+			message: '#^Constant OCA\\ProjectCheck\\Middleware\\AgentAuthMiddleware\:\:AGENT_PREFIX is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Middleware\\AgentAuthMiddleware\:\:assertNoUnknownParams\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Middleware\\AgentAuthMiddleware\:\:writeAudit\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDate\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Public/ProjectTimeReadFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDescription\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Public/ProjectTimeReadFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getSourcePayloadHash\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Public/ProjectTimeReadFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDate\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Public/ProjectTimeWriteFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDescription\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Public/ProjectTimeWriteFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getSourceApp\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Public/ProjectTimeWriteFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getSourceKey\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Public/ProjectTimeWriteFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getSourcePayloadHash\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Public/ProjectTimeWriteFacade.php
+
+		-
+			message: '#^Default value of the parameter \#5 \$precision \(array\{\}\) of method OCA\\ProjectCheck\\Public\\ProjectTimeWriteFacade\:\:updateExistingCapture\(\) is incompatible with type array\{hours\: float, accountedMinutes\: float, deltaSeconds\: int\}\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: lib/Public/ProjectTimeWriteFacade.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Public\\ProjectTimeWriteRequest\:\:tryFromArray\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Public/ProjectTimeWriteRequest.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Public\\ProjectTimeWriteRequest\:\:tryFromArray\(\) should return array\{request\: OCA\\ProjectCheck\\Public\\ProjectTimeWriteRequest\|null, error\: OCA\\ProjectCheck\\Public\\FacadeResult\|null\} but returns array\{OCA\\ProjectCheck\\Public\\ProjectTimeWriteRequest, null\}\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Public/ProjectTimeWriteRequest.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Public\\ProjectTimeWriteRequest\:\:tryFromArray\(\) should return array\{request\: OCA\\ProjectCheck\\Public\\ProjectTimeWriteRequest\|null, error\: OCA\\ProjectCheck\\Public\\FacadeResult\|null\} but returns array\{null, OCA\\ProjectCheck\\Public\\FacadeResult\}\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Public/ProjectTimeWriteRequest.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDate\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Public/SettlementReadFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDescription\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Public/SettlementReadFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getHourlyRate\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Public/SettlementReadFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Public/SettlementReadFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Public/SettlementWriteFacade.php
+
+		-
+			message: '#^Call to method getInner\(\) on an unknown class OC\\DB\\ConnectionAdapter\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Call to method getWrappedSchema\(\) on an unknown class OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Class OC\\DB\\ConnectionAdapter not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Instantiated class OC\\DB\\SchemaWrapper not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Repair\\EnsureAgentTables\:\:createSchemaWrapper\(\) has invalid return type OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Parameter \#1 \$schema of static method OCA\\ProjectCheck\\Migration\\AgentTablesSchema\:\:apply\(\) expects OCP\\DB\\ISchemaWrapper, OC\\DB\\SchemaWrapper given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDescription\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Search/ProjectSearchProvider.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Search\\ProjectSearchProvider\:\:getOrder\(\) has parameter \$routeParameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Search/ProjectSearchProvider.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: lib/Search/ProjectSearchProvider.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\AccessControlService\:\:saveAccessPolicy\(\) has parameter \$groupIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AccessControlService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\AccessControlService\:\:saveAccessPolicy\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AccessControlService.php
+
+		-
+			message: '#^Parameter \#1 \$raw of method OCA\\ProjectCheck\\Service\\AccessControlService\:\:normalizeGroupIds\(\) expects list\<string\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/AccessControlService.php
+
+		-
+			message: '#^Parameter \#1 \$raw of method OCA\\ProjectCheck\\Service\\AccessControlService\:\:normalizeUserIds\(\) expects list\<string\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/AccessControlService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDescription\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ActivityService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ActivityService\:\:logCustomerDeleted\(\) has parameter \$impact with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ActivityService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ActivityService\:\:logProjectDeleted\(\) has parameter \$impact with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ActivityService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\BudgetAlertService\:\:isBudgetAlertsEnabled\(\) has parameter \$userId with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: lib/Service/BudgetAlertService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectService\:\:getProjectsByUser\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/Service/BudgetAlertService.php
+
+		-
+			message: '#^Parameter \#1 \$user of method OCP\\Notification\\INotification\:\:setUser\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/BudgetAlertService.php
+
+		-
+			message: '#^Parameter \#1 \$userId of method OCA\\ProjectCheck\\Service\\ProjectService\:\:getProjectsByUser\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/BudgetAlertService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\BudgetService\:\:getBudgetAlertsForProjects\(\) has parameter \$projects with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/BudgetService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\CustomerService\:\:countCustomers\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CustomerService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\CustomerService\:\:createCustomer\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CustomerService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\CustomerService\:\:firstNonStringField\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CustomerService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\CustomerService\:\:getCustomerSpecificStats\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CustomerService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\CustomerService\:\:getCustomers\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CustomerService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\CustomerService\:\:updateCustomer\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CustomerService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\CustomerService\:\:validateCustomerData\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CustomerService.php
+
+		-
+			message: '#^Parameter \#1 \$ids of method OCA\\ProjectCheck\\Service\\ProjectService\:\:getProjectsByIdList\(\) expects list\<int\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/CustomerService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\CustomerSettlementService\:\:getSettlementForCustomer\(\) should return array\{posture\: string, outstanding_hours\: float, outstanding_amount\: float, open_hours\: float, invoiced_hours\: float, paid_hours\: float, excluded_hours\: float, open_amount\: float, \.\.\.\} but returns array\<string, mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/CustomerSettlementService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\DeletionService\:\:deleteCustomerWithStrategy\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/DeletionService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\DeletionService\:\:deleteProjectWithStrategy\(\) has parameter \$options with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/DeletionService.php
+
+		-
+			message: '#^Parameter \#1 \$separator of function explode expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/JsL10nCatalogBuilder.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: lib/Service/JsL10nCatalogBuilder.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getBilledAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ListExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ListExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDate\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ListExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDescription\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ListExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getHourlyRate\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ListExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getPaidAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ListExportService.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 5
+			path: lib/Service/ListExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MobileBookingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDescription\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/MobileBookingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getHourlyRate\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MobileBookingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MobileBookingService.php
+
+		-
+			message: '#^Cannot unset offset ''hourlyRate'' on array\{project_id\?\: int, date\?\: string, hours\?\: float, description\?\: string\}\.$#'
+			identifier: unset.offset
+			count: 1
+			path: lib/Service/MobileBookingService.php
+
+		-
+			message: '#^Cannot unset offset ''hourly_rate'' on array\{project_id\?\: int, date\?\: string, hours\?\: float, description\?\: string\}\.$#'
+			identifier: unset.offset
+			count: 1
+			path: lib/Service/MobileBookingService.php
+
+		-
+			message: '#^Dead catch \- OCA\\ProjectCheck\\Exception\\BillingLockedException is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 1
+			path: lib/Service/MobileBookingService.php
+
+		-
+			message: '#^Dead catch \- OCA\\ProjectCheck\\Exception\\SettlementConflictException is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 1
+			path: lib/Service/MobileBookingService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\MobileBookingService\:\:assertScalarBodyFields\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/MobileBookingService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\MobileBookingService\:\:resolveProjectId\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/MobileBookingService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\MobileCatalogService\:\:clientRequestId\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/MobileCatalogService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\MobileCatalogService\:\:fingerprint\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/MobileCatalogService.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getBillingStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MobileSettlementService.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getDescription\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MobileSettlementService.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getFormattedDate\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MobileSettlementService.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getHourlyRate\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MobileSettlementService.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getHours\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MobileSettlementService.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MobileSettlementService.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getProjectId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MobileSettlementService.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getUserId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MobileSettlementService.php
+
+		-
+			message: '#^Call to an undefined method object\:\:isBillingLocked\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MobileSettlementService.php
+
+		-
+			message: '#^Dead catch \- OCA\\ProjectCheck\\Exception\\ValidationException is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 1
+			path: lib/Service/MobileSettlementService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\ProjectFile\:\:getProjectId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectFileService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\ProjectFile\:\:getStoragePath\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectFileService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\ProjectFile\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectFileService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\ProjectFile\:\:setDisplayName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectFileService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\ProjectFile\:\:setMimeType\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectFileService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\ProjectFile\:\:setProjectId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectFileService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\ProjectFile\:\:setSize\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectFileService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\ProjectFile\:\:setStoragePath\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectFileService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\ProjectFile\:\:setUploadedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectFileService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectFileService\:\:addFilesFromUpload\(\) has parameter \$uploads with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ProjectFileService.php
+
+		-
+			message: '#^Variable \$lastUploadError on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: lib/Service/ProjectFileService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectMemberService\:\:addProjectMember\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ProjectMemberService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlExcludedAmount\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlExcludedHours\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlInvoicedAmount\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlInvoicedHours\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlOpenAmount\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlOpenHours\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlPaidAmount\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlPaidHours\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\Project\:\:setStlUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Cannot call method getTotalBudget\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectService\:\:countProjects\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectService\:\:countProjectsForUser\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectService\:\:createProject\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectService\:\:filterProjects\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectService\:\:getProjects\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectService\:\:getProjectsForListView\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectService\:\:getUserScopedProjects\(\) should return list\<OCA\\ProjectCheck\\Db\\Project\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectService\:\:mapRowToProject\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectService\:\:mapRowToProjectMember\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectService\:\:mergeWithExistingProjectData\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectService\:\:searchProjects\(\) should return list\<OCA\\ProjectCheck\\Db\\Project\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectService\:\:updateProject\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectService\:\:updateProject\(\) should return OCA\\ProjectCheck\\Db\\Project but returns OCA\\ProjectCheck\\Db\\Project\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectService\:\:validateProjectData\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Parameter \#1 \$endDate of method OCA\\ProjectCheck\\Db\\Project\:\:setEndDate\(\) expects DateTime, DateTime\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Parameter \#1 \$hourlyRate of method OCA\\ProjectCheck\\Db\\ProjectMember\:\:setHourlyRate\(\) expects float, float\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Parameter \#1 \$startDate of method OCA\\ProjectCheck\\Db\\Project\:\:setStartDate\(\) expects DateTime, DateTime\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 4
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Offset int does not exist on array\{\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 2
+			path: lib/Service/ProjectSettlementCounterService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\ProjectSettlementService\:\:getSettlementInfo\(\) should return array\{posture\: string, counters\: array\<string, float\>, outstanding_hours\: float, outstanding_amount\: float, chargeable_hours\: float, progress\: array\{has_chargeable\: bool, paid_percent\: int\|null, invoiced_percent\: int\|null, billed_percent\: int\|null, open_percent\: int\|null, bar\: array\{paid\: int, invoiced\: int, open\: int\}\}, can_settle\: bool\} but returns non\-empty\-array\<string, mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/ProjectSettlementService.php
+
+		-
+			message: '#^Variable \$settleableIds on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: lib/Service/ProjectSettlementService.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: lib/Service/SchemaGuardService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getBilledAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TimeEntryBillingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getHourlyRate\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/TimeEntryBillingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getPaidAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/TimeEntryBillingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TimeEntryBillingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDate\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getDescription\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getHourlyRate\(\)\.$#'
+			identifier: method.notFound
+			count: 7
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\ProjectCheck\\Db\\TimeEntry\:\:getUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 10
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:collectTimeEntryDataValidationCodes\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:countTimeEntries\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:createTimeEntry\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:deleteTimeEntry\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getDetailedYearlyStats\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getDetailedYearlyStats\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getDetailedYearlyStatsByProjectType\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getDetailedYearlyStatsByProjectType\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getDetailedYearlyStatsByProjectTypeForEmployees\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getDetailedYearlyStatsByProjectTypeForEmployees\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getEmployeeComparisonStats\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getEmployeeComparisonStats\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getEmployeeYearlyStats\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getEmployeeYearlyStats\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getProductivityAnalysis\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getProductivityAnalysis\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getProductivityAnalysisForEmployee\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getTimeEntriesWithProjectInfo\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getUsersWithTimeEntries\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getYearlyStatsByProjectType\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getYearlyStatsByProjectType\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getYearlyStatsByProjectTypeForEmployee\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getYearlyStatsForAllProjects\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getYearlyStatsForAllProjects\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getYearlyStatsForCustomer\(\) has parameter \$projectIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:getYearlyStatsForCustomer\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:sumTimeEntriesHours\(\) has parameter \$filters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:updateTimeEntry\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:validateTimeEntryData\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Service\\TimeEntryService\:\:validateTimeEntryDataDetailed\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Parameter \#1 \$projectIds of method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getYearlyStatsForScope\(\) expects list\<int\>\|null, array\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Parameter \#2 \$userIds of method OCA\\ProjectCheck\\Db\\TimeEntryMapper\:\:getYearlyStatsForScope\(\) expects list\<string\>\|null, array\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/TimeEntryService.php
+
+		-
+			message: '#^Parameter \#1 \$routeName of method OCP\\IURLGenerator\:\:linkToRoute\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Util/ErrorPageParams.php
+
+		-
+			message: '#^Parameter \#1 \$num1 of function bcadd expects numeric\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Util/Money.php
+
+		-
+			message: '#^Parameter \#1 \$num1 of function bccomp expects numeric\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Util/Money.php
+
+		-
+			message: '#^Parameter \#1 \$num1 of function bcmul expects numeric\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Util/Money.php
+
+		-
+			message: '#^Parameter \#1 \$num1 of function bcsub expects numeric\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Util/Money.php
+
+		-
+			message: '#^Parameter \#2 \$num2 of function bcadd expects numeric\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Util/Money.php
+
+		-
+			message: '#^Parameter \#2 \$num2 of function bccomp expects numeric\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Util/Money.php
+
+		-
+			message: '#^Parameter \#2 \$num2 of function bcmul expects numeric\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Util/Money.php
+
+		-
+			message: '#^Parameter \#2 \$num2 of function bcsub expects numeric\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Util/Money.php
+
+		-
+			message: '#^Call to method findByProject\(\) on an unknown class OCA\\ProjectControl\\Db\\TimeEntryMapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Util/ProjectCalculator.php
+
+		-
+			message: '#^Call to method getTotalCostForProject\(\) on an unknown class OCA\\ProjectControl\\Db\\TimeEntryMapper\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Util/ProjectCalculator.php
+
+		-
+			message: '#^Call to method getTotalHoursForProject\(\) on an unknown class OCA\\ProjectControl\\Db\\TimeEntryMapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Util/ProjectCalculator.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Util\\ProjectCalculator\:\:calculateAverageHourlyRate\(\) has parameter \$hourlyRates with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Util/ProjectCalculator.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Util\\ProjectCalculator\:\:calculateTotalProjectCost\(\) has parameter \$memberHours with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Util/ProjectCalculator.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Util\\ProjectCalculator\:\:calculateTotalProjectCost\(\) has parameter \$memberRates with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Util/ProjectCalculator.php
+
+		-
+			message: '#^Parameter \$timeEntryMapper of method OCA\\ProjectCheck\\Util\\ProjectCalculator\:\:calculateBudgetConsumptionFromTimeEntries\(\) has invalid type OCA\\ProjectControl\\Db\\TimeEntryMapper\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Util/ProjectCalculator.php
+
+		-
+			message: '#^Parameter \$timeEntryMapper of method OCA\\ProjectCheck\\Util\\ProjectCalculator\:\:calculateRemainingBudgetForProject\(\) has invalid type OCA\\ProjectControl\\Db\\TimeEntryMapper\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Util/ProjectCalculator.php
+
+		-
+			message: '#^Parameter \$timeEntryMapper of method OCA\\ProjectCheck\\Util\\ProjectCalculator\:\:calculateRemainingHoursForProject\(\) has invalid type OCA\\ProjectControl\\Db\\TimeEntryMapper\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Util/ProjectCalculator.php
+
+		-
+			message: '#^Parameter \$timeEntryMapper of method OCA\\ProjectCheck\\Util\\ProjectCalculator\:\:getTimeEntrySummaryForProject\(\) has invalid type OCA\\ProjectControl\\Db\\TimeEntryMapper\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Util/ProjectCalculator.php
+
+		-
+			message: '#^Parameter \$timeEntryMapper of method OCA\\ProjectCheck\\Util\\ProjectCalculator\:\:getTotalCostForProject\(\) has invalid type OCA\\ProjectControl\\Db\\TimeEntryMapper\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Util/ProjectCalculator.php
+
+		-
+			message: '#^Parameter \$timeEntryMapper of method OCA\\ProjectCheck\\Util\\ProjectCalculator\:\:getTotalHoursForProject\(\) has invalid type OCA\\ProjectControl\\Db\\TimeEntryMapper\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Util/ProjectCalculator.php
+
+		-
+			message: '#^Method OCA\\ProjectCheck\\Util\\ProjectCapacity\:\:progressPercent\(\) has parameter \$budgetInfo with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Util/ProjectCapacity.php
