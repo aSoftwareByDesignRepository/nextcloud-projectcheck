@@ -331,7 +331,7 @@ include __DIR__ . '/common/page-start.php';
                     ?>
                 <?php else: ?>
                     <div class="pc-list-table-wrap employee-rates-table-wrap" tabindex="0" role="region" aria-label="<?php p($l->t('Hourly rate history')); ?>">
-                    <table class="grid pc-data-table employee-rates-table">
+                    <table class="grid pc-data-table employee-rates-table pc-table--responsive">
                         <caption class="pc-sr-only"><?php p($l->t('Hourly rate history')); ?></caption>
                         <thead>
                             <tr>

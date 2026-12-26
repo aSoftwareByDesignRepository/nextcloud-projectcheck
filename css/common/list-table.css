@@ -442,8 +442,10 @@
 	flex-direction: row;
 }
 
-/* Narrow viewports: labelled card rows (WCAG 1.4.10) */
-@media (max-width: 720.98px) {
+/* Narrow viewports: labelled card rows (WCAG 1.4.10). The variant class is
+ * the contract: tables opt into cards explicitly, rows do not depend on
+ * entity-specific data hooks, and row-header cells keep their labels. */
+@media (max-width: 768.98px) {
 	.pc-list-table-wrap,
 	.pc-app--time-entries .time-entries-table-wrap {
 		/* Contain clipped thead intrinsic width — never expand #app-content */
@@ -452,23 +454,23 @@
 		max-width: 100%;
 	}
 
-	.pc-list-panel .pc-data-table,
-	.pc-app--time-entries .time-entries-table {
+	.pc-list-panel .pc-data-table.pc-table--responsive,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive {
 		display: block;
 		width: 100%;
 		max-width: 100%;
 		min-width: 0;
 	}
 
-	.pc-list-panel .pc-data-table tbody,
-	.pc-app--time-entries .time-entries-table tbody {
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody {
 		display: block;
 		width: 100%;
 		max-width: 100%;
 	}
 
-	.pc-list-panel .pc-data-table thead,
-	.pc-app--time-entries .time-entries-table thead {
+	.pc-list-panel .pc-data-table.pc-table--responsive thead,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive thead {
 		position: absolute !important;
 		inset-inline-start: 0;
 		width: 1px !important;
@@ -484,18 +486,16 @@
 		pointer-events: none;
 	}
 
-	.pc-list-panel .pc-data-table thead tr,
-	.pc-list-panel .pc-data-table thead th,
-	.pc-app--time-entries .time-entries-table thead tr,
-	.pc-app--time-entries .time-entries-table thead th {
+	.pc-list-panel .pc-data-table.pc-table--responsive thead tr,
+	.pc-list-panel .pc-data-table.pc-table--responsive thead th,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive thead tr,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive thead th {
 		max-width: 1px !important;
 		overflow: hidden !important;
 	}
 
-	.pc-list-panel .pc-data-table tbody tr[data-entry-id],
-	.pc-list-panel .pc-data-table tbody tr[data-project-id],
-	.pc-list-panel .pc-data-table tbody tr[data-customer-id],
-	.pc-app--time-entries .time-entries-table tbody tr[data-entry-id] {
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody tr,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody tr {
 		display: block;
 		margin: 0 var(--pc-space-4, 1rem) var(--pc-space-4, 1rem);
 		padding: var(--pc-space-3, 0.75rem) var(--pc-space-4, 1rem);
@@ -506,35 +506,39 @@
 		box-sizing: border-box;
 	}
 
-	.pc-list-panel .pc-data-table tbody tr[data-entry-id]:hover,
-	.pc-list-panel .pc-data-table tbody tr[data-entry-id]:focus-within,
-	.pc-list-panel .pc-data-table tbody tr[data-project-id]:hover,
-	.pc-list-panel .pc-data-table tbody tr[data-project-id]:focus-within,
-	.pc-list-panel .pc-data-table tbody tr[data-customer-id]:hover,
-	.pc-list-panel .pc-data-table tbody tr[data-customer-id]:focus-within,
-	.pc-app--time-entries .time-entries-table tbody tr[data-entry-id]:hover,
-	.pc-app--time-entries .time-entries-table tbody tr[data-entry-id]:focus-within {
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody tr:hover,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody tr:focus-within,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody tr:hover,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody tr:focus-within {
 		background: var(--color-main-background);
 		box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-primary-element) 35%, var(--color-border));
 	}
 
-	.pc-list-panel .pc-data-table tbody td,
-	.pc-app--time-entries .time-entries-table tbody td {
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody td,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody th,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody td,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody th {
 		display: flex;
 		flex-direction: column;
+		flex-wrap: wrap;
 		align-items: stretch;
 		justify-content: flex-start;
 		gap: var(--pc-space-1, 0.35rem);
 		padding: 0.55rem 0;
 		border-bottom: 1px solid var(--color-border);
 		text-align: left;
+		width: auto;
 		min-width: 0;
+		max-width: 100%;
 		word-break: normal;
-		overflow-wrap: anywhere;
+		white-space: normal;
+		overflow-wrap: break-word;
 	}
 
-	.pc-list-panel .pc-data-table tbody td::before,
-	.pc-app--time-entries .time-entries-table tbody td::before {
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody td::before,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody th::before,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody td::before,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody th::before {
 		content: attr(data-label);
 		font-weight: 600;
 		font-size: var(--pc-fs-xs, 0.75rem);
@@ -546,45 +550,128 @@
 		max-width: none;
 	}
 
-	.pc-list-panel .pc-data-table tbody td.col-actions,
-	.pc-list-panel .pc-data-table tbody td:last-child:has(.action-items),
-	.pc-app--time-entries .time-entries-table tbody td.col-actions {
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody td > *,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody th > *,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody td > *,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody th > * {
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody td:not(.col-actions) a,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody th:not(.project-name-cell) a,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody td:not(.col-actions) a {
+		max-width: 100%;
+		overflow-wrap: anywhere;
+	}
+
+	.pc-list-panel .pc-data-table.pc-table--responsive .project-name-content {
+		flex-direction: column;
+		align-items: stretch;
+		flex-wrap: wrap;
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	.pc-list-panel .pc-data-table.pc-table--responsive .project-badges {
+		flex-wrap: wrap;
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	.pc-list-panel .pc-data-table.pc-table--responsive .project-title,
+	.pc-list-panel .pc-data-table.pc-table--responsive .project-type-chip__label,
+	.pc-list-panel .pc-data-table.pc-table--responsive .pc-invoicing-cell__outstanding {
+		overflow-wrap: break-word;
+	}
+
+	#app-content.pc-app .pc-list-panel .pc-data-table.pc-table--responsive .project-title,
+	#app-content.pc-app .pc-list-panel .pc-data-table.pc-table--responsive a.project-title {
+		display: inline-block;
+		overflow: visible;
+		text-overflow: clip;
+		white-space: normal;
+	}
+
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody td .pc-badge,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody td .status-badge,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody td .priority-badge,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody td .budget-warning-badge,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody td .pc-settlement-chip,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody th .pc-badge,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody th .status-badge,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody th .priority-badge,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody th .budget-warning-badge,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody td .pc-badge,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody td .status-badge,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody td .pc-settlement-chip {
+		flex: 0 1 auto;
+		min-width: 0;
+		white-space: normal;
+		overflow-wrap: break-word;
+	}
+
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody td.col-actions,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody td:last-child:has(.action-items),
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody td.col-actions {
 		display: block;
 		border-bottom: 0;
 		padding-top: var(--pc-space-3, 0.75rem);
+		white-space: normal;
 	}
 
-	.pc-list-panel .pc-data-table tbody td.col-actions::before,
-	.pc-list-panel .pc-data-table tbody td:last-child:has(.action-items)::before,
-	.pc-app--time-entries .time-entries-table tbody td.col-actions::before {
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody td.col-actions::before,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody td:last-child:has(.action-items)::before,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody td.col-actions::before {
 		content: attr(data-label);
 		display: block;
 		margin-bottom: var(--pc-space-2, 0.5rem);
 	}
 
-	.pc-list-panel .pc-data-table tbody td.col-actions .action-items,
-	.pc-list-panel .pc-data-table tbody td:last-child:has(.action-items) .action-items,
-	.pc-app--time-entries .time-entries-table tbody td.col-actions .action-items {
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody td.col-actions .action-items,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody td:last-child:has(.action-items) .action-items,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody td.col-actions .action-items {
 		justify-content: flex-start;
 		flex-wrap: wrap;
 		flex-direction: row;
 		gap: var(--pc-space-2, 0.5rem);
+		max-width: 100%;
 	}
 
-	.pc-list-panel .pc-data-table .description-cell,
-	.pc-app--time-entries .time-entries-table .description-cell {
+	.pc-list-panel .pc-data-table.pc-table--responsive .description-cell,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive .description-cell {
 		max-width: none;
 	}
 
-	.pc-list-panel .pc-data-table .description-cell__text,
-	.pc-app--time-entries .time-entries-table .description-cell__text {
+	.pc-list-panel .pc-data-table.pc-table--responsive .description-cell__text,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive .description-cell__text {
 		display: -webkit-box;
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 3;
 		line-clamp: 3;
 		overflow: hidden;
 		white-space: normal;
+		overflow-wrap: break-word;
 		text-overflow: ellipsis;
+	}
+}
+
+/* Phone width: stacked block cells keep long labels and values adjacent
+ * without squeezing either column. */
+@media (max-width: 639.98px) {
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody td,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody th,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody td,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody th {
+		display: block;
+	}
+
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody td::before,
+	.pc-list-panel .pc-data-table.pc-table--responsive tbody th::before,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody td::before,
+	.pc-app--time-entries .time-entries-table.pc-table--responsive tbody th::before {
+		display: block;
+		margin-bottom: var(--pc-space-1, 0.25rem);
 	}
 }
 
@@ -597,8 +684,8 @@
 }
 
 /* Medium widths: keep a usable table floor so columns don't crush before the
- * card layout kicks in at ≤720px. Scroll stays inside .pc-list-table-wrap. */
-@media (min-width: 721px) and (max-width: 1199.98px) {
+ * card layout kicks in at ≤768px. Scroll stays inside .pc-list-table-wrap. */
+@media (min-width: 769px) and (max-width: 1199.98px) {
 	.pc-list-panel .pc-data-table.projects-table {
 		min-width: 52rem;
 	}

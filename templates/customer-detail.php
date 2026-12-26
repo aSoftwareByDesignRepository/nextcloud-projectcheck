@@ -413,7 +413,7 @@ $crmBadgeMod = $crmState === 'linked' ? 'success' : ($crmState === 'not_linked' 
 						$colActions = $l->t('Actions');
 						?>
 						<div class="pc-list-table-wrap pc-customer-projects-table-wrap" tabindex="0" role="region" aria-label="<?php p($l->t('Associated Projects')); ?>">
-							<table class="grid projects-table pc-data-table pc-customer-projects-table">
+							<table class="grid projects-table pc-data-table pc-customer-projects-table pc-table--responsive">
 								<caption class="pc-sr-only"><?php p($l->t('Projects for this customer')); ?></caption>
 								<thead>
 									<tr>

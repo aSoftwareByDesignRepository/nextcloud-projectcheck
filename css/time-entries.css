@@ -1089,7 +1089,7 @@ body[dir="rtl"] .filters-row select {
 }
 
 /* Time entries — mobile card layout for summary footer (narrow viewports only) */
-@media (max-width: 719.98px) {
+@media (max-width: 768.98px) {
 	.pc-app--time-entries .time-entries-table {
 		border: 0;
 		background: transparent;

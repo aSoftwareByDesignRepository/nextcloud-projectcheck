@@ -267,7 +267,7 @@ include __DIR__ . '/common/page-start.php';
                 ?>
             <?php else: ?>
             <div class="pc-list-table-wrap" tabindex="0" role="region" aria-label="<?php p($l->t('Projects')); ?>">
-                <table class="grid projects-table pc-data-table">
+                <table class="grid projects-table pc-data-table pc-table--responsive">
                     <thead>
                         <tr>
                             <?php

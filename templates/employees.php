@@ -198,7 +198,7 @@ $colActions = $l->t('Actions');
                     $rankBase = ($currentPage - 1) * $perPage;
                 ?>
                 <div class="pc-list-table-wrap" tabindex="0" role="region" aria-label="<?php p($l->t('Employees')); ?>">
-                    <table class="grid employees-table pc-data-table">
+                    <table class="grid employees-table pc-data-table pc-table--responsive">
                         <caption class="pc-sr-only"><?php p($l->t('Employees ranked by total revenue')); ?></caption>
                         <thead>
                             <tr>

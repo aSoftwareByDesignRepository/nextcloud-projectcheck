@@ -216,7 +216,7 @@ include __DIR__ . '/common/page-start.php';
                 ?>
             <?php else: ?>
                 <div class="pc-list-table-wrap" tabindex="0" role="region" aria-label="<?php p($l->t('Customers')); ?>">
-                <table class="grid customers-table pc-data-table">
+                <table class="grid customers-table pc-data-table pc-table--responsive">
                     <thead>
                         <tr>
                             <th scope="col"><?php p($colName); ?></th>

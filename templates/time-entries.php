@@ -364,7 +364,7 @@ include __DIR__ . '/common/page-start.php';
                     tabindex="0"
                     role="region"
                     aria-label="<?php p($l->t('Time entries')); ?>">
-                    <table class="grid time-entries-table pc-data-table" id="time-entries-table"
+                    <table class="grid time-entries-table pc-data-table pc-table--responsive" id="time-entries-table"
                         data-selection-hours="<?php p(number_format($selectionHoursTotal, 4, '.', '')); ?>"
                         data-selection-count="<?php p((string)$selectionEntryCount); ?>"
                         data-page-hours="<?php p(number_format($pageHoursTotal, 4, '.', '')); ?>"

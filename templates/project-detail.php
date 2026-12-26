@@ -857,7 +857,7 @@ include __DIR__ . '/common/page-start.php';
                     </div>
                 </div>
                 <div class="pc-list-table-wrap" tabindex="0" role="region" aria-label="<?php p($l->t('Recent time entries')); ?>">
-                    <table class="grid pc-data-table time-entries-table">
+                    <table class="grid pc-data-table time-entries-table pc-table--responsive">
                         <caption class="pc-sr-only"><?php p($l->t('Recent time entries')); ?></caption>
                         <thead>
                             <tr>

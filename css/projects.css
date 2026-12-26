@@ -26,9 +26,11 @@
 	display: flex;
 	gap: 6px;
 	align-items: center;
-	flex-wrap: nowrap;
+	flex-wrap: wrap;
 	margin-top: 0;
-	flex: 0 0 auto;
+	flex: 0 1 auto;
+	min-width: 0;
+	max-width: 100%;
 }
 
 .project-name-cell .priority-badge,
@@ -1149,7 +1151,7 @@ body[dir="rtl"] .filters-row select {
 	width: 100%;
 }
 
-@media (min-width: 721px) and (max-width: 1199.98px) {
+@media (min-width: 769px) and (max-width: 1199.98px) {
 	.projectcheck-table-wrap .projects-table {
 		min-width: 52rem;
 	}
