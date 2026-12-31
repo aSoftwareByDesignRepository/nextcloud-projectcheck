@@ -788,7 +788,7 @@
 		"Go Home": "Gå hem",
 		"Go to Save": "Gå till Spara",
 		"Go to team": "Gå till laget",
-		"Go to your Nextcloud": "Gå till Nextcloud",
+		"Go to your %s": "Gå till %s",
 		"Governance": "Styrning",
 		"Group identifiers are shown in Nextcloud user management. Search, pick, or use manual entry to type or paste one ID per line.": "Gruppidentifierare visas i Nextcloud-användarhantering. Sök, välj eller använd manuell inmatning för att skriva eller klistra in ett ID per rad.",
 		"Groups allowed to use the app (when restriction is on)": "Grupper som får använda appen (när begränsningen är aktiv)",

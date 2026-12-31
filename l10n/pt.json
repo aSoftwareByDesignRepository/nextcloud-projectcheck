@@ -789,7 +789,7 @@
 		"Go Home": "Ir para o início",
 		"Go to Save": "Ir para Guardar",
 		"Go to team": "Ir para a equipa",
-		"Go to your Nextcloud": "Ir para o seu Nextcloud",
+		"Go to your %s": "Ir para o seu %s",
 		"Governance": "Governação",
 		"Group identifiers are shown in Nextcloud user management. Search, pick, or use manual entry to type or paste one ID per line.": "Os identificadores de grupo aparecem na gestão de utilizadores do Nextcloud. Pesquise, escolha, ou use a entrada manual para escrever ou colar um ID por linha.",
 		"Groups allowed to use the app (when restriction is on)": "Grupos permitidos a usar a aplicação (quando a restrição está ativa)",

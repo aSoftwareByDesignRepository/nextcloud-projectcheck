@@ -11,6 +11,8 @@ use OCA\ProjectCheck\Service\IconCatalog;
  * @var string $message
  * @var string $homeUrl
  */
+$instanceName = trim((string)($_['instanceName'] ?? '')) !== '' ? (string)$_['instanceName'] : 'Nextcloud';
+$homeLabel = (string)($_['homeLabel'] ?? $l->t('Go to your %s', [$instanceName]));
 ?>
 <?php
 use OCP\Util;
@@ -22,6 +24,6 @@ Util::addStyle('projectcheck', 'common/accessibility');
 	<h2 id="projectcheck-access-denied-title" class="projectcheck-status-page__title"><?php p($l->t('Access denied')); ?></h2>
 	<p class="projectcheck-status-page__message"><?php p($message); ?></p>
 	<div class="projectcheck-status-page__actions">
-		<a class="button primary" href="<?php p($homeUrl); ?>"><?php p($l->t('Go to your Nextcloud')); ?></a>
+		<a class="button primary" href="<?php p($homeUrl); ?>"><?php p($homeLabel); ?></a>
 	</div>
 </div>

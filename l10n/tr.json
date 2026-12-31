@@ -789,7 +789,7 @@
 		"Go Home": "Ana Sayfaya Git",
 		"Go to Save": "Kaydet'e git",
 		"Go to team": "Ekibe git",
-		"Go to your Nextcloud": "Nextcloud'unuza gidin",
+		"Go to your %s": "%s'unuza gidin",
 		"Governance": "Yönetişim",
 		"Group identifiers are shown in Nextcloud user management. Search, pick, or use manual entry to type or paste one ID per line.": "Grup tanımlayıcıları Nextcloud kullanıcı yönetiminde gösterilir. Arayın, seçin veya satır başına bir kimlik yazmak/yapıştırmak için el ile girişi kullanın.",
 		"Groups allowed to use the app (when restriction is on)": "Uygulamayı kullanmasına izin verilen gruplar (kısıtlama açıkken)",

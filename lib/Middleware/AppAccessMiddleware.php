@@ -19,6 +19,7 @@ use OCA\ProjectCheck\Exception\MobileGateException;
 use OCA\ProjectCheck\Exception\PaymentRequiredException;
 use OCA\ProjectCheck\Exception\PermissionDeniedException;
 use OCA\ProjectCheck\Service\AccessControlService;
+use OCA\ProjectCheck\Service\InstanceBrandService;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Http\TemplateResponse;
@@ -39,8 +40,14 @@ class AppAccessMiddleware extends Middleware
 		private IRequest $request,
 		private IURLGenerator $urlGenerator,
 		private IFactory $l10nFactory,
-		private LoggerInterface $logger
+		private LoggerInterface $logger,
+		private ?InstanceBrandService $instanceBrand = null
 	) {
+	}
+
+	private function brandName(): string
+	{
+		return $this->instanceBrand?->name() ?? InstanceBrandService::FALLBACK_NAME;
 	}
 
 	/**
@@ -195,6 +202,8 @@ class AppAccessMiddleware extends Middleware
 				'l' => $l,
 				'message' => $l->t('You do not have access to ProjectCheck.'),
 				'homeUrl' => $this->urlGenerator->linkToDefaultPageUrl(),
+				'homeLabel' => $l->t('Go to your %s', [$this->brandName()]),
+				'instanceName' => $this->brandName(),
 			]
 		);
 		$response->setStatus(Http::STATUS_FORBIDDEN);

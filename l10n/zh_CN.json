@@ -788,7 +788,7 @@
 		"Go Home": "回主页",
 		"Go to Save": "去保存",
 		"Go to team": "去团队",
-		"Go to your Nextcloud": "前往您的 Nextcloud",
+		"Go to your %s": "前往您的 %s",
 		"Governance": "治理",
 		"Group identifiers are shown in Nextcloud user management. Search, pick, or use manual entry to type or paste one ID per line.": "群组标识符显示在 Nextcloud 用户管理中。搜索、选择，或用手动输入每行输入/粘贴一个 ID。",
 		"Groups allowed to use the app (when restriction is on)": "允许使用应用的群组（限制开启时）",

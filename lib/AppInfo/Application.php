@@ -17,6 +17,7 @@ use OCA\ProjectCheck\Repair\EnsureProjectCheckSchema;
 use OCA\ProjectCheck\Repair\UninstallDropTables;
 use OCA\ProjectCheck\Repair\EnsureAgentTables;
 use OCA\ProjectCheck\Repair\UninstallAgentTables;
+use OCA\ProjectCheck\Service\InstanceBrandService;
 use OCA\ProjectCheck\Service\UpgradeBackupService;
 use OCA\ProjectCheck\Support\NavGate;
 use OCP\AppFramework\App;
@@ -69,6 +70,9 @@ class Application extends App implements IBootstrap
 				);
 			}
 		);
+		$context->registerService(InstanceBrandService::class, function ($c) {
+			return new InstanceBrandService($c->query(\OCP\IConfig::class));
+		});
 		$context->registerService(\OCA\ProjectCheck\Middleware\AppAccessMiddleware::class, function ($c) {
 			return new \OCA\ProjectCheck\Middleware\AppAccessMiddleware(
 				$c->query(\OCP\IUserSession::class),
@@ -76,7 +80,8 @@ class Application extends App implements IBootstrap
 				$c->query(\OCP\IRequest::class),
 				$c->query(\OCP\IURLGenerator::class),
 				$c->query(\OCP\L10N\IFactory::class),
-				$c->query(\Psr\Log\LoggerInterface::class)
+				$c->query(\Psr\Log\LoggerInterface::class),
+				$c->query(InstanceBrandService::class)
 			);
 		});
 		$context->registerService(\OCA\ProjectCheck\Service\SchemaGuardService::class, function ($c) {
