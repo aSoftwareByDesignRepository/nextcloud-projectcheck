@@ -789,7 +789,7 @@ OC.L10N.register(
 	"Go Home" : "Gå til start",
 	"Go to Save" : "Gå til Gem",
 	"Go to team" : "Gå til team",
-	"Go to your Nextcloud" : "Gå til Nextcloud",
+	"Go to your %s" : "Gå til %s",
 	"Governance" : "Styring",
 	"Group identifiers are shown in Nextcloud user management. Search, pick, or use manual entry to type or paste one ID per line." : "Gruppeidentifikatorer vises i Nextcloud-brugeradministration. Søg, vælg eller brug manuel indtastning med ét ID per linje.",
 	"Groups allowed to use the app (when restriction is on)" : "Grupper, der må bruge appen (når begrænsning er slået til)",

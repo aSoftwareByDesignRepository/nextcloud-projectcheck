@@ -20,6 +20,8 @@ use OCP\Util;
 
 Util::addStyle('projectcheck', 'common/status-pages');
 Util::addStyle('projectcheck', 'common/accessibility');
+$instanceName = trim((string)($_['instanceName'] ?? '')) !== '' ? (string)$_['instanceName'] : 'Nextcloud';
+$homeLabel = (string)($_['homeLabel'] ?? $l->t('Go to your %s', [$instanceName]));
 ?>
 <div class="section projectcheck-status-page" role="alert" aria-labelledby="projectcheck-error-title">
 	<div class="projectcheck-status-page__icon projectcheck-status-page__icon--error" aria-hidden="true">
@@ -32,7 +34,7 @@ Util::addStyle('projectcheck', 'common/accessibility');
 			<a class="button primary" href="<?php p($secondaryUrl); ?>"><?php p($secondaryLabel); ?></a>
 		<?php endif; ?>
 		<a class="button<?php echo !empty($secondaryUrl) ? ' secondary' : ' primary'; ?>" href="<?php p($homeUrl); ?>">
-			<?php p($l->t('Go to your Nextcloud')); ?>
+			<?php p($homeLabel); ?>
 		</a>
 	</div>
 </div>

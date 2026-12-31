@@ -789,7 +789,7 @@ OC.L10N.register(
 	"Go Home" : "Go Home",
 	"Go to Save" : "Go to Save",
 	"Go to team" : "Go to team",
-	"Go to your Nextcloud" : "Go to your Nextcloud",
+	"Go to your %s" : "Go to your %s",
 	"Governance" : "Governance",
 	"Group identifiers are shown in Nextcloud user management. Search, pick, or use manual entry to type or paste one ID per line." : "Group identifiers are shown in Nextcloud user management. Search, pick, or use manual entry to type or paste one ID per line.",
 	"Groups allowed to use the app (when restriction is on)" : "Groups allowed to use the app (when restriction is on)",
